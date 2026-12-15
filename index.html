@@ -291,6 +291,37 @@ form .btn{width:100%;margin-top:6px}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* refinements */
+.cond{font-stretch:70%;text-transform:uppercase;font-weight:800;letter-spacing:-.005em}
+.btn{position:relative;overflow:hidden;isolation:isolate;--fill:var(--ink);--on:#fff}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn:hover{background:var(--red);color:var(--on)}.btn:hover::before{transform:none}
+#hdr .btn,.hero .btn,.dark .btn,.band .btn{--fill:#fff;--on:var(--ink)}
+.btn-w{--fill:var(--ink);--on:#fff}.btn-w:hover{background:#fff}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mq{background:var(--ink);color:#fff;overflow:hidden;border-top:1px solid var(--lw);padding:30px 0;display:flex}
+.mq-track{display:flex;flex:none;align-items:center;gap:56px;padding-right:56px;animation:mq 70s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+.mq span{display:inline-flex;align-items:center;gap:18px;font:800 clamp(30px,3.4vw,52px)/1 var(--disp);font-stretch:70%;text-transform:uppercase;white-space:nowrap}
+.mq svg{width:40px;height:27px;border-radius:2px}
+.mq i{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.take-grid li{transition:border-color .3s}
+.take-grid li svg{transition:transform .45s var(--ease)}
+.take-grid li:hover{border-color:var(--red)}.take-grid li:hover svg{transform:translateX(6px)}
+.portrait svg.sil{position:absolute;bottom:0;left:50%;width:78%;transform:translateX(-50%);color:#26262B}
+.portrait .lbl{position:absolute;top:22px;left:24px}
+.spk h2.cond{font-size:clamp(56px,7.4vw,120px);line-height:.88;margin:22px 0 16px}
+.stat b{font-stretch:76%;text-transform:uppercase;font-weight:800;font-size:clamp(28px,3vw,44px);letter-spacing:-.01em}
+.aud a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 22px;gap:24px;align-items:baseline;padding:30px 0;transition:padding .35s var(--ease)}
+.aud li{display:block;padding:0}.aud li:hover{padding-left:0}
+.aud a:hover{padding-left:14px}.aud a:hover b{color:var(--red)}
+.aud a svg{width:18px;height:18px;color:var(--red);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .35s var(--ease);align-self:center}
+.aud a:hover svg{opacity:1;transform:none}
+.who-side small{display:block;margin-top:16px;color:var(--mute);font-size:14px}
+@media (max-width:600px){.aud a{grid-template-columns:minmax(0,1fr) 22px;gap:4px 12px;padding:22px 0}.aud a span{grid-row:2}.aud a svg{grid-row:1/3;opacity:1;transform:none}.mq{padding:22px 0}.mq-track{gap:36px;padding-right:36px}.mq svg{width:30px;height:20px}}
+@media (prefers-reduced-motion:reduce){.mq{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -349,6 +380,7 @@ form .btn{width:100%;margin-top:6px}
   </div>
 </section>
 
+<div class="mq" aria-label="Destinations: USA, UK, Ireland, Italy, Germany, France, Australia, Finland, Netherlands, Spain, Russia, Georgia"><div class="mq-track" aria-hidden="true"><span><svg><use href="#f-us"/></svg>USA</span><i></i><span><svg><use href="#f-uk"/></svg>UK</span><i></i><span><svg><use href="#f-ie"/></svg>Ireland</span><i></i><span><svg><use href="#f-it"/></svg>Italy</span><i></i><span><svg><use href="#f-de"/></svg>Germany</span><i></i><span><svg><use href="#f-fr"/></svg>France</span><i></i><span><svg><use href="#f-au"/></svg>Australia</span><i></i><span><svg><use href="#f-fi"/></svg>Finland</span><i></i><span><svg><use href="#f-nl"/></svg>Netherlands</span><i></i><span><svg><use href="#f-es"/></svg>Spain</span><i></i><span><svg><use href="#f-ru"/></svg>Russia</span><i></i><span><svg><use href="#f-ge"/></svg>Georgia</span><i></i></div><div class="mq-track" aria-hidden="true"><span><svg><use href="#f-us"/></svg>USA</span><i></i><span><svg><use href="#f-uk"/></svg>UK</span><i></i><span><svg><use href="#f-ie"/></svg>Ireland</span><i></i><span><svg><use href="#f-it"/></svg>Italy</span><i></i><span><svg><use href="#f-de"/></svg>Germany</span><i></i><span><svg><use href="#f-fr"/></svg>France</span><i></i><span><svg><use href="#f-au"/></svg>Australia</span><i></i><span><svg><use href="#f-fi"/></svg>Finland</span><i></i><span><svg><use href="#f-nl"/></svg>Netherlands</span><i></i><span><svg><use href="#f-es"/></svg>Spain</span><i></i><span><svg><use href="#f-ru"/></svg>Russia</span><i></i><span><svg><use href="#f-ge"/></svg>Georgia</span><i></i></div></div>
 <!-- TAKEAWAYS -->
 <section class="s take">
   <div class="wrap">
@@ -368,10 +400,10 @@ form .btn{width:100%;margin-top:6px}
   <div class="wrap">
     <div class="rule reveal"><span class="lbl">Know your speaker</span><span class="lbl">Live Q&amp;A</span></div>
     <div class="spk">
-      <div class="portrait reveal" role="img" aria-label="Expert photo placeholder"><span class="lbl">[Expert photo]</span></div>
+      <div class="portrait reveal" role="img" aria-label="Expert photo placeholder"><svg class="sil" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M100 22a40 40 0 110 80 40 40 0 010-80zm0 92c44 0 80 24 80 62v24H20v-24c0-38 36-62 80-62z"/></svg><span class="lbl">[Expert photo]</span></div>
       <div class="reveal">
         <span class="lbl r">Your expert</span>
-        <h2>[Speaker Name]</h2>
+        <h2 class="cond">[Speaker Name]</h2>
         <div class="role">[Designation], [Organisation]</div>
         <p>[2–3 lines on the speaker's study-abroad and scholarship expertise — e.g. years of experience, countries covered, students guided.]</p>
         <ul class="creds"><li>[Credential 1]</li><li>[Credential 2]</li><li>[Credential 3]</li></ul>
@@ -389,13 +421,14 @@ form .btn{width:100%;margin-top:6px}
       <div class="who-side reveal">
         <h2>Built for ambitious students with global goals<span class="dot">.</span></h2>
         <a href="#register" class="btn" data-register>Save my seat for 7 Dec, 7:30 PM <svg><use href="#arr"/></svg></a>
+        <small>Or tap your profile to register faster.</small>
       </div>
       <ul class="aud reveal">
-        <li><b>Class 11 &amp; 12 students</b><span>Planning a Bachelor's abroad</span></li>
-        <li><b>College students &amp; graduates</b><span>Planning a Master's abroad</span></li>
-        <li><b>Working professionals</b><span>Eyeing an MS or MBA</span></li>
-        <li><b>Students with admits</b><span>Closing the funding gap</span></li>
-        <li><b>Parents</b><span>Budgeting for a Bachelor's or Master's abroad</span></li>
+        <li><a href="#register" data-register data-profile="Class 11 & 12 student"><b>Class 11 &amp; 12 students</b><span>Planning a Bachelor's abroad</span><svg><use href="#arr"/></svg></a></li>
+        <li><a href="#register" data-register data-profile="College student / graduate"><b>College students &amp; graduates</b><span>Planning a Master's abroad</span><svg><use href="#arr"/></svg></a></li>
+        <li><a href="#register" data-register data-profile="Working professional"><b>Working professionals</b><span>Eyeing an MS or MBA</span><svg><use href="#arr"/></svg></a></li>
+        <li><a href="#register" data-register data-profile="Student with an admit"><b>Students with admits</b><span>Closing the funding gap</span><svg><use href="#arr"/></svg></a></li>
+        <li><a href="#register" data-register data-profile="Parent"><b>Parents</b><span>Budgeting for a Bachelor's or Master's abroad</span><svg><use href="#arr"/></svg></a></li>
       </ul>
     </div>
   </div>
@@ -594,7 +627,7 @@ form .btn{width:100%;margin-top:6px}
 (function(){
   var modal=document.getElementById('register'), form=document.getElementById('reg-form'),
       ok=document.getElementById('reg-success'), lastFocus=null;
-  function open(e){ if(e) e.preventDefault(); lastFocus=document.activeElement;
+  function open(e){ if(e){ e.preventDefault(); var pf=e.currentTarget&&e.currentTarget.getAttribute&&e.currentTarget.getAttribute('data-profile'); if(pf) form.profile.value=pf; } lastFocus=document.activeElement;
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
     setTimeout(function(){ (form.style.display==='none'?ok.querySelector('.btn'):form.querySelector('input')).focus(); },60); }
   function close(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
