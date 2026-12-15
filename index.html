@@ -441,7 +441,7 @@ form .btn{width:100%;margin-top:6px}
     <h2 class="reveal">Four routes to a global degree<span class="dot">.</span></h2>
   </div>
   <article class="band">
-    <img src="assets/img/campus.jpg" alt="Students on a modern university campus abroad at dusk" loading="lazy">
+    <img src="assets/img/campus.jpg" alt="Students on a modern university campus abroad at dusk">
     <div class="wrap">
       <div class="band-in reveal">
         <span class="tag lbl">Accelerated pathway</span>
@@ -464,7 +464,7 @@ form .btn{width:100%;margin-top:6px}
   <div class="wrap">
     <div class="trio" id="trio">
       <article class="route reveal">
-        <div class="ph"><img src="assets/img/town.jpg" alt="Students cycling through a European university town" loading="lazy" style="object-position:24% 50%"></div>
+        <div class="ph"><img src="assets/img/town.jpg" alt="Students cycling through a European university town" style="object-position:24% 50%"></div>
         <span class="lbl">Direct route</span>
         <h3>Apply direct. Get admits from public &amp; private universities.</h3>
         <p>Go straight to the campus of your choice, with complete application support.</p>
@@ -478,7 +478,7 @@ form .btn{width:100%;margin-top:6px}
         <a href="#" class="link">Explore <svg><use href="#arr"/></svg></a>
       </article>
       <article class="route reveal">
-        <div class="ph"><img src="assets/img/teen.jpg" alt="A high-school student studying online at home" loading="lazy" style="object-position:12% 50%"></div>
+        <div class="ph"><img src="assets/img/teen.jpg" alt="A high-school student studying online at home" style="object-position:12% 50%"></div>
         <span class="lbl">Young Leadership Program</span>
         <h3>Grades aren't the whole story. Build your profile.</h3>
         <ul>
@@ -488,7 +488,7 @@ form .btn{width:100%;margin-top:6px}
         <a href="#" class="link">Explore <svg><use href="#arr"/></svg></a>
       </article>
       <article class="route reveal">
-        <div class="ph"><img src="assets/img/mbbs.jpg" alt="A medical student in a white coat with a stethoscope" loading="lazy" style="object-position:26% 40%"></div>
+        <div class="ph"><img src="assets/img/mbbs.jpg" alt="A medical student in a white coat with a stethoscope" style="object-position:26% 40%"></div>
         <span class="lbl">MBBS Abroad</span>
         <h3>Your white coat, on its way.</h3>
         <ul><li>NMC-compliant</li></ul>
@@ -672,6 +672,12 @@ form .btn{width:100%;margin-top:6px}
     var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target);} }); },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     document.querySelectorAll('.reveal').forEach(function(el){ var i=[].indexOf.call(el.parentNode.children,el); el.style.transitionDelay=Math.min(i,4)*70+'ms'; io.observe(el); });
   } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
+  // Fail-safe: also reveal anything on screen on scroll, resize and load, so content never stays hidden in viewers
+  // where IntersectionObserver does not fire (e.g. an embedded frame sized to the whole page).
+  function sweep(){ var vh=window.innerHeight||document.documentElement.clientHeight;
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<vh&&r.bottom>0) el.classList.add('in'); }); }
+  addEventListener('scroll',sweep,{passive:true}); addEventListener('resize',sweep); addEventListener('load',sweep); sweep();
+  setTimeout(function(){ document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ if(el.getBoundingClientRect().top<(window.innerHeight||0)) el.classList.add('in'); }); },1500);
 })();
 </script>
 </body>
