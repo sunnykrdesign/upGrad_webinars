@@ -312,6 +312,9 @@ form .btn{width:100%;margin-top:6px}
 .take-grid li:hover{border-color:var(--red)}.take-grid li:hover svg{transform:translateX(6px)}
 .portrait svg.sil{position:absolute;bottom:0;left:50%;width:78%;transform:translateX(-50%);color:#26262B}
 .portrait .lbl{position:absolute;top:22px;left:24px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portrait .sample{z-index:1;top:auto;bottom:24px;left:auto;right:20px;background:rgba(10,10,12,.7);color:rgba(255,255,255,.85);padding:7px 10px;backdrop-filter:blur(6px)}
+.portrait::after{z-index:1}
 .spk h2.cond{font-size:clamp(56px,7.4vw,120px);line-height:.88;margin:22px 0 16px}
 .stat b{font-stretch:76%;text-transform:uppercase;font-weight:800;font-size:clamp(28px,3vw,44px);letter-spacing:-.01em}
 .aud a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 22px;gap:24px;align-items:baseline;padding:30px 0;transition:padding .35s var(--ease)}
@@ -400,7 +403,7 @@ form .btn{width:100%;margin-top:6px}
   <div class="wrap">
     <div class="rule reveal"><span class="lbl">Know your speaker</span><span class="lbl">Live Q&amp;A</span></div>
     <div class="spk">
-      <div class="portrait reveal" role="img" aria-label="Expert photo placeholder"><svg class="sil" viewBox="0 0 200 200" aria-hidden="true"><path fill="currentColor" d="M100 22a40 40 0 110 80 40 40 0 010-80zm0 92c44 0 80 24 80 62v24H20v-24c0-38 36-62 80-62z"/></svg><span class="lbl">[Expert photo]</span></div>
+      <div class="portrait reveal"><img src="assets/img/speaker.jpg" alt="Sample portrait standing in for the speaker's photo"><span class="lbl sample">Sample photo · replace with speaker</span></div>
       <div class="reveal">
         <span class="lbl r">Your expert</span>
         <h2 class="cond">[Speaker Name]</h2>
