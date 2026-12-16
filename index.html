@@ -36,7 +36,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-stretch:112%;font-weight:700;letter-spa
 #hdr{position:fixed;inset:0 0 auto;z-index:60;color:#fff;transition:background .35s,backdrop-filter .35s}
 #hdr.scrolled{background:rgba(14,14,16,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:80px}
-.logo{font:600 12px/1 var(--disp);letter-spacing:.16em;padding:10px 14px;border:1px dashed rgba(255,255,255,.55)}
+.logo{display:block}.logo img{height:26px;width:auto}footer .logo img{height:30px}
 .nav-links{display:flex;align-items:center;gap:36px;font-size:15px}
 .nav-links a:not(.btn){opacity:.8;transition:opacity .2s}.nav-links a:not(.btn):hover{opacity:1}
 .nav .btn{height:44px;padding:0 20px;font-size:14px}
@@ -358,7 +358,7 @@ h1,h2,h3,h4{letter-spacing:-.045em}
 </svg>
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#top" class="logo" aria-label="upGrad home">[LOGO]</a>
+    <a href="#top" class="logo" aria-label="upGrad home"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#about">About the session</a>
       <a href="#speaker">Speaker</a>
@@ -574,7 +574,7 @@ h1,h2,h3,h4{letter-spacing:-.045em}
   <div class="wrap">
     <div class="ft">
       <div>
-        <span class="logo">[LOGO]</span>
+        <span class="logo"><img src="assets/img/upgrad-logo.png" alt="upGrad" width="784" height="201"></span>
         <h4>Let’s stay connected<span class="dot">.</span></h4>
       </div>
       <ul class="soc">
