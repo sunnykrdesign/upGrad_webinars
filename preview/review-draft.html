@@ -9,10 +9,10 @@
 <meta name="theme-color" content="#0E0E10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0E0E10;--ink2:#17171A;--paper:#F3F0EA;--white:#fff;--red:#E3242B;--red-d:#C21B22;--mute:#5F5F68;--line:rgba(14,14,16,.16);--lw:rgba(255,255,255,.16);
-  --disp:'Archivo',system-ui,sans-serif;--body:'Geist',system-ui,-apple-system,sans-serif;--max:1320px;--g:clamp(20px,4.4vw,64px);--ease:cubic-bezier(.2,.7,.2,1)}
+  --circ:'Circular Std','Circular XX','CircularXX','Circular','Figtree',system-ui,-apple-system,sans-serif;--disp:var(--circ);--body:var(--circ);--max:1320px;--g:clamp(20px,4.4vw,64px);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{font:16px/1.6 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -148,7 +148,7 @@ h2{font-size:clamp(38px,5.4vw,80px)}
 .stories{--sp:clamp(24px,3vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 calc(-1*var(--sp))}
 .story{padding:0 var(--sp);border-left:1px solid var(--line);display:flex;flex-direction:column}
 .story:first-child{border-left:0}
-.qm{font:800 120px/.7 var(--disp);color:var(--red);height:56px;display:block}
+.qm{width:52px;height:52px;color:var(--red);display:block}
 .story .lbl{color:var(--mute);margin:28px 0 18px}
 .story blockquote{font:500 clamp(19px,1.55vw,23px)/1.42 var(--disp);font-stretch:100%;letter-spacing:-.012em;margin-bottom:36px}
 .story figcaption{margin-top:auto;display:flex;gap:14px;align-items:center;padding-top:22px;border-top:1px solid var(--line)}
@@ -294,7 +294,9 @@ form .btn{width:100%;margin-top:6px}
 }
 
 /* refinements */
-.cond{font-stretch:70%;text-transform:uppercase;font-weight:800;letter-spacing:-.005em}
+/* Circular-style type tuning: geometric sans reads best in sentence case with tight tracking */
+h1,h2,h3,h4{letter-spacing:-.045em}
+.cond{font-weight:800;letter-spacing:-.05em}
 .btn{position:relative;overflow:hidden;isolation:isolate;--fill:var(--ink);--on:#fff}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transform:translateY(101%);transition:transform .45s var(--ease)}
 .btn:hover{background:var(--red);color:var(--on)}.btn:hover::before{transform:none}
@@ -305,7 +307,7 @@ form .btn{width:100%;margin-top:6px}
 .mq-track{display:flex;flex:none;align-items:center;gap:56px;padding-right:56px;animation:mq 70s linear infinite}
 .mq:hover .mq-track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-100%)}}
-.mq span{display:inline-flex;align-items:center;gap:18px;font:800 clamp(30px,3.4vw,52px)/1 var(--disp);font-stretch:70%;text-transform:uppercase;white-space:nowrap}
+.mq span{display:inline-flex;align-items:center;gap:18px;font:700 clamp(28px,3vw,46px)/1 var(--disp);letter-spacing:-.04em;white-space:nowrap}
 .mq svg{width:40px;height:27px;border-radius:2px}
 .mq i{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
 .take-grid li{transition:border-color .3s}
@@ -316,8 +318,8 @@ form .btn{width:100%;margin-top:6px}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .portrait .sample{z-index:1;top:auto;bottom:24px;left:auto;right:20px;background:rgba(10,10,12,.7);color:rgba(255,255,255,.85);padding:7px 10px;backdrop-filter:blur(6px)}
 .portrait::after{z-index:1}
-.spk h2.cond{font-size:clamp(56px,7.4vw,120px);line-height:.88;margin:22px 0 16px}
-.stat b{font-stretch:76%;text-transform:uppercase;font-weight:800;font-size:clamp(28px,3vw,44px);letter-spacing:-.01em}
+.spk h2.cond{font-size:clamp(48px,6vw,96px);line-height:.92;margin:22px 0 16px}
+.stat b{font-weight:700;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.035em}
 .aud a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 22px;gap:24px;align-items:baseline;padding:30px 0;transition:padding .35s var(--ease)}
 .aud li{display:block;padding:0}.aud li:hover{padding-left:0}
 .aud a:hover{padding-left:14px}.aud a:hover b{color:var(--red)}
@@ -332,7 +334,7 @@ form .btn{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
-<div style="position:relative;z-index:70;background:#111;color:#fff;font:600 14px/1.4 Geist,system-ui,sans-serif;text-align:center;padding:10px 16px;border-bottom:3px solid #E3242B">Design draft – not a live page. Registration is turned off and nothing you type is sent or saved.</div>
+<div style="position:relative;z-index:70;background:#111;color:#fff;font:600 14px/1.4 Figtree,system-ui,sans-serif;text-align:center;padding:10px 16px;border-bottom:3px solid #E3242B">Design draft – not a live page. Registration is turned off and nothing you type is sent or saved.</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="f-us" viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><g fill="#b22234"><rect width="22" height="1.15"/><rect y="2.3" width="22" height="1.15"/><rect y="4.6" width="22" height="1.15"/><rect y="6.9" width="22" height="1.15"/><rect y="9.2" width="22" height="1.15"/><rect y="11.5" width="22" height="1.15"/><rect y="13.85" width="22" height="1.15"/></g><rect width="9.5" height="8" fill="#3c3b6e"/></symbol>
@@ -513,13 +515,13 @@ form .btn{width:100%;margin-top:6px}
     <div class="rule reveal"><span class="lbl">Student stories</span><span class="lbl">In their words</span></div>
     <h2 class="reveal" style="max-width:20ch;margin-bottom:clamp(48px,6vw,96px)">From aspiration to admit. Their journeys, in their words<span class="dot">.</span></h2>
     <div class="stories">
-      <figure class="story reveal"><span class="qm" aria-hidden="true">“</span><span class="lbl">[Key outcome]</span>
+      <figure class="story reveal"><svg class="qm" aria-hidden="true"><use href="#quote"/></svg><span class="lbl">[Key outcome]</span>
         <blockquote>[Student testimonial — 2–3 lines in the student's own words about their study abroad journey and how upGrad helped.]</blockquote>
         <figcaption><span class="av"><svg><use href="#i-user"/></svg></span><span><b>[Student Name]</b><small>[Course], [University], [Country]</small></span></figcaption></figure>
-      <figure class="story reveal"><span class="qm" aria-hidden="true">“</span><span class="lbl">[Key outcome]</span>
+      <figure class="story reveal"><svg class="qm" aria-hidden="true"><use href="#quote"/></svg><span class="lbl">[Key outcome]</span>
         <blockquote>[Student testimonial — 2–3 lines in the student's own words about their study abroad journey and how upGrad helped.]</blockquote>
         <figcaption><span class="av"><svg><use href="#i-user"/></svg></span><span><b>[Student Name]</b><small>[Course], [University], [Country]</small></span></figcaption></figure>
-      <figure class="story reveal"><span class="qm" aria-hidden="true">“</span><span class="lbl">[Key outcome]</span>
+      <figure class="story reveal"><svg class="qm" aria-hidden="true"><use href="#quote"/></svg><span class="lbl">[Key outcome]</span>
         <blockquote>[Student testimonial — 2–3 lines in the student's own words about their study abroad journey and how upGrad helped.]</blockquote>
         <figcaption><span class="av"><svg><use href="#i-user"/></svg></span><span><b>[Student Name]</b><small>[Course], [University], [Country]</small></span></figcaption></figure>
     </div>
