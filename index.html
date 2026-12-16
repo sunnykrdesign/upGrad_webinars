@@ -10,8 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <style>
+/* Circular (licensed): drop the three .woff2 files into assets/fonts/ and they load automatically. Until then, an installed copy or Figtree is used. */
+@font-face{font-family:'CircularXX TT';font-weight:400 450;font-style:normal;font-display:swap;src:local('CircularXX TT Book'),local('CircularXXTT-Book'),url('assets/fonts/CircularXXTT-Book.woff2') format('woff2')}
+@font-face{font-family:'CircularXX TT';font-weight:500;font-style:normal;font-display:swap;src:local('CircularXX TT Medium'),local('CircularXXTT-Medium'),url('assets/fonts/CircularXXTT-Medium.woff2') format('woff2')}
+@font-face{font-family:'CircularXX TT';font-weight:700;font-style:normal;font-display:swap;src:local('CircularXX TT Bold'),local('CircularXXTT-Bold'),url('assets/fonts/CircularXXTT-Bold.woff2') format('woff2')}
 :root{--ink:#0E0E10;--ink2:#17171A;--paper:#F3F0EA;--white:#fff;--red:#E3242B;--red-d:#C21B22;--mute:#5F5F68;--line:rgba(14,14,16,.16);--lw:rgba(255,255,255,.16);
-  --circ:'Circular Std','Circular XX','CircularXX','Circular','Figtree',system-ui,-apple-system,sans-serif;--disp:var(--circ);--body:var(--circ);--max:1320px;--g:clamp(20px,4.4vw,64px);--ease:cubic-bezier(.2,.7,.2,1)}
+  --circ:'CircularXX TT','CircularXXTT','Circular XX','CircularXX','Circular Std','Circular','Figtree',system-ui,-apple-system,sans-serif;--disp:var(--circ);--body:var(--circ);--max:1320px;--g:clamp(20px,4.4vw,64px);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{font:16px/1.6 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
