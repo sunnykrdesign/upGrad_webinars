@@ -13,7 +13,7 @@ const fs = require('fs');
   const times = mode === 'all' ? Array.from({ length: 480 }, (_, i) => i / 30) : mode.split(',').map(Number);
   const t0 = Date.now();
   for (let i = 0; i < times.length; i++) {
-    const data = await page.evaluate((t) => { window.renderAt(t); return document.querySelector('canvas').toDataURL('image/jpeg', 0.95); }, times[i]);
+    const data = await page.evaluate((t) => { window.renderAt(t); return document.getElementById('out').toDataURL('image/jpeg', 0.95); }, times[i]);
     const name = mode === 'all' ? `f${String(i).padStart(4, '0')}.jpg` : `t${times[i]}.jpg`;
     fs.writeFileSync(`${out}/${name}`, Buffer.from(data.split(',')[1], 'base64'));
     if (i % 30 === 0) console.log('frame', i, ((Date.now() - t0) / 1000).toFixed(1) + 's');

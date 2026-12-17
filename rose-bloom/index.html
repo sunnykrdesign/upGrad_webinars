@@ -74,6 +74,7 @@ renderer.domElement.style.height = '640px';
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(36, 720 / 1280, 0.01, 100);
+camera.setViewOffset(W, H, 0, 210 * SS, W, H);
 const flower = new THREE.Group();
 scene.add(flower);
 
@@ -445,8 +446,8 @@ const lerp = (a, b, t) => a + (b - a) * t;
 // camera keys: [time, azimuth(deg), elevation(deg), distance, targetY]
 const KEYS = [
   [0.0, 0, 26, 8.6, 0.32], [1.5, 6, 27, 8.3, 0.32],
-  [1.5, -10, 8, 7.8, -0.95], [3.9, -2, 10, 7.3, -0.85],
-  [4.3, 0, 12, 7.4, -0.6], [5.6, 8, 24, 9.0, 0.32],
+  [1.5, -10, 8, 8.4, -0.45], [3.9, -2, 10, 7.9, -0.38],
+  [4.3, 0, 12, 7.9, -0.2], [5.6, 8, 24, 9.0, 0.32],
   [7.8, 18, 32, 7.8, 0.32],
   [8.6, 30, 42, 4.2, 0.6], [9.6, 48, 55, 2.5, 0.7],
   [10.6, 72, 48, 2.3, 0.6], [11.4, 92, 52, 2.9, 0.6],
@@ -459,6 +460,111 @@ function camAt(t) {
   const a = KEYS[i], b = KEYS[Math.min(i + 1, KEYS.length - 1)];
   const k = b[0] > a[0] ? sm(a[0], b[0], t) : 0;
   return a.map((x, j) => lerp(x, b[j], k));
+}
+
+// ---------- code panel overlay (index.html typing the 120 lines) ----------
+const LANGS = [
+ ['English','I love you'],['Hindi','मैं तुमसे प्यार करता हूँ'],['Gujarati','હું તને પ્રેમ કરું છું'],['Bengali','আমি তোমাকে ভালোবাসি'],
+ ['Punjabi','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ'],['Marathi','मी तुझ्यावर प्रेम करतो'],['Tamil','நான் உன்னை காதலிக்கிறேன்'],['Telugu','నేను నిన్ను ప్రేమిస్తున్నాను'],
+ ['Kannada','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ'],['Malayalam','ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു'],['Odia','ମୁଁ ତୁମକୁ ଭଲ ପାଏ'],['Assamese','মই তোমাক ভাল পাওঁ'],
+ ['Nepali','म तिमीलाई माया गर्छु'],['Sinhala','මම ඔයාට ආදරෙයි'],['Urdu','میں تم سے محبت کرتا ہوں'],['Sanskrit','अहं त्वां स्निह्यामि'],
+ ['Sindhi','مان توسان پيار ڪريان ٿو'],['Konkani','हांव तुजेर मोग करता'],['Maithili','हम अहाँ सँ प्रेम करैत छी'],['Bhojpuri','हम तोहसे प्यार करीला'],
+ ['Spanish','Te quiero'],['French','Je t\u2019aime'],['Italian','Ti amo'],['Portuguese','Eu te amo'],['German','Ich liebe dich'],
+ ['Dutch','Ik hou van jou'],['Catalan','T\u2019estimo'],['Galician','Quérote'],['Romanian','Te iubesc'],['Sicilian','Ti vogghiu beni'],
+ ['Neapolitan','Te voglio bene'],['Sardinian','Ti amo'],['Corsican','Ti tengu caru'],['Occitan','T\u2019aimi'],['Basque','Maite zaitut'],
+ ['Latin','Te amo'],['Afrikaans','Ek het jou lief'],['West Frisian','Ik hâld fan dy'],['Low German','Ik heff di leev'],
+ ['Luxembourgish','Ech hunn dech gär'],['Yiddish','איך האָב דיך ליב'],['Swiss German','Ich ha di gärn'],['Swedish','Jag älskar dig'],
+ ['Norwegian','Jeg elsker deg'],['Danish','Jeg elsker dig'],['Icelandic','Ég elska þig'],['Faroese','Eg elski teg'],
+ ['Finnish','Minä rakastan sinua'],['Estonian','Ma armastan sind'],['Hungarian','Szeretlek'],['Latvian','Es tevi mīlu'],
+ ['Lithuanian','Aš tave myliu'],['Polish','Kocham cię'],['Czech','Miluji tě'],['Slovak','Ľúbim ťa'],['Slovenian','Ljubim te'],
+ ['Croatian','Volim te'],['Serbian','Волим те'],['Bosnian','Volim te'],['Macedonian','Те сакам'],['Bulgarian','Обичам те'],
+ ['Russian','Я тебя люблю'],['Ukrainian','Я тебе кохаю'],['Belarusian','Я цябе кахаю'],['Albanian','Të dua'],['Greek','Σ\u2019 αγαπώ'],
+ ['Armenian','Ես քեզ սիրում եմ'],['Georgian','მიყვარხარ'],['Irish','Tá grá agam duit'],['Scottish Gaelic','Tha gaol agam ort'],
+ ['Welsh','Rwy\u2019n dy garu di'],['Breton','Da garout a ran'],['Maltese','Inħobbok'],['Turkish','Seni seviyorum'],
+ ['Azerbaijani','Səni sevirəm'],['Kazakh','Мен сені жақсы көремін'],['Uzbek','Men seni sevaman'],['Kyrgyz','Мен сени сүйөм'],
+ ['Turkmen','Men seni söýýärin'],['Tatar','Мин сине яратам'],['Mongolian','Би чамд хайртай'],['Uyghur','مەن سىزنى ياخشى كۆرىمەن'],
+ ['Arabic','أحبك'],['Hebrew','אני אוהב אותך'],['Persian','دوستت دارم'],['Pashto','زه تا سره مینه لرم'],['Kurdish','Ez ji te hez dikim'],
+ ['Tajik','Ман туро дӯст медорам'],['Chinese (Simplified)','我爱你'],['Chinese (Traditional)','我愛你'],['Japanese','愛してる'],
+ ['Korean','사랑해'],['Vietnamese','Anh yêu em'],['Thai','ฉันรักเธอ'],['Lao','ຂ້ອຍຮັກເຈົ້າ'],['Tok Pisin','Mi laikim yu tumas'],
+ ['Fijian','Au domoni iko'],['Indonesian','Aku cinta kamu'],['Malay','Saya cintakan awak'],['Filipino','Mahal kita'],
+ ['Javanese','Aku tresna marang kowe'],['Sundanese','Abdi bogoh ka anjeun'],['Cebuano','Gihigugma ko ikaw'],['Ilocano','Ay-ayaten ka'],
+ ['Malagasy','Tiako ianao'],['Hawaiian','Aloha au iā \u02bboe'],['Māori','Aroha ahau ki a koe'],['Samoan','Ou te alofa ia te oe'],
+ ['Swahili','Nakupenda'],['Zulu','Ngiyakuthanda'],['Xhosa','Ndiyakuthanda'],['Yoruba','Mo nífẹ̀ẹ́ rẹ'],['Amharic','እወድሃለሁ'],
+ ['Hausa','Ina son ki'],['Esperanto','Mi amas vin'],['Igbo','A hụrụ m gị n\u2019anya'],['Somali','Waan ku jeclahay'],
+ ['Haitian Creole','Mwen renmen ou'],['Guarani','Rohayhu'],['Quechua','Munakuyki'],
+];
+if (LANGS.length !== 120) console.log('LANGS length', LANGS.length);
+const FINAL = '// 120 lines. one flower. go to sleep.';
+
+const out = document.createElement('canvas');
+out.id = 'out'; out.width = W; out.height = H;
+out.style.cssText = 'width:360px;height:640px';
+document.body.appendChild(out);
+renderer.domElement.style.display = 'none';
+const octx = out.getContext('2d');
+const MONO = `${17 * SS}px "JetBrains Mono","FreeSerif","DejaVu Sans",monospace`;
+const C = { lang: '#e9dcdd', str: '#d9475e', punct: '#cfc1c3', num: '#7d6b6e', comment: '#cfc1c3' };
+
+// segments of a line: [text, color]
+function lineSegs(i) {
+  if (i === LANGS.length) return [[FINAL, C.comment]];
+  const [l, p] = LANGS[i];
+  return [['[', C.punct], [`'${l}'`, C.lang], [', ', C.punct], [`'${p}'`, C.str], ['],', C.punct]];
+}
+function segLen(segs) { return segs.reduce((n, s) => n + [...s[0]].length, 0); }
+function rrect(x, y, w, h, r) { octx.beginPath(); octx.roundRect(x, y, w, h, r); }
+
+// state of the editor at time t: index of the line being typed + chars typed
+function editorState(t) {
+  if (t < 1.5) { const L = 44 + t * 4.4; return { line: Math.floor(L), frac: L % 1 }; }        // hook: Danish..Latvian
+  const L = (t - 1.5) * 9.6;
+  if (L < 120) return { line: Math.floor(L), frac: L % 1 };
+  // final comment: "// 120 lines" then pause, then the rest
+  const a = t - (1.5 + 120 / 9.6);
+  const full = [...FINAL].length, first = '// 120 lines'.length;
+  let chars = a < 0.5 ? (a / 0.5) * first : a < 0.9 ? first : first + Math.min(1, (a - 0.9) / 0.6) * (full - first);
+  return { line: 120, frac: Math.min(chars / full, 1), done: chars >= full };
+}
+
+function drawPanel(t) {
+  const s = SS, px = 34 * s, py = 886 * s, pw = 652 * s, ph = 216 * s;
+  octx.save();
+  octx.shadowColor = 'rgba(0,0,0,0.6)'; octx.shadowBlur = 24 * s;
+  rrect(px, py, pw, ph, 14 * s); octx.fillStyle = '#140a0c'; octx.fill();
+  octx.restore();
+  rrect(px, py, pw, ph, 14 * s); octx.strokeStyle = 'rgba(255,90,110,0.06)'; octx.lineWidth = s; octx.stroke();
+  // tab
+  octx.font = `${15 * s}px "JetBrains Mono",monospace`; octx.textBaseline = 'middle';
+  octx.fillStyle = '#e0566a'; octx.fillText('index.html', 56 * s, 906 * s);
+  octx.fillStyle = '#d9475e'; octx.fillRect(56 * s, 919 * s, 92 * s, 2.5 * s);
+  // lines
+  const st = editorState(t);
+  const lh = 23.3 * s, y0 = 942 * s, maxRows = 7;
+  const first = Math.max(0, st.line - (maxRows - 1));
+  octx.save(); rrect(px, py, pw, ph, 14 * s); octx.clip();
+  for (let i = first; i <= st.line; i++) {
+    const row = i - first, y = y0 + row * lh;
+    const cur = i === st.line;
+    if (cur) { octx.fillStyle = '#2a171b'; octx.fillRect(px, y - lh / 2, pw, lh); }
+    octx.font = MONO;
+    octx.fillStyle = C.num; octx.textAlign = 'right';
+    octx.fillText(String(i + 1), 85 * s, y);
+    octx.textAlign = 'left';
+    const segs = lineSegs(i);
+    let budget = cur ? Math.floor(st.frac * segLen(segs)) : Infinity;
+    let x = 105 * s;
+    for (const [txt, col] of segs) {
+      if (budget <= 0) break;
+      const chars = [...txt], shown = chars.slice(0, budget).join('');
+      budget -= chars.length;
+      octx.fillStyle = col; octx.fillText(shown, x, y);
+      x += octx.measureText(shown).width;
+    }
+    if (cur && (!st.done || Math.floor(t * 2) % 2 === 0)) {   // caret (blinks once typing is done)
+      octx.fillStyle = '#f3e9ea'; octx.fillRect(x + 2 * s, y - 10 * s, 2 * s, 20 * s);
+    }
+  }
+  octx.restore();
 }
 
 window.renderAt = (t) => {
@@ -475,6 +581,9 @@ window.renderAt = (t) => {
   camera.position.set(Math.sin(A) * Math.cos(E) * dist, ty + Math.sin(E) * dist, Math.cos(A) * Math.cos(E) * dist);
   camera.lookAt(0, ty, 0);
   renderer.render(scene, camera);
+  octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H);
+  octx.drawImage(renderer.domElement, 0, 0);
+  drawPanel(t);
 };
 window.renderAt(parseFloat(params.get('t') || '6.5'));
 window.READY = true;
