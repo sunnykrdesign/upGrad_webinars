@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const params = new URLSearchParams(location.search);
+const SS = parseFloat(params.get('ss') || '2');
+const W = 720 * SS, H = 1280 * SS;
+
+// ---------- "I love you" phrases ----------
+const PHRASES = [
+ 'I love you','Je t\'aime','Te amo','Ich liebe dich','Ti amo','Eu te amo','Ik hou van jou','Jag älskar dig',
+ 'Jeg elsker deg','Jeg elsker dig','Minä rakastan sinua','Ég elska þig','Kocham cię','Miluji tě','Milujem ťa',
+ 'Szeretlek','Te iubesc','Обичам те','Я тебя люблю','Я тебе кохаю','Volim te','Ljubim te','Σ\'αγαπώ',
+ 'Seni seviyorum','Mahal kita','Aku cinta kamu','Saya cintakan awak','Anh yêu em','Em yêu anh',
+ 'Nakupenda','Ngiyakuthanda','Ndiyakuthanda','Ek het jou lief','Mi amas vin','Te quiero','T\'estimo',
+ 'Maite zaitut','Amo-te','Tá grá agam duit','Rwy\'n dy garu di','Tha gaol agam ort','Da garout a ran',
+ 'Inħobbok','Aš tave myliu','Es tevi mīlu','Ma armastan sind','Te dua','Те сакам','Ik hâld fan dy',
+ 'Ech hunn dech gär','Ik heff di leev','אני אוהב אותך','איך האב דיך ליב','أحبك','دوستت دارم','میں تم سے محبت کرتا ہوں',
+ 'मैं तुमसे प्यार करता हूँ','मी तुझ्यावर प्रेम करतो','আমি তোমাকে ভালোবাসি','ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ','હું તને પ્રેમ કરું છું',
+ 'நான் உன்னை காதலிக்கிறேன்','ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ','నేను నిన్ను ప్రేమిస్తున్నాను','ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു',
+ '我爱你','我愛你','愛してる','사랑해','ฉันรักเธอ','Мен сені жақсы көремін','Men seni sevaman','Bi chamd khairtai',
+ 'Aloha au iā ʻoe','Aroha au ki a koe','Ou te alofa ia te oe','Ndagukunda','Nigukunda','Mo nifẹ rẹ','A hụrụ m gị n\'anya',
+ 'Ina son ka','Ninakupenda','Lo amo','Mi aime yu','Mwen renmen ou','Rakastan sinua','Ti voglio bene',
+ 'Jag älskar dig','Ich hab dich lieb','Je t\'adore','Te ador','Kocham Cię','Seni çok seviyorum',
+ 'Ana bahebak','Ani ohev otach','Volim te','Te sakam','Unë të dua','Ես քեզ սիրում եմ','მიყვარხარ',
+ 'Mən səni sevirəm','Ман туро дӯст медорам','Сени сүйөм','Nagligivaget','Ka tsotlehile','Ke a go rata',
+ 'Ndimakukonda','Nakupenda sana','Gihigugma ko ikaw','Iniibig kita','Aku tresno kowe','Kuring bogoh ka anjeun',
+ 'Mohabbat','Sarang','Liebe','Amore','Amor','Любовь','Αγάπη','愛','사랑','ความรัก','प्यार','I love you'
+];
+
+// ---------- text atlas ----------
+const COLS = 4, ROWS = 64, CW = 1024, CH = 32;
+const atlasCanvas = document.createElement('canvas');
+atlasCanvas.width = COLS * CW; atlasCanvas.height = ROWS * CH;
+const actx = atlasCanvas.getContext('2d');
+actx.fillStyle = '#fff';
+actx.textBaseline = 'middle';
+actx.font = '25px "FreeSerif","DejaVu Serif",serif';
+const glyphs = [];
+for (let i = 0; i < Math.min(PHRASES.length, COLS * ROWS); i++) {
+  const c = i % COLS, r = Math.floor(i / COLS);
+  const txt = PHRASES[i];
+  const w = Math.min(CW - 8, Math.ceil(actx.measureText(txt).width) + 10);
+  actx.fillText(txt, c * CW + 4, r * CH + CH / 2 + 1);
+  glyphs.push({ u0: c * CW / atlasCanvas.width, v0: r * CH / atlasCanvas.height,
+                u1: (c * CW + w) / atlasCanvas.width, v1: (r + 1) * CH / atlasCanvas.height,
+                aspect: w / CH });
+}
+const atlas = new THREE.CanvasTexture(atlasCanvas);
+atlas.flipY = false;
+atlas.anisotropy = 8;
+atlas.generateMipmaps = true;
+atlas.minFilter = THREE.LinearMipmapLinearFilter;
+
+// ---------- deterministic random ----------
+let seed = 1234567;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.setClearColor(0x000000, 1);
+document.body.appendChild(renderer.domElement);
+renderer.domElement.style.width = '360px';
+renderer.domElement.style.height = '640px';
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 720 / 1280, 0.01, 100);
+const flower = new THREE.Group();
+scene.add(flower);
+
+// ---------- petal definition (shared GLSL) ----------
+const NPET = 36;
+const TEXT_H = 0.020;
+
+const PETAL_GLSL = /* glsl */`
+uniform float uBloom;
+float petalOpen(float f){
+  float s = (1.0 - f) * 0.42;
+  return smoothstep(s, s + 0.58, uBloom);
+}
+float petalW(float v, float wid){
+  return wid * (0.30 + 0.70 * sin(min(v / 0.78, 1.0) * 1.5707963));
+}
+// petal params: phi (azimuth), f (layer 0 inner .. 1 outer), rnd
+vec3 petalPoint(float phi, float f, float rr, float u, float v){
+  float o = petalOpen(f);
+  float len = 0.78 + 0.42 * f;
+  float wid = 0.26 + 0.52 * f;
+  float thC = 0.22 + 0.40 * f;
+  float thO = 0.10 + 1.20 * pow(f, 0.95);
+  float cuC = -(0.45 + 0.95 * f);
+  float cuO = 0.10 + 1.00 * f * f;
+  float th0 = mix(thC, thO, o);
+  float curl = mix(cuC, cuO, o);
+  float r = 0.025 + 0.10 * f;
+  float z = -0.05 * f;
+  float dv = v / 10.0;
+  for (int i = 0; i < 10; i++){
+    float s = (float(i) + 0.5) * dv;
+    float th = th0 + curl * s * s;
+    r += sin(th) * len * dv;
+    z += cos(th) * len * dv;
+  }
+  float th = th0 + curl * v * v;
+  float w = petalW(v, wid);
+  float x = u * w;
+  // cup toward the flower axis / up
+  float cup = (0.30 + 0.25 * (1.0 - o)) * u * u * w;
+  vec2 n2 = vec2(-cos(th), sin(th));
+  r += n2.x * cup; z += n2.y * cup;
+  // tip ruffle and rolled-back edges on open outer petals
+  z += 0.025 * f * o * sin(u * 7.0 + rr * 20.0) * v * v * v;
+  float roll = 0.10 * f * o * pow(abs(u), 3.0) * v * v;
+  r += roll * sin(th) * 0.0 + roll * 0.2; z -= roll;
+  float Rw = max(r, 0.09 + 0.08 * f);
+  float ang = phi + x / Rw;
+  return vec3(r * cos(ang), z, r * sin(ang));
+}
+vec3 petalNormal(float phi, float f, float rr, float u, float v){
+  float e = 0.01;
+  vec3 pu = petalPoint(phi, f, rr, u + e, v) - petalPoint(phi, f, rr, u - e, v);
+  vec3 pv = petalPoint(phi, f, rr, u, v + e) - petalPoint(phi, f, rr, u, max(v - e, 0.0));
+  return normalize(cross(pv, pu));
+}
+`;
+
+const COMMON_FRAG = /* glsl */`
+uniform vec3 uLightDir;
+float shade(vec3 n, vec3 viewDir){
+  float d = abs(dot(n, uLightDir));
+  float rim = pow(1.0 - abs(dot(n, viewDir)), 2.0);
+  return 0.50 + 0.75 * d + 0.40 * rim;
+}
+`;
+
+const uniforms = {
+  uBloom: { value: 1 },
+  uAssemble: { value: 10 },   // seconds since assembly start (large = done)
+  uLightDir: { value: new THREE.Vector3(0.3, 0.9, 0.5).normalize() },
+  uAtlas: { value: atlas },
+  uBackAlpha: { value: 1 },
+};
+
+// ---------- petal list ----------
+const petals = [];
+for (let k = 0; k < NPET; k++) {
+  const f = k / (NPET - 1);
+  petals.push({ phi: k * 2.39996323 + 0.3, f, rr: rnd() });
+}
+
+// ---------- petal text instances ----------
+function vmax(u) { return 0.80 + 0.20 * Math.sqrt(Math.max(0, 1 - u * u)); }
+const pt = { petal: [], line: [], glyph: [], anim: [] };
+let textCount = 0;
+for (const p of petals) {
+  const len = 0.78 + 0.42 * p.f;
+  const wid = 0.26 + 0.52 * p.f;
+  const nL = Math.max(6, Math.round((2 * wid * 0.85) / (TEXT_H * 1.18)));
+  for (const side of [1, -1]) {
+    for (let li = 0; li < nL; li++) {
+      const u = -0.97 + 1.94 * (li + 0.5) / nL;
+      const vm = vmax(u);
+      let v = 0.03 + rnd() * 0.05;
+      while (v < vm - 0.02) {
+        const g = Math.floor(rnd() * glyphs.length);
+        const gl = glyphs[g];
+        let dv = (gl.aspect * TEXT_H) / len;
+        let g1 = gl.u1;
+        if (v + dv > vm) { // truncate the phrase at the petal edge
+          const frac = (vm - v) / dv;
+          if (frac < 0.25) break;
+          g1 = gl.u0 + (gl.u1 - gl.u0) * frac; dv = vm - v;
+        }
+        pt.petal.push(p.phi, p.f, p.rr, side);
+        pt.line.push(u, v, v + dv, rnd());
+        pt.glyph.push(gl.u0, gl.v0, g1, gl.v1);
+        pt.anim.push(rnd(), rnd() < 0.5 ? -1 : 1, rnd(), rnd());
+        v += dv + TEXT_H * 0.35;
+        textCount++;
+      }
+    }
+  }
+}
+
+const quad = new THREE.PlaneGeometry(1, 1, 8, 1);
+function instGeo(attrs) {
+  const g = new THREE.InstancedBufferGeometry();
+  g.index = quad.index;
+  g.setAttribute('position', quad.getAttribute('position'));
+  g.setAttribute('uv', quad.getAttribute('uv'));
+  let n = 0;
+  for (const [name, arr] of Object.entries(attrs)) {
+    g.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(arr), 4));
+    n = arr.length / 4;
+  }
+  g.instanceCount = n;
+  return g;
+}
+
+// assembly: instances stream in horizontally (screen-ish) and settle
+const ASSEMBLE_GLSL = /* glsl */`
+uniform float uAssemble;
+vec3 assemble(vec3 target, vec4 anim, float order, out float vis){
+  float delay = order * 1.25 + anim.x * 0.25;
+  float p = clamp((uAssemble - delay) / 0.85, 0.0, 1.0);
+  vis = step(0.0001, uAssemble - delay);
+  float e = 1.0 - pow(1.0 - p, 3.0);
+  float L = (1.5 + 5.0 * anim.z) * anim.y;
+  vec3 off = vec3(L * (1.0 - e), (fract(anim.w * 7.31) - 0.5) * 3.0 * (1.0 - e), (anim.z - 0.5) * 2.0 * (1.0 - e));
+  return target + off;
+}
+`;
+
+const petalTextMat = new THREE.ShaderMaterial({
+  uniforms,
+  side: THREE.DoubleSide,
+  vertexShader: PETAL_GLSL + ASSEMBLE_GLSL + /* glsl */`
+    attribute vec4 aPetal; attribute vec4 aLine; attribute vec4 aGlyph; attribute vec4 aAnim;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vView; varying float vEdge; varying float vRnd; varying float vVis; varying float vF; varying float vSide; varying float vPet;
+    void main(){
+      float a = position.x + 0.5;
+      float b = position.y;
+      float v = mix(aLine.y, aLine.z, a);
+      float f = aPetal.y;
+      float wid = 0.26 + 0.52 * f;
+      float w = petalW(v, wid);
+      float u = aLine.x + b * ${TEXT_H.toFixed(4)} / max(w, 0.02);
+      vec3 p = petalPoint(aPetal.x, f, aPetal.z, u, v);
+      vec3 n = petalNormal(aPetal.x, f, aPetal.z, u, v);
+      p += n * aPetal.w * 0.0045;
+      float vis;
+      vec3 wp = (modelMatrix * vec4(p, 1.0)).xyz;
+      float order = clamp(0.12 + 0.55 * aAnim.w + 0.25 * (1.0 - f), 0.0, 1.0);
+      wp = assemble(wp, aAnim, order, vis);
+      vVis = vis;
+      vN = normalize(mat3(modelMatrix) * n) * aPetal.w;
+      vView = normalize(cameraPosition - wp);
+      vUv = vec2(mix(aGlyph.x, aGlyph.z, aPetal.w > 0.0 ? a : 1.0 - a), mix(aGlyph.y, aGlyph.w, 0.5 - b));
+      vEdge = smoothstep(0.55, 1.0, v / (0.80 + 0.20 * sqrt(max(0.0, 1.0 - aLine.x * aLine.x))));
+      vRnd = aLine.w; vF = f; vSide = smoothstep(0.72, 0.97, abs(aLine.x)); vPet = aPetal.z;
+      gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
+    }`,
+  fragmentShader: COMMON_FRAG + /* glsl */`
+    uniform sampler2D uAtlas;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vView; varying float vEdge; varying float vRnd; varying float vVis; varying float vF; varying float vSide; varying float vPet;
+    void main(){
+      if (vVis < 0.5) discard;
+      float al = texture2D(uAtlas, vUv).a;
+      if (al < 0.28) discard;
+      float s = shade(normalize(vN), normalize(vView));
+      vec3 deep = vec3(0.62, 0.03, 0.08);
+      vec3 red  = vec3(1.00, 0.13, 0.20);
+      vec3 hi   = vec3(1.00, 0.50, 0.52);
+      vec3 c = mix(deep, red, 0.35 + 0.65 * vRnd);
+      c = mix(c, hi, max(vEdge, vSide * 0.8) * 0.6);
+      c *= 0.78 + 0.40 * vPet;
+      c *= s;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+});
+const petalText = new THREE.Mesh(instGeo({ aPetal: pt.petal, aLine: pt.line, aGlyph: pt.glyph, aAnim: pt.anim }), petalTextMat);
+petalText.frustumCulled = false;
+flower.add(petalText);
+
+// ---------- petal backing surfaces (for occlusion, dark crimson) ----------
+const backGeo = new THREE.InstancedBufferGeometry();
+const pg = new THREE.PlaneGeometry(2, 1, 24, 28);
+backGeo.index = pg.index;
+backGeo.setAttribute('position', pg.getAttribute('position'));
+backGeo.setAttribute('aPetal', new THREE.InstancedBufferAttribute(new Float32Array(petals.flatMap(p => [p.phi, p.f, p.rr, 0])), 4));
+backGeo.instanceCount = NPET;
+const backMat = new THREE.ShaderMaterial({
+  uniforms, side: THREE.DoubleSide,
+  polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+  vertexShader: PETAL_GLSL + /* glsl */`
+    attribute vec4 aPetal; varying vec2 vUV; varying vec3 vN; varying vec3 vView;
+    void main(){
+      float u = position.x; float v = position.y + 0.5;
+      vUV = vec2(u, v);
+      vec3 p = petalPoint(aPetal.x, aPetal.y, aPetal.z, u, v);
+      vN = normalize(mat3(modelMatrix) * petalNormal(aPetal.x, aPetal.y, aPetal.z, u, v));
+      vec3 wp = (modelMatrix * vec4(p, 1.0)).xyz;
+      vView = normalize(cameraPosition - wp);
+      gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
+    }`,
+  fragmentShader: COMMON_FRAG + /* glsl */`
+    uniform float uBackAlpha;
+    varying vec2 vUV; varying vec3 vN; varying vec3 vView;
+    float bayer(vec2 p){ vec2 q = mod(floor(p), 4.0); return fract(sin(dot(q, vec2(12.9898,78.233))) * 43758.5453); }
+    void main(){
+      float vm = 0.80 + 0.20 * sqrt(max(0.0, 1.0 - vUV.x * vUV.x));
+      if (vUV.y > vm) discard;
+      if (bayer(gl_FragCoord.xy) > uBackAlpha) discard;
+      float s = shade(normalize(vN), normalize(vView));
+      gl_FragColor = vec4(vec3(0.30, 0.018, 0.045) * s, 1.0);
+    }`,
+});
+const petalBack = new THREE.Mesh(backGeo, backMat);
+petalBack.frustumCulled = false;
+flower.add(petalBack);
+
+// ---------- stem, sepals, leaves (static, CPU-built) ----------
+const st = { p0: [], p1: [], nrm: [], glyph: [], anim: [] };
+function addStaticText(a, b, n, gl, frac) {
+  st.p0.push(a.x, a.y, a.z, 0);
+  st.p1.push(b.x, b.y, b.z, rnd());
+  st.nrm.push(n.x, n.y, n.z, 0);
+  st.glyph.push(gl.u0, gl.v0, gl.u0 + (gl.u1 - gl.u0) * frac, gl.v1);
+  st.anim.push(rnd(), rnd() < 0.5 ? -1 : 1, rnd(), rnd());
+}
+// fill a parametric surface S(u in [-1,1], v in [0,1]) with lines of text along v
+function fillSurface(S, lenFn, nLines, vmaxFn, sides = [1, -1]) {
+  for (const side of sides) {
+    for (let li = 0; li < nLines; li++) {
+      const u = -0.96 + 1.92 * (li + 0.5) / nLines;
+      const vm = vmaxFn(u);
+      let v = rnd() * 0.04;
+      const L = lenFn(u);
+      while (v < vm - 0.01) {
+        const gl = glyphs[Math.floor(rnd() * glyphs.length)];
+        let dv = gl.aspect * TEXT_H / L, frac = 1;
+        if (v + dv > vm) { frac = (vm - v) / dv; if (frac < 0.25) break; dv = vm - v; }
+        const a = S(u, v), b = S(u, v + dv);
+        const e = 0.01;
+        const du = S(u + e, v + dv / 2).sub(S(u - e, v + dv / 2));
+        const n = new THREE.Vector3().subVectors(b, a).cross(du).normalize().multiplyScalar(side);
+        a.addScaledVector(n, 0.004); b.addScaledVector(n, 0.004);
+        addStaticText(a, b, n, gl, frac);
+        v += dv + TEXT_H * 0.35;
+      }
+    }
+  }
+}
+
+const stemCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0, -0.02, 0), new THREE.Vector3(0.02, -0.7, 0.01), new THREE.Vector3(-0.04, -1.5, 0.0),
+  new THREE.Vector3(0.03, -2.4, -0.02), new THREE.Vector3(0.0, -4.2, 0.0), new THREE.Vector3(0.02, -7.0, 0.0)]);
+const STEM_R = 0.04;
+function stemFrame(t) {
+  const p = stemCurve.getPointAt(t), tg = stemCurve.getTangentAt(t);
+  const side = new THREE.Vector3(1, 0, 0).cross(tg).normalize(), bin = tg.clone().cross(side).normalize();
+  return { p, tg, side, bin };
+}
+const STEM_LEN = stemCurve.getLength();
+fillSurface((u, v) => {
+  const F = stemFrame(Math.min(Math.max(v, 0), 1));
+  const ang = u * Math.PI;
+  return F.p.clone().addScaledVector(F.side, Math.cos(ang) * STEM_R).addScaledVector(F.bin, Math.sin(ang) * STEM_R);
+}, () => STEM_LEN, 14, () => 1, [1]);
+
+// leaf surface factory
+function leafSurface(base, dir, up, length, width, bend, tilt) {
+  dir = dir.clone().normalize();
+  const side = dir.clone().cross(up).normalize();
+  const nrm = side.clone().cross(dir).normalize();
+  return (u, v) => {
+    const w = width * Math.sin(Math.PI * Math.min(Math.max(v, 0), 1) ** 0.75) * (1 - 0.25 * v);
+    const along = dir.clone().multiplyScalar(v * length);
+    const droop = nrm.clone().multiplyScalar(-bend * v * v * length + 0.12 * Math.abs(u) * w * tilt);
+    return base.clone().add(along).add(droop).addScaledVector(side, u * w);
+  };
+}
+const leafDefs = [];
+// sepals under the bloom
+for (let i = 0; i < 5; i++) {
+  const a = i / 5 * Math.PI * 2 + 0.4;
+  const d = new THREE.Vector3(Math.cos(a), -0.55, Math.sin(a));
+  leafDefs.push({ S: leafSurface(new THREE.Vector3(0, -0.03, 0), d, new THREE.Vector3(0, 1, 0), 0.32, 0.07, 0.6, 1), len: 0.32, nL: 6 });
+}
+// two leaves on the stem
+for (const [t, a, L] of [[0.22, 0.5, 0.66], [0.34, Math.PI + 0.3, 0.6], [0.28, 2.2, 0.48]]) {
+  const F = stemFrame(t);
+  const d = new THREE.Vector3(Math.cos(a), 0.55, Math.sin(a));
+  leafDefs.push({ S: leafSurface(F.p.clone(), d, new THREE.Vector3(0, 1, 0), L, L * 0.36, 0.35, 1), len: L, nL: 20 });
+}
+for (const ld of leafDefs) fillSurface(ld.S, () => ld.len, ld.nL, () => 1);
+
+const staticMat = new THREE.ShaderMaterial({
+  uniforms, side: THREE.DoubleSide,
+  vertexShader: ASSEMBLE_GLSL + /* glsl */`
+    attribute vec4 aP0; attribute vec4 aP1; attribute vec4 aN; attribute vec4 aGlyph; attribute vec4 aAnim;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vView; varying float vRnd; varying float vVis;
+    void main(){
+      float a = position.x + 0.5; float b = position.y;
+      vec3 along = aP1.xyz - aP0.xyz;
+      vec3 across = normalize(cross(aN.xyz, along));
+      vec3 p = mix(aP0.xyz, aP1.xyz, a) + across * b * ${TEXT_H.toFixed(4)};
+      vec3 wp = (modelMatrix * vec4(p, 1.0)).xyz;
+      float vis;
+      float order = clamp(0.30 * (1.0 + p.y / 7.0) + 0.25 * aP1.w, 0.0, 1.0);
+      wp = assemble(wp, aAnim, order, vis);
+      vVis = vis;
+      vN = normalize(mat3(modelMatrix) * aN.xyz);
+      vView = normalize(cameraPosition - wp);
+      vUv = vec2(mix(aGlyph.x, aGlyph.z, a), mix(aGlyph.y, aGlyph.w, 0.5 - b));
+      vRnd = aP1.w;
+      gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
+    }`,
+  fragmentShader: COMMON_FRAG + /* glsl */`
+    uniform sampler2D uAtlas;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vView; varying float vRnd; varying float vVis;
+    void main(){
+      if (vVis < 0.5) discard;
+      if (texture2D(uAtlas, vUv).a < 0.28) discard;
+      float s = shade(normalize(vN), normalize(vView));
+      vec3 c = mix(vec3(0.12, 0.42, 0.20), vec3(0.30, 0.72, 0.38), vRnd) * s;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+});
+const staticText = new THREE.Mesh(instGeo({ aP0: st.p0, aP1: st.p1, aN: st.nrm, aGlyph: st.glyph, aAnim: st.anim }), staticMat);
+staticText.frustumCulled = false;
+flower.add(staticText);
+
+// green backing for stem & leaves
+const greenBackMat = new THREE.ShaderMaterial({
+  uniforms, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+  vertexShader: `varying vec3 vN; varying vec3 vView; void main(){ vec3 wp=(modelMatrix*vec4(position,1.0)).xyz; vN=normalize(mat3(modelMatrix)*normal); vView=normalize(cameraPosition-wp); gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.0);} `,
+  fragmentShader: COMMON_FRAG + `uniform float uBackAlpha; varying vec3 vN; varying vec3 vView;
+    void main(){ if (fract(sin(dot(mod(floor(gl_FragCoord.xy),4.0), vec2(12.9898,78.233)))*43758.5453) > uBackAlpha) discard;
+      gl_FragColor = vec4(vec3(0.015,0.06,0.03)*shade(normalize(vN),normalize(vView)),1.0);} `,
+});
+flower.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 80, STEM_R * 0.92, 10, false), greenBackMat));
+for (const ld of leafDefs) {
+  const nu = 12, nv = 20, pos = [], idx = [];
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const q = ld.S(-1 + 2 * i / nu, j / nv); pos.push(q.x, q.y, q.z); }
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i; idx.push(a, a + 1, a + nu + 1, a + 1, a + nu + 2, a + nu + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  flower.add(new THREE.Mesh(g, greenBackMat));
+}
+
+window.TEXT_COUNT = textCount + st.p0.length / 4;
+
+// ---------- timeline ----------
+const sm = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+// camera keys: [time, azimuth(deg), elevation(deg), distance, targetY]
+const KEYS = [
+  [0.0, 0, 26, 8.6, 0.32], [1.5, 6, 27, 8.3, 0.32],
+  [1.5, -10, 8, 7.8, -0.95], [3.9, -2, 10, 7.3, -0.85],
+  [4.3, 0, 12, 7.4, -0.6], [5.6, 8, 24, 9.0, 0.32],
+  [7.8, 18, 32, 7.8, 0.32],
+  [8.6, 30, 42, 4.2, 0.6], [9.6, 48, 55, 2.5, 0.7],
+  [10.6, 72, 48, 2.3, 0.6], [11.4, 92, 52, 2.9, 0.6],
+  [12.3, 100, 46, 6.6, 0.3], [13.3, 104, 28, 10.5, -0.6],
+  [14.4, 108, 18, 11.6, -0.95], [16.0, 112, 16, 11.8, -0.95],
+];
+function camAt(t) {
+  let i = 0;
+  while (i < KEYS.length - 1 && KEYS[i + 1][0] <= t) i++;
+  const a = KEYS[i], b = KEYS[Math.min(i + 1, KEYS.length - 1)];
+  const k = b[0] > a[0] ? sm(a[0], b[0], t) : 0;
+  return a.map((x, j) => lerp(x, b[j], k));
+}
+
+window.renderAt = (t) => {
+  const hook = t < 1.5;
+  if (hook) { uniforms.uBloom.value = 1; uniforms.uAssemble.value = 100; uniforms.uBackAlpha.value = 1; }
+  else {
+    uniforms.uAssemble.value = t - 1.5;
+    uniforms.uBackAlpha.value = sm(3.0, 3.9, t);
+    uniforms.uBloom.value = sm(4.0, 6.4, t);
+  }
+  flower.rotation.y = t * 0.18;
+  const [, az, el, dist, ty] = camAt(t);
+  const A = az * Math.PI / 180, E = el * Math.PI / 180;
+  camera.position.set(Math.sin(A) * Math.cos(E) * dist, ty + Math.sin(E) * dist, Math.cos(A) * Math.cos(E) * dist);
+  camera.lookAt(0, ty, 0);
+  renderer.render(scene, camera);
+};
+window.renderAt(parseFloat(params.get('t') || '6.5'));
+window.READY = true;
+</script>
+</body>
+</html>
