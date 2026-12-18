@@ -62,10 +62,10 @@ html{scroll-behavior:smooth}
 <main id="top">
 <!-- FIRST FOLD: what it is, when, who is speaking, and the CTA. Nothing else. -->
 <section id="about" class="bg-gradient-bg-section">
-  <div class="mx-auto max-w-1440 px-4 md:px-spacing40 lg:px-spacing100 grid items-center gap-spacing32 py-spacing32 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-spacing64 lg:py-spacing48">
+  <div class="mx-auto max-w-1440 px-4 md:px-spacing40 lg:px-spacing100 grid items-center gap-spacing32 py-spacing32 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-spacing64 lg:py-spacing40">
     <div>
       <span class="inline-flex items-center gap-spacing8 rounded-40 bg-dark-red px-spacing12 py-spacing4 text-captionSmall font-medium uppercase tracking-wide text-white"><span class="size-[0.375rem] rounded-full bg-white"></span>Free Expert Talk</span>
-      <h1 class="mt-spacing16 text-heading1.2 font-medium text-black text-balance lg:text-heading1">Exclusive Scholarship Opportunities to <em class="not-italic text-dark-red">Study Abroad</em></h1>
+      <h1 class="mt-spacing16 max-w-[40rem] text-heading1.2 font-medium text-black text-balance lg:text-3.5xl">Exclusive Scholarship Opportunities to <em class="not-italic text-dark-red">Study Abroad</em></h1>
       <p class="mt-spacing12 max-w-[32rem] text-bodySmall text-grey-666 text-pretty md:text-bodyNormal">Find out which scholarships you qualify for and how to fund your global degree — live, from an expert.</p>
       <div id="hero-facts" class="mt-spacing24 flex flex-wrap gap-spacing12"><div class="flex items-center gap-spacing12 rounded-12 border border-system-stroke-default bg-white px-spacing16 py-spacing8"><svg class="size-5 shrink-0 text-dark-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><span class="block text-captionSmall text-grey-666">Date</span><b class="block whitespace-nowrap text-bodySmall font-medium text-black">Mon, 7 Dec</b></span></div><div class="flex items-center gap-spacing12 rounded-12 border border-system-stroke-default bg-white px-spacing16 py-spacing8"><svg class="size-5 shrink-0 text-dark-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><span class="block text-captionSmall text-grey-666">Time</span><b class="block whitespace-nowrap text-bodySmall font-medium text-black">7:30 PM IST</b></span></div></div>
       <div class="mt-spacing24 flex flex-wrap items-center gap-x-spacing16 gap-y-spacing12">
@@ -73,16 +73,14 @@ html{scroll-behavior:smooth}
         <span class="text-captionNormal text-grey-666">No fees · Limited seats · Live Q&amp;A</span>
       </div>
     </div>
-    <aside id="speaker" class="group/c flex overflow-hidden rounded-16 bg-grey-1a lg:flex-col" aria-label="Know your speaker">
-      <div class="relative w-[38%] shrink-0 overflow-hidden bg-greyscale-6 lg:w-full">
-        <img class="size-full object-cover object-[50%_20%] transition-transform duration-500 group-hover/c:scale-105 motion-reduce:transition-none motion-reduce:group-hover/c:scale-100 lg:aspect-[4/3]" src="assets/img/speaker.jpg" alt="Portrait of the speaker (sample image)">
-        <span class="absolute left-spacing8 top-spacing8 rounded-4 bg-white px-spacing6 py-spacing2 text-captionSmall text-grey-666">Sample speaker</span>
-      </div>
-      <div class="flex flex-col justify-center gap-spacing4 p-spacing16 lg:p-spacing20">
-        <span class="text-captionSmall font-medium uppercase tracking-wide text-primary-tint-3">Know Your Speaker</span>
-        <h2 class="text-title3 font-medium text-white md:text-title2">Dr. Meera Krishnan</h2>
-        <p class="text-captionNormal text-grey-ccc">Head of Scholarships &amp; Admissions, upGrad Abroad</p>
-        <ul role="list" class="mt-spacing8 flex flex-wrap gap-spacing6"><li class="rounded-4 border border-white/20 px-spacing8 py-spacing2 text-captionSmall text-white">12+ years in admissions</li><li class="rounded-4 border border-white/20 px-spacing8 py-spacing2 text-captionSmall text-white">3,000+ students guided</li><li class="rounded-4 border border-white/20 px-spacing8 py-spacing2 text-captionSmall text-white">USA · UK · Germany</li></ul>
+    <aside id="speaker" class="group/c relative mx-auto aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-24 bg-greyscale-6 lg:max-w-none" aria-label="Know your speaker">
+      <img class="absolute inset-0 size-full object-cover object-[50%_15%] transition-transform duration-500 group-hover/c:scale-105 motion-reduce:transition-none motion-reduce:group-hover/c:scale-100" src="assets/img/speaker.jpg" alt="Portrait of the speaker (sample image)">
+      <span class="absolute left-spacing12 top-spacing12 rounded-4 bg-white/90 px-spacing6 py-spacing2 text-captionSmall text-grey-666">Sample speaker</span>
+      <div class="absolute inset-x-spacing12 bottom-spacing12 rounded-16 bg-white p-spacing16">
+        <span class="text-captionSmall font-medium uppercase tracking-wide text-primary-shade-1">Know Your Speaker</span>
+        <h2 class="mt-spacing2 text-title3 font-medium text-black">Dr. Meera Krishnan</h2>
+        <p class="text-captionSmall text-grey-666">Head of Scholarships &amp; Admissions, upGrad Abroad</p>
+        <ul role="list" class="mt-spacing8 flex flex-wrap gap-spacing6"><li class="rounded-40 bg-light-grey-2 px-spacing10 py-spacing2 text-captionSmall text-grey-333">12+ years in admissions</li><li class="rounded-40 bg-light-grey-2 px-spacing10 py-spacing2 text-captionSmall text-grey-333">3,000+ students guided</li><li class="rounded-40 bg-light-grey-2 px-spacing10 py-spacing2 text-captionSmall text-grey-333">USA · UK · Germany</li></ul>
       </div>
     </aside>
   </div>
