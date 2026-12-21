@@ -177,6 +177,11 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
 @media(max-width:767px){.o1 .txt{padding:40px 0 32px}.o1 h1{font-size:40px}.o1 .sub{font-size:16px}.o1 .when{gap:18px}.o1 .when b{font-size:18px}.o1 .art{height:380px;margin:0 -16px}.o1 .b1,.o1 .b3{right:0}.o1 .nm{right:16px;bottom:20px}
 .o1 .tk{padding:48px 0}.o1 .tk .top{display:flex;flex-direction:column;align-items:stretch;gap:20px}.o1 .tk h2{font-size:30px}.o1 .tk ul{grid-template-columns:1fr 1fr;gap:0}.o1 .tk li,.o1 .tk li+li{padding:24px 12px 0 0;border:0}.o1 .tk li:nth-child(even){padding-left:12px;border-left:1px solid #e6e6e6}.o1 .n{font-size:36px}.o1 .tk h3{margin-top:12px;font-size:16px}.o1 .tk p{font-size:13px}}
 </style>
+<style id="hero-blocks-edge">
+/* On screens wider than 1440px the red and dark blocks run to the right edge of the window
+   instead of stopping at the content width. Their left edges stay where they are. */
+@media(min-width:1024px){.o1 .b1{left:calc(22% + 100px);right:-100vw;width:auto}.o1 .b3{left:calc(60% + 100px);right:-100vw;width:auto}}
+</style>
 <div class="ov o1"><section id="about" class="hero"><div class="wrap"><div class="g"><div class="txt"><span class="tag"><i></i>Free Expert Talk · Live</span><h1>Exclusive Scholarship Opportunities to <em>Study Abroad</em></h1><p class="sub">Find out which scholarships you qualify for and how to fund your global degree — live, from an expert.</p>
 <div class="spm" aria-hidden="true"><span class="av"><img src="assets/img/speaker-cutout.webp" alt=""></span><div><small>Know your speaker</small><b>Dr. Meera Krishnan</b><span>Head of Scholarships &amp; Admissions, upGrad Abroad</span></div></div>
 <div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div>

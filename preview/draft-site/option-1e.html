@@ -194,6 +194,11 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
 /* The photo, colour blocks and dot pattern stay exactly as in Option 1B; only the speaker tag is raised. */
 @media(min-width:1024px){.o1 .nm{right:auto;left:0;bottom:24.6%;box-shadow:0 10px 30px rgba(0,0,0,.12)}}
 </style>
+<style id="hero-blocks-edge">
+/* On screens wider than 1440px the red and dark blocks run to the right edge of the window
+   instead of stopping at the content width. Their left edges stay where they are. */
+@media(min-width:1024px){.o1 .b1{left:calc(22% + 100px);right:-100vw;width:auto}.o1 .b3{left:calc(60% + 100px);right:-100vw;width:auto}}
+</style>
 <div class="ov o1"><section id="about" class="hero"><div class="wrap"><div class="g"><div class="txt"><span class="tag"><b>LIVE</b><span>Free expert talk</span></span><h1><span class="k"><span>Exclusive Scholarship</span> <span>Opportunities to</span></span> <em>Study Abroad<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C70 5 180 3 297 10" fill="none" stroke="#EE2C3C" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/></svg></em></h1><p class="sub">Find out which scholarships you qualify for and how to fund your global degree — live, from an expert.</p>
 <div class="spm" aria-hidden="true"><span class="av"><img src="assets/img/speaker-cutout.webp" alt=""></span><div><small>Know your speaker</small><b>Dr. Meera Krishnan</b><span>Head of Scholarships &amp; Admissions, upGrad Abroad</span></div></div>
 <div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div>
