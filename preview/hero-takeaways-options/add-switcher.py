@@ -1,6 +1,6 @@
 import re,sys
 GROUPS=[('Live',[('index.html','Current design')]),
-('New hero + takeaways options',[('option-1.html','Option 1 · Bold type + colour blocks'),('option-2.html','Option 2 · Framed event card'),('option-3.html','Option 3 · Photo banner + info bar'),('option-4.html','Option 4 · Form first')]),
+('New hero + takeaways',[('option-1.html','Option 1 · Bold type + colour blocks')]),
 ('Earlier iterations',[('iteration-1.html','Iteration 1 · First build from the PDF'),('iteration-2.html','Iteration 2 · Serif-accent redesign'),('iteration-3.html','Iteration 3 · Photo-led with glass hero'),('iteration-4.html','Iteration 4 · Editorial full-bleed hero'),('iteration-5.html','Iteration 5 · v2 on upGrad styles')])]
 PAGES=[x for _,g in GROUPS for x in g]
 def snippet(cur):
