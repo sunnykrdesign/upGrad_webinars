@@ -70,34 +70,31 @@ css='''
 .wl .eb{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--r)}
 .wl .eb::before{content:"";width:20px;height:2px;border-radius:2px;background:currentColor}
 .wl :focus-visible{outline:2px solid var(--r);outline-offset:3px}
-/* hero */
-.wl .hero{background:var(--paper);overflow:hidden}
-.wl .hero .g{display:grid;grid-template-columns:1.1fr .9fr;min-height:560px}
-.wl .txt{padding:72px 0 64px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.wl .tag{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:12.5px;font-weight:600;color:#33343a;box-shadow:0 1px 2px rgba(18,19,23,.04),0 10px 30px -12px rgba(18,19,23,.12)}
-.wl .tag b{display:inline-flex;align-items:center;gap:7px;background:var(--r);color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:.1em}
-.wl .tag b::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
-.wl h1{margin-top:22px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-weight:600;line-height:.9;font-size:96px}
-.wl h1 .k{display:block;font-size:.41em;line-height:1.32;letter-spacing:-.025em;margin-bottom:.1em}.wl h1 .k span{display:block}
-.wl h1 em{display:block;position:relative;width:max-content;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--r);letter-spacing:-.01em}
-.wl h1 em svg{position:absolute;left:2%;bottom:-.04em;width:96%;height:.16em}
-.wl .sub{margin-top:22px;font-size:18px;line-height:1.5;color:var(--g6);max-width:36ch}
-.wl .cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-.wl .meta{font-size:14px;color:var(--g6)}.wl .meta b{color:var(--ink);font-weight:600}
-.wl .art{position:relative}
-.wl .b1{position:absolute;top:0;right:-100vw;left:calc(30% + 100px);height:64%;background:var(--r)}
-.wl .b2{position:absolute;left:4%;bottom:0;width:52%;height:46%;background:#FFC9CE}
-.wl .b3{position:absolute;bottom:0;right:-100vw;left:calc(62% + 100px);height:36%;background:var(--ink)}
-.wl .dots{position:absolute;left:12%;top:14%;width:120px;height:120px;background-image:radial-gradient(var(--r) 2px,transparent 2.5px);background-size:16px 16px}
-.wl .ph{position:absolute;z-index:2;margin:0;border:6px solid #fff;background:#ddd;box-shadow:0 22px 44px -20px rgba(20,20,20,.45);overflow:hidden}
-.wl .ph img{display:block;width:100%;height:100%;object-fit:cover}
-.wl .ph1{width:200px;height:260px;left:12%;top:24%;transform:rotate(-5deg)}
-.wl .ph2{width:220px;height:290px;left:40%;top:10%;z-index:3}
-.wl .ph3{width:190px;height:250px;left:70%;top:30%;transform:rotate(5deg)}
-.wl .chip{position:absolute;z-index:4;left:30%;bottom:9%;display:flex;align-items:center;gap:12px;background:#fff;border-left:4px solid var(--r);padding:12px 18px 12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.wl .chip b{display:block;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:22px;font-weight:600;line-height:1.1}
-.wl .chip span{font-size:13px;color:var(--g6)}
-.wl .chip .av{display:flex}.wl .chip .av i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background-size:cover;background-position:center;margin-left:-8px}.wl .chip .av i:first-child{margin-left:0}
+/* hero: the PDF banner layout, cream version (option K) */
+.wl .hP .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.wl .hP .sub{line-height:1.5}.wl .hP h1 .k{line-height:1.32}.wl .hP .chip b{font-size:22px}
+.wl .hP{background:#fff;padding:24px 0 8px}
+.wl .hP .card{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;border-radius:28px;padding:48px 56px;min-height:400px}
+.wl .hP .txt{padding:0;position:relative;z-index:1}
+.wl .hP .pl{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.wl .hP .pl i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.wl .hP h1{margin-top:20px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:52px;line-height:1.06;letter-spacing:-.03em;max-width:17ch}
+.wl .hP h1 .k{display:inline;font-size:1em;letter-spacing:-.03em}
+.wl .hP h1 em{display:inline;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.2em;letter-spacing:-.01em;width:auto}
+.wl .hP .sub{margin-top:16px;max-width:44ch;font-size:17px}
+.wl .hP .cta{margin-top:26px}.wl .hP .btn{height:54px;border-radius:12px;padding:0 26px}
+.wl .hP .meta{font-size:14px;font-weight:600}
+.wl .hP .pics{position:relative;height:300px}
+.wl .hP figure{position:absolute;margin:0;width:31%;border-radius:18px;overflow:hidden;border:4px solid rgba(255,255,255,.9);box-shadow:0 24px 40px -22px rgba(0,0,0,.55)}
+.wl .hP figure img{display:block;width:100%;height:100%;object-fit:cover}
+.wl .hP .p1{left:0;top:16%;height:68%}.wl .hP .p2{left:34%;top:0;height:76%;z-index:2}.wl .hP .p3{left:68%;top:22%;height:68%}
+.wl .hP .chip{position:absolute;z-index:3;left:50%;bottom:-2%;transform:translateX(-50%);margin:0;white-space:nowrap;display:flex;align-items:center;gap:10px;border-radius:999px;padding:8px 20px 8px 8px;font-size:14.5px;font-weight:600;box-shadow:0 18px 30px -16px rgba(0,0,0,.45)}
+.wl .hP .chip b{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;margin-right:-4px}
+.wl .hP .ci{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%}.wl .hP .ci svg{width:16px;height:16px}
+@media(max-width:1023px){.wl .hP .card{grid-template-columns:1fr;padding:36px 28px;gap:32px}.wl .hP .pics{height:260px}}
+@media(max-width:767px){.wl .hP{padding:12px 0 0}.wl .hP .card{border-radius:22px;padding:28px 20px 32px}.wl .hP h1{font-size:34px}.wl .hP .sub{font-size:15px}.wl .hP .pics{height:210px}.wl .hP .chip{font-size:12.5px;padding:6px 14px 6px 6px}}
+.wl .cK .card{background:#F7F3EF;color:#141414;border:1px solid #ece4dc}
+.wl .cK .card::before{content:"";position:absolute;right:-60px;top:-60px;width:420px;height:420px;border-radius:50%;background:#FFD9DD}
+.wl .cK .pics{z-index:1}.wl .cK .pl{background:#EE2C3C;color:#fff}.wl .cK h1{font-weight:600}.wl .cK h1 em{color:#EE2C3C}.wl .cK .sub{color:#5f5f5f}.wl .cK .meta{color:#5f5f5f}
+.wl .cK figure{border-color:#fff}.wl .cK .p1{transform:rotate(-4deg)}.wl .cK .p3{transform:rotate(4deg)}.wl .cK .chip{background:#141414;color:#fff}.wl .cK .ci{background:#EE2C3C;color:#fff}
 /* list + side panel */
 .wl .main{padding:72px 0 88px;background:#fff}
 .wl .cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start}
@@ -170,10 +167,9 @@ css='''
 .wl .reg .note{margin-top:2px;font-size:12.5px;color:var(--g6);text-align:center}
 .wl .reg .msg{font-size:13px;color:#B5202C;text-align:center}
 /* responsive */
-@media(max-width:1279px){.wl .wrap{padding:0 40px}.wl .cols{grid-template-columns:minmax(0,1fr) 320px;gap:32px}.wl .b1,.wl .b3{right:-40px}.wl .b1{left:calc(30% + 40px)}.wl .b3{left:calc(62% + 40px)}.wl h1{font-size:80px}}
-@media(max-width:1023px){.wl .hero .g{grid-template-columns:1fr;min-height:0}.wl .art{height:380px}.wl .txt{padding:48px 0 32px}.wl .cols{grid-template-columns:1fr}.wl .side{position:static}.wl .b1{left:30%}.wl .b3{left:62%}}
-@media(max-width:767px){.wl .wrap{padding:0 16px}.wl .grid{grid-template-columns:1fr}.wl h1{font-size:58px}.wl h1 .k{font-size:.4em}.wl .sub{font-size:15.5px}.wl .btn{width:100%;justify-content:center}
-.wl .art{height:300px}.wl .ph1{width:120px;height:160px;left:4%;top:18%}.wl .ph2{width:140px;height:186px;left:34%;top:8%}.wl .ph3{width:118px;height:156px;left:68%;top:24%}.wl .chip{left:6%;bottom:6%}.wl .dots{display:none}
+@media(max-width:1279px){.wl .wrap{padding:0 40px}.wl .cols{grid-template-columns:minmax(0,1fr) 320px;gap:32px}}
+@media(max-width:1023px){.wl .cols{grid-template-columns:1fr}.wl .side{position:static}}
+@media(max-width:767px){.wl .wrap{padding:0 16px}.wl .grid{grid-template-columns:1fr}.wl .btn{width:100%;justify-content:center}
 .wl .main{padding:48px 0 64px}.wl h2{font-size:30px}.wl .wc{border-radius:24px}}
 '''
 html=f'''<!DOCTYPE html>
@@ -193,20 +189,13 @@ html=f'''<!DOCTYPE html>
 <body class="bg-white">
 {header}
 <main id="top" class="wl">
-<section class="hero" aria-labelledby="wl-title"><div class="wrap"><div class="g">
-  <div class="txt">
-    <span class="tag"><b>UPCOMING</b><span>Webinars</span></span>
-    <h1 id="wl-title"><span class="k"><span>Your study abroad questions,</span> <span>answered live by</span></span> <em>experts<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C70 5 180 3 297 10" fill="none" stroke="#EE2C3C" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+<section class="hero hP cK" aria-labelledby="wl-title"><div class="wrap"><div class="card">
+  <div class="txt"><span class="pl"><i></i>Upcoming webinars</span>
+    <h1 id="wl-title"><span class="k">Your study abroad questions, answered live by</span> <em>experts</em></h1>
     <p class="sub">Free sessions on scholarships, admissions, visas and funding. Join the 20K+ learners who started their journey here.</p>
-    <div class="cta"><a href="#webinars" class="btn">Explore Now {ARR}</a><p class="meta"><b>Free</b> · Live on Zoom · Expert Q&amp;A</p></div>
-  </div>
-  <div class="art" aria-hidden="true">
-    <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="dots"></i>
-    <figure class="ph ph1"><img src="assets/img/teen.jpg" alt=""></figure>
-    <figure class="ph ph2"><img src="assets/img/campus.jpg" alt=""></figure>
-    <figure class="ph ph3"><img src="assets/img/town.jpg" alt=""></figure>
-    <div class="chip"><span class="av"><i style="background-image:url(assets/img/teen.jpg)"></i><i style="background-image:url(assets/img/campus.jpg)"></i><i style="background-image:url(assets/img/town.jpg)"></i></span><span><b>20K+</b><span>learners now studying abroad</span></span></div>
-  </div>
+    <div class="cta"><a href="#webinars" class="btn">Explore Now {ARR}</a><p class="meta">Free · Live on Zoom · Expert Q&amp;A</p></div></div>
+  <div class="pics" aria-hidden="true"><figure class="p1"><img src="assets/img/teen.jpg" alt=""></figure><figure class="p2"><img src="assets/img/campus.jpg" alt=""></figure><figure class="p3"><img src="assets/img/town.jpg" alt=""></figure>
+    <p class="chip"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><b>20K+</b> learners now studying abroad</p></div>
 </div></div></section>
 
 <section class="main" id="webinars" aria-labelledby="wl-list"><div class="wrap"><div class="cols">
