@@ -41,6 +41,23 @@ V['1']=('''<style>
 .o1 .art img{position:absolute;bottom:0;left:50%;transform:translateX(-48%);height:96%;width:auto;z-index:2}
 .o1 .nm{position:absolute;z-index:3;right:0;bottom:36px;background:#fff;padding:14px 18px;border-left:4px solid var(--r);box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .o1 .nm b{display:block;font-size:17px}.o1 .nm span{font-size:13px;color:var(--g6)}.o1 .nm small{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--r);margin-bottom:4px}
+.o1 .cta{margin-top:36px}
+.o1 .spm{display:none}
+@media(max-width:767px){.o1 .g{min-height:0}.o1 .art{display:none}.o1 .txt{padding:28px 0 32px}.o1 .tag{font-size:12px;padding:5px 12px}.o1 h1{margin-top:16px;font-size:clamp(32px,9.4vw,38px)}.o1 .sub{margin-top:12px;font-size:15px}
+.o1 .spm{display:flex;align-items:center;gap:12px;margin-top:18px;padding:10px 14px 10px 10px;background:#fff;border-left:3px solid var(--r);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.o1 .spm .av{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,var(--r),#FFC9CE)}.o1 .spm img{width:100%;height:122%;object-fit:cover;object-position:top}
+.o1 .spm small{display:block;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--r)}.o1 .spm b{display:block;font-size:15px}.o1 .spm span{display:block;font-size:12px;color:var(--g6);line-height:1.35}
+.o1 .when{margin-top:clamp(12px,2.2vh,18px)}.o1 .cta{margin-top:clamp(12px,2.4vh,20px)}
+.o1 .txt{padding:clamp(14px,3vh,28px) 0 clamp(16px,3.2vh,32px)}.o1 h1{margin-top:clamp(10px,2vh,16px);line-height:1;font-size:clamp(30px,min(9.4vw,5.6vh),38px)}.o1 .sub{margin-top:clamp(8px,1.6vh,12px)}
+.o1 .spm{margin-top:clamp(12px,2.2vh,18px);padding:8px 12px 8px 8px}.o1 .spm .av{width:46px;height:46px}
+.o1 .when b{font-size:16px}.o1 .when .sep{height:32px}}
+/* first fold: on desktop the whole hero fits the screen below the header */
+@media(min-width:1024px){.o1 .g{min-height:clamp(460px,calc(100svh - 69px),720px)}
+.o1 .txt{padding:clamp(24px,5vh,60px) 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.o1 h1{margin-top:clamp(12px,2.2vh,22px);font-size:clamp(40px,min(6.4vh,4.5vw),64px);max-width:14ch}
+.o1 .sub{margin-top:clamp(10px,1.8vh,18px);font-size:clamp(15px,2vh,18px)}
+.o1 .when{margin-top:clamp(14px,3vh,30px)}.o1 .when b{font-size:clamp(18px,2.6vh,22px)}.o1 .when .sep{height:clamp(30px,4.6vh,40px)}
+.o1 .cta{margin-top:clamp(14px,3vh,30px)}.o1 .art img{height:94%}}
 .o1 .tk{padding:80px 0;background:#fff}.o1 .tk .top{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:22px}
 .o1 .tk h2{font-size:40px;font-weight:700;letter-spacing:-.025em;margin-top:8px}
 .o1 .tk ul{display:grid;grid-template-columns:repeat(4,1fr)}.o1 .tk li{padding:30px 28px 0 0}.o1 .tk li+li{padding-left:28px;border-left:1px solid #e6e6e6}
@@ -50,8 +67,9 @@ V['1']=('''<style>
 .o1 .tk{padding:48px 0}.o1 .tk .top{display:flex;flex-direction:column;align-items:stretch;gap:20px}.o1 .tk h2{font-size:30px}.o1 .tk ul{grid-template-columns:1fr 1fr;gap:0}.o1 .tk li,.o1 .tk li+li{padding:24px 12px 0 0;border:0}.o1 .tk li:nth-child(even){padding-left:12px;border-left:1px solid #e6e6e6}.o1 .n{font-size:36px}.o1 .tk h3{margin-top:12px;font-size:16px}.o1 .tk p{font-size:13px}}
 </style>
 <div class="ov o1"><section id="about" class="hero">'''+W+f'''<div class="g"><div class="txt"><span class="tag"><i></i>Free Expert Talk · Live</span><h1>{H1}</h1><p class="sub">{SUB}</p>
+<div class="spm" aria-hidden="true"><span class="av"><img src="{IMG}" alt=""></span><div><small>Know your speaker</small><b>{SPK[0]}</b><span>{SPK[1]}</span></div></div>
 <div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div>
-<div style="margin-top:36px"><a href="#register" data-register class="btn">Register Now {ARR}</a></div></div>
+<div class="cta"><a href="#register" data-register class="btn">Register Now {ARR}</a></div></div>
 <aside id="speaker" class="art" aria-label="Know your speaker"><i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i><i class="dots"></i><img src="{IMG}" alt="Portrait of the speaker"><div class="nm"><small>Know your speaker</small><b>{SPK[0]}</b><span>{SPK[1]}</span></div></aside></div></div></section>
 <section id="takeaways" class="tk">{W}<div class="top"><div><span class="eb">Key Takeaways</span><h2>What you'll walk away with</h2></div><a href="#register" data-register class="btn" style="background:var(--ink)">Save my seat {ARR}</a></div><ul role="list">{tk}</ul></div></section></div>''')
 # ---------- 2: Framed event card (Miro webinars) + checklist inside (Circle)

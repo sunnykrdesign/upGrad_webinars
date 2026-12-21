@@ -339,7 +339,9 @@ f.querySelectorAll('input,select,textarea,button[type=submit],button:not([type])
 f.querySelectorAll('button[type=submit],button:not([type])').forEach(function(b){b.textContent='Registration off in draft'});
 var n=document.createElement('p');n.className='draft-note';n.textContent='Registration is turned off in this draft, so nothing you type is sent or saved. The speaker shown is a sample.';f.insertBefore(n,f.firstChild);});}
 document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();},true);
-if(document.readyState!=='loading')lock();else document.addEventListener('DOMContentLoaded',lock);
+function mb(){var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
+function boot(){lock();mb();}
+if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot);
 document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='['||e.key===']')parent.postMessage({dsw:e.key},'*');});
 })();</script></head>
 <body>

@@ -13,7 +13,9 @@ f.querySelectorAll('input,select,textarea,button[type=submit],button:not([type])
 f.querySelectorAll('button[type=submit],button:not([type])').forEach(function(b){b.textContent='Registration off in draft'});
 var n=document.createElement('p');n.className='draft-note';n.textContent='Registration is turned off in this draft, so nothing you type is sent or saved. The speaker shown is a sample.';f.insertBefore(n,f.firstChild);});}
 document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();},true);
-if(document.readyState!=='loading')lock();else document.addEventListener('DOMContentLoaded',lock);
+function mb(){var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
+function boot(){lock();mb();}
+if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot);
 document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='['||e.key===']')parent.postMessage({dsw:e.key},'*');});
 })();</script>'''
 BAR='<div id="draft-bar" role="note"><b>Design draft – not a live page.</b> Registration is turned off and nothing you type is sent or saved. The speaker name and photo are samples, for review only.</div>'
@@ -38,7 +40,7 @@ body{{display:flex;flex-direction:column;height:100dvh}}
 #dsw select{{appearance:none;-webkit-appearance:none;background:#2a2a2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/14px;color:#fff;border:0;border-radius:8px;padding:0 32px 0 12px;height:36px;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;max-width:62vw}}
 #dsw select:focus-visible,#dsw button:focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
 #dsw .nav{{display:flex;gap:4px}}#dsw button{{width:36px;height:36px;border-radius:8px;border:0;background:#2a2a2a;color:#fff;cursor:pointer;font-size:16px}}#dsw button:hover{{background:#EE2C3C}}
-@media(max-width:767px){{#dsw{{left:8px;right:8px;bottom:84px;justify-content:space-between;padding-left:6px}}#dsw label{{display:none}}#dsw select{{flex:1;width:0;min-width:0;max-width:none;text-overflow:ellipsis}}}}
+@media(max-width:767px){{#dsw{{left:8px;right:8px;bottom:12px;transition:bottom .2s}}#dsw.up{{bottom:84px}}#dsw{{justify-content:space-between;padding-left:6px}}#dsw label{{display:none}}#dsw select{{flex:1;width:0;min-width:0;max-width:none;text-overflow:ellipsis}}}}
 </style></head><body>
 <iframe id="view" title="Design preview" src="current.html"></iframe>
 <div id="dsw" role="region" aria-label="Design version switcher"><label for="dsw-s">Design</label><select id="dsw-s">{opts}</select><span class="nav"><button type="button" data-d="-1" aria-label="Previous design">‹</button><button type="button" data-d="1" aria-label="Next design">›</button></span></div>
@@ -49,7 +51,8 @@ function step(d){{show(names[(names.indexOf(s.value)+d+names.length)%names.lengt
 s.addEventListener('change',()=>show(s.value,true));
 document.querySelectorAll('#dsw button').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.d)));
 addEventListener('keydown',e=>{{if(e.target.closest('input,textarea,select'))return;if(e.key==='[')step(-1);if(e.key===']')step(1);}});
-addEventListener('message',e=>{{if(e.source===v.contentWindow&&e.data&&e.data.dsw)step(e.data.dsw===']'?1:-1);}});
+addEventListener('message',e=>{{if(e.source!==v.contentWindow||!e.data)return;if(e.data.dsw)step(e.data.dsw===']'?1:-1);if('mbar' in e.data)document.getElementById('dsw').classList.toggle('up',!!e.data.mbar);}});
+v.addEventListener('load',()=>document.getElementById('dsw').classList.remove('up'));
 addEventListener('hashchange',()=>show(location.hash.slice(1)||'current',false));
 show(location.hash.slice(1)||'current',false);
 }}</script></body></html>'''

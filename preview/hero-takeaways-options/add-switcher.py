@@ -12,10 +12,10 @@ def snippet(cur):
 #dsw select{{appearance:none;-webkit-appearance:none;background:#2a2a2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/14px;color:#fff;border:0;border-radius:8px;padding:9px 32px 9px 12px;font:600 13px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;max-width:62vw}}
 #dsw select:focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
 #dsw .nav{{display:flex;gap:4px}}#dsw button{{width:32px;height:32px;border-radius:8px;border:0;background:#2a2a2a;color:#fff;cursor:pointer;font-size:15px}}#dsw button:hover{{background:#EE2C3C}}
-@media(max-width:767px){{#dsw{{left:8px;right:8px;bottom:84px;justify-content:space-between}}#dsw label{{display:none}}#dsw select{{flex:1;width:0;min-width:0;max-width:none;text-overflow:ellipsis}}}}
+@media(max-width:767px){{#dsw{{left:8px;right:8px;bottom:12px;transition:bottom .2s;}}#dsw.up{{bottom:84px;justify-content:space-between}}#dsw label{{display:none}}#dsw select{{flex:1;width:0;min-width:0;max-width:none;text-overflow:ellipsis}}}}
 </style>
 <div id="dsw" role="region" aria-label="Design version switcher"><label for="dsw-s">Design</label><select id="dsw-s">{opts}</select><span class="nav"><button type="button" data-d="-1" aria-label="Previous design">‹</button><button type="button" data-d="1" aria-label="Next design">›</button></span></div>
-<script>(function(){{var s=document.getElementById('dsw-s');function go(v){{location.href=v+location.hash}}
+<script>(function(){{var s=document.getElementById('dsw-s'),d=document.getElementById('dsw'),m=document.getElementById('mbar');function sync(){{d.classList.toggle('up',!!m&&!m.hidden)}}if(m){{new MutationObserver(sync).observe(m,{{attributes:true,attributeFilter:['hidden']}});sync();}}function go(v){{location.href=v+location.hash}}
 s.addEventListener('change',function(){{go(s.value)}});
 document.querySelectorAll('#dsw button').forEach(function(b){{b.addEventListener('click',function(){{var i=(s.selectedIndex+ +b.dataset.d+s.options.length)%s.options.length;go(s.options[i].value)}})}});
 document.addEventListener('keydown',function(e){{if(e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='['||e.key===']'){{var i=(s.selectedIndex+(e.key===']'?1:-1)+s.options.length)%s.options.length;go(s.options[i].value)}}}});}})();</script>
