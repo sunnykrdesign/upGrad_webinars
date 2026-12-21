@@ -4,7 +4,7 @@ Run from the repo root: python3 preview/draft-site/build-draft-site.py"""
 import re, os
 OUT='preview/draft-site'
 GROUPS=[('Live',[('index.html','current','Current design')]),
- ('New hero + takeaways',[('option-1.html','option-1','Option 1 · Bold type + colour blocks')]),
+ ('Option 1 hero + takeaways',[('option-1.html','option-1','Option 1 · Numbered row takeaways'),('option-1a.html','option-1a','Option 1A · Overlapping card'),('option-1b.html','option-1b','Option 1B · Dark tile grid'),('option-1c.html','option-1c','Option 1C · Journey timeline'),('option-1d.html','option-1d','Option 1D · Photo + checklist')]),
  ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1 · First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2 · Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3 · Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4 · Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5 · v2 on upGrad styles')])]
 LOCK='''<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}.draft-note{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#FCF0F1;color:#9c1c27;font:500 13px/1.4 system-ui,-apple-system,sans-serif}</style>
 <script>(function(){
