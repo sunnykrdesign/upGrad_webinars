@@ -20,6 +20,38 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style id="compact-stories">
+/* compact sign-up form */
+#register>div{max-width:26.5rem;border-radius:14px}
+#register>div>div:first-child{padding:16px 52px 14px 20px}
+#register #reg-title{font-size:18px;line-height:1.3;margin-top:2px;max-width:none}
+#register>div>div:first-child p{margin-top:4px}
+#reg-form{gap:10px;padding:16px 20px 18px}
+#reg-form label{gap:4px}
+#reg-form input,#reg-form select,#reg-form label>span>span:first-child{height:2.625rem}
+#reg-form .reg-row{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:480px){#reg-form .reg-row{grid-template-columns:1.15fr 1fr}}
+#reg-form button[type=submit]{margin-top:4px}
+#reg-form>p{margin-top:-2px;font-size:12px}
+/* scrollable student stories */
+.st-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.st-nav{display:flex;gap:8px;flex-shrink:0}
+.st-nav button{width:44px;height:44px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;display:flex;align-items:center;justify-content:center;color:#111;transition:background .15s,color .15s,opacity .15s}
+.st-nav button:hover:not(:disabled){background:#111;color:#fff}
+.st-nav button:disabled{opacity:.35;cursor:default}
+.st-nav button:focus-visible{outline:2px solid #EE2C3C;outline-offset:2px}
+.st-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;padding:6px 2px 14px;margin:0 -2px;scrollbar-width:none;overscroll-behavior-x:contain}
+.st-track::-webkit-scrollbar{display:none}
+.st-track>.story{flex:0 0 min(84%,22rem);scroll-snap-align:start}
+@media(min-width:768px){.st-track{gap:20px}.st-track>.story{flex-basis:calc((100% - 40px)/2.4)}}
+@media(min-width:1200px){.st-track{gap:24px}.st-track>.story{flex-basis:calc((100% - 48px)/3.25)}}
+.st-foot{display:flex;align-items:center;gap:16px;margin-top:8px}
+.st-bar{flex:1;height:3px;background:rgba(0,0,0,.08);border-radius:3px;overflow:hidden}
+.st-bar i{display:block;height:100%;background:#EE2C3C;border-radius:3px;width:30%;transform-origin:left;transition:margin-left .2s}
+.st-count{font-size:13px;color:#555;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
+@media(max-width:767px){.st-nav{display:none}}
+@media(prefers-reduced-motion:reduce){.st-track{scroll-behavior:auto}}
+</style>
 </head>
 <body class="bg-white">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -261,9 +293,9 @@ html{scroll-behavior:smooth}
 
 <section class="py-spacing40 md:py-spacing64">
   <div class="mx-auto max-w-1440 px-4 md:px-spacing40 lg:px-spacing100">
-    <span class="text-captionSmall font-medium uppercase tracking-wide text-primary-shade-1">Student Stories</span>
-    <h2 class="mt-spacing8 max-w-[44rem] text-heading3 font-semibold text-black text-balance md:text-heading2">From aspiration to admit. Their journeys, in their words<span class="text-dark-red">.</span></h2>
-    <div class="mt-spacing24 flex flex-col gap-spacing12 md:grid md:grid-cols-3 lg:mt-spacing32 lg:gap-spacing24">
+    <div class="st-head"><div><span class="text-captionSmall font-medium uppercase tracking-wide text-primary-shade-1">Student Stories</span>
+    <h2 class="mt-spacing8 max-w-[44rem] text-heading3 font-semibold text-black text-balance md:text-heading2">From aspiration to admit. Their journeys, in their words<span class="text-dark-red">.</span></h2></div><div class="st-nav"><button type="button" class="st-prev" aria-label="Previous stories"><svg class="size-4" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="st-next" aria-label="More stories"><svg class="size-4" aria-hidden="true"><use href="#arr"/></svg></button></div></div>
+    <div class="st-track mt-spacing24 lg:mt-spacing32" aria-label="Student stories" tabindex="0">
       <figure class="story relative flex flex-col rounded-24 bg-[#FFF6ED] p-spacing24 transition-transform duration-300 [clip-path:polygon(0_0,100%_0,100%_calc(100%-2.75rem),calc(100%-2.75rem)_100%,0_100%)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:p-spacing32">
         <span class="story-fold absolute bottom-0 right-0 size-[2.75rem] rounded-tl-12 bg-[#FFECCF] shadow-[-3px_-3px_8px_rgba(154,92,58,0.12)]" aria-hidden="true"></span>
         <svg class="size-8 text-dark-red" aria-hidden="true"><use href="#quote"/></svg>
@@ -297,8 +329,64 @@ html{scroll-behavior:smooth}
           </span>
           <span class="story-res mr-[2rem] shrink-0 text-right"><b class="block text-title2 font-medium text-dark-red">$10,000</b><span class="block text-captionSmall text-grey-333">scholarship</span></span>
         </figcaption>
+      </figure><figure class="story relative flex flex-col rounded-24 bg-[#FFF6ED] p-spacing24 transition-transform duration-300 [clip-path:polygon(0_0,100%_0,100%_calc(100%-2.75rem),calc(100%-2.75rem)_100%,0_100%)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:p-spacing32">
+        <span class="story-fold absolute bottom-0 right-0 size-[2.75rem] rounded-tl-12 bg-[#FFECCF] shadow-[-3px_-3px_8px_rgba(154,92,58,0.12)]" aria-hidden="true"></span>
+        <svg class="size-8 text-dark-red" aria-hidden="true"><use href="#quote"/></svg>
+        <blockquote class="mb-spacing24 mt-spacing20 text-bodySmall text-black text-pretty md:text-title3">I didn't know public universities in Germany charge almost nothing. The session changed my whole shortlist.</blockquote>
+        <figcaption class="mt-auto flex items-end justify-between gap-spacing12 border-t border-black/10 pt-spacing20">
+          <span class="flex min-w-0 items-center gap-spacing12">
+            <span class="flex size-12 shrink-0 items-center justify-center story-av rounded-full bg-white/70 text-bodySmall font-medium text-grey-666" aria-hidden="true">PS</span>
+            <span class="min-w-0"><b class="block text-bodySmall font-medium text-black">Priya Shah</b><span class="block text-captionSmall text-grey-333">TU Munich</span></span>
+          </span>
+          <span class="story-res mr-[2rem] shrink-0 text-right"><b class="block text-title2 font-medium text-dark-red">€0</b><span class="block text-captionSmall text-grey-333">tuition, public uni</span></span>
+        </figcaption>
+      </figure><figure class="story relative flex flex-col rounded-24 bg-[#FFF6ED] p-spacing24 transition-transform duration-300 [clip-path:polygon(0_0,100%_0,100%_calc(100%-2.75rem),calc(100%-2.75rem)_100%,0_100%)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:p-spacing32">
+        <span class="story-fold absolute bottom-0 right-0 size-[2.75rem] rounded-tl-12 bg-[#FFECCF] shadow-[-3px_-3px_8px_rgba(154,92,58,0.12)]" aria-hidden="true"></span>
+        <svg class="size-8 text-dark-red" aria-hidden="true"><use href="#quote"/></svg>
+        <blockquote class="mb-spacing24 mt-spacing20 text-bodySmall text-black text-pretty md:text-title3">My work experience counted for more than I thought. I learned how to frame it in my scholarship essay.</blockquote>
+        <figcaption class="mt-auto flex items-end justify-between gap-spacing12 border-t border-black/10 pt-spacing20">
+          <span class="flex min-w-0 items-center gap-spacing12">
+            <span class="flex size-12 shrink-0 items-center justify-center story-av rounded-full bg-white/70 text-bodySmall font-medium text-grey-666" aria-hidden="true">KN</span>
+            <span class="min-w-0"><b class="block text-bodySmall font-medium text-black">Karan Nair</b><span class="block text-captionSmall text-grey-333">University of Melbourne</span></span>
+          </span>
+          <span class="story-res mr-[2rem] shrink-0 text-right"><b class="block text-title2 font-medium text-dark-red">A$15,000</b><span class="block text-captionSmall text-grey-333">scholarship</span></span>
+        </figcaption>
+      </figure><figure class="story relative flex flex-col rounded-24 bg-[#FFF6ED] p-spacing24 transition-transform duration-300 [clip-path:polygon(0_0,100%_0,100%_calc(100%-2.75rem),calc(100%-2.75rem)_100%,0_100%)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:p-spacing32">
+        <span class="story-fold absolute bottom-0 right-0 size-[2.75rem] rounded-tl-12 bg-[#FFECCF] shadow-[-3px_-3px_8px_rgba(154,92,58,0.12)]" aria-hidden="true"></span>
+        <svg class="size-8 text-dark-red" aria-hidden="true"><use href="#quote"/></svg>
+        <blockquote class="mb-spacing24 mt-spacing20 text-bodySmall text-black text-pretty md:text-title3">I applied in the first intake round, which is when most of the scholarship money is still available.</blockquote>
+        <figcaption class="mt-auto flex items-end justify-between gap-spacing12 border-t border-black/10 pt-spacing20">
+          <span class="flex min-w-0 items-center gap-spacing12">
+            <span class="flex size-12 shrink-0 items-center justify-center story-av rounded-full bg-white/70 text-bodySmall font-medium text-grey-666" aria-hidden="true">AD</span>
+            <span class="min-w-0"><b class="block text-bodySmall font-medium text-black">Ananya Das</b><span class="block text-captionSmall text-grey-333">Trinity College Dublin</span></span>
+          </span>
+          <span class="story-res mr-[2rem] shrink-0 text-right"><b class="block text-title2 font-medium text-dark-red">€5,000</b><span class="block text-captionSmall text-grey-333">Global Excellence</span></span>
+        </figcaption>
+      </figure><figure class="story relative flex flex-col rounded-24 bg-[#FFF6ED] p-spacing24 transition-transform duration-300 [clip-path:polygon(0_0,100%_0,100%_calc(100%-2.75rem),calc(100%-2.75rem)_100%,0_100%)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:p-spacing32">
+        <span class="story-fold absolute bottom-0 right-0 size-[2.75rem] rounded-tl-12 bg-[#FFECCF] shadow-[-3px_-3px_8px_rgba(154,92,58,0.12)]" aria-hidden="true"></span>
+        <svg class="size-8 text-dark-red" aria-hidden="true"><use href="#quote"/></svg>
+        <blockquote class="mb-spacing24 mt-spacing20 text-bodySmall text-black text-pretty md:text-title3">My parents joined the Q&A. Hearing the real numbers made the decision easy for all of us.</blockquote>
+        <figcaption class="mt-auto flex items-end justify-between gap-spacing12 border-t border-black/10 pt-spacing20">
+          <span class="flex min-w-0 items-center gap-spacing12">
+            <span class="flex size-12 shrink-0 items-center justify-center story-av rounded-full bg-white/70 text-bodySmall font-medium text-grey-666" aria-hidden="true">VR</span>
+            <span class="min-w-0"><b class="block text-bodySmall font-medium text-black">Vikram Rao</b><span class="block text-captionSmall text-grey-333">University of Toronto</span></span>
+          </span>
+          <span class="story-res mr-[2rem] shrink-0 text-right"><b class="block text-title2 font-medium text-dark-red">C$12,000</b><span class="block text-captionSmall text-grey-333">entrance award</span></span>
+        </figcaption>
+      </figure><figure class="story relative flex flex-col rounded-24 bg-[#FFF6ED] p-spacing24 transition-transform duration-300 [clip-path:polygon(0_0,100%_0,100%_calc(100%-2.75rem),calc(100%-2.75rem)_100%,0_100%)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:p-spacing32">
+        <span class="story-fold absolute bottom-0 right-0 size-[2.75rem] rounded-tl-12 bg-[#FFECCF] shadow-[-3px_-3px_8px_rgba(154,92,58,0.12)]" aria-hidden="true"></span>
+        <svg class="size-8 text-dark-red" aria-hidden="true"><use href="#quote"/></svg>
+        <blockquote class="mb-spacing24 mt-spacing20 text-bodySmall text-black text-pretty md:text-title3">I used to think I needed a GMAT score for every route. It turned out mine didn't need one at all.</blockquote>
+        <figcaption class="mt-auto flex items-end justify-between gap-spacing12 border-t border-black/10 pt-spacing20">
+          <span class="flex min-w-0 items-center gap-spacing12">
+            <span class="flex size-12 shrink-0 items-center justify-center story-av rounded-full bg-white/70 text-bodySmall font-medium text-grey-666" aria-hidden="true">MJ</span>
+            <span class="min-w-0"><b class="block text-bodySmall font-medium text-black">Meher Jain</b><span class="block text-captionSmall text-grey-333">Erasmus University</span></span>
+          </span>
+          <span class="story-res mr-[2rem] shrink-0 text-right"><b class="block text-title2 font-medium text-dark-red">€10,000</b><span class="block text-captionSmall text-grey-333">Holland Scholarship</span></span>
+        </figcaption>
       </figure>
     </div>
+    <div class="st-foot"><div class="st-bar"><i></i></div><span class="st-count">01 / 08</span></div>
   </div>
 </section>
 
@@ -350,8 +438,8 @@ html{scroll-behavior:smooth}
     <form id="reg-form" novalidate class="flex flex-col gap-spacing16 p-spacing24">
       <label class="group flex flex-col gap-spacing6"><span class="text-captionNormal text-grey-666">Full name <span class="text-dark-red" aria-hidden="true">*</span></span><input name="name" type="text" autocomplete="name" placeholder="Your full name" required class="h-[3rem] w-full rounded-8 border border-grey-ccc bg-white px-spacing12 text-bodySmall text-grey-333 placeholder:text-grey-999 focus:border-dark-red focus:outline-none group-data-[invalid=true]:border-error-red"><span class="hidden text-captionNormal text-error-red group-data-[invalid=true]:block">Please enter your name.</span></label>
       <label class="group flex flex-col gap-spacing6"><span class="text-captionNormal text-grey-666">Email <span class="text-dark-red" aria-hidden="true">*</span></span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required class="h-[3rem] w-full rounded-8 border border-grey-ccc bg-white px-spacing12 text-bodySmall text-grey-333 placeholder:text-grey-999 focus:border-dark-red focus:outline-none group-data-[invalid=true]:border-error-red"><span class="hidden text-captionNormal text-error-red group-data-[invalid=true]:block">Enter a valid email — we'll send the Zoom link here.</span></label>
-      <label class="group flex flex-col gap-spacing6"><span class="text-captionNormal text-grey-666">Mobile number <span class="text-dark-red" aria-hidden="true">*</span></span><span class="flex gap-spacing8"><span class="flex h-[3rem] items-center rounded-8 border border-grey-ccc bg-light-grey-5 px-spacing12 text-bodySmall font-medium text-grey-333">+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="10" required class="h-[3rem] w-full rounded-8 border border-grey-ccc bg-white px-spacing12 text-bodySmall text-grey-333 placeholder:text-grey-999 focus:border-dark-red focus:outline-none group-data-[invalid=true]:border-error-red"></span><span class="hidden text-captionNormal text-error-red group-data-[invalid=true]:block">Enter a valid 10-digit mobile number.</span></label>
-      <label class="group flex flex-col gap-spacing6"><span class="text-captionNormal text-grey-666">I am a… <span class="text-dark-red" aria-hidden="true">*</span></span><select name="profile" required class="h-[3rem] w-full rounded-8 border border-grey-ccc bg-white px-spacing12 text-bodySmall text-grey-333 placeholder:text-grey-999 focus:border-dark-red focus:outline-none group-data-[invalid=true]:border-error-red"><option value="">Select one</option><option>Class 11 &amp; 12 student</option><option>College student / graduate</option><option>Working professional</option><option>Student with an admit</option><option>Parent</option></select><span class="hidden text-captionNormal text-error-red group-data-[invalid=true]:block">Please choose an option.</span></label>
+      <div class="reg-row"><label class="group flex flex-col gap-spacing6"><span class="text-captionNormal text-grey-666">Mobile number <span class="text-dark-red" aria-hidden="true">*</span></span><span class="flex gap-spacing8"><span class="flex h-[3rem] items-center rounded-8 border border-grey-ccc bg-light-grey-5 px-spacing12 text-bodySmall font-medium text-grey-333">+91</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" maxlength="10" required class="h-[3rem] w-full rounded-8 border border-grey-ccc bg-white px-spacing12 text-bodySmall text-grey-333 placeholder:text-grey-999 focus:border-dark-red focus:outline-none group-data-[invalid=true]:border-error-red"></span><span class="hidden text-captionNormal text-error-red group-data-[invalid=true]:block">Enter a valid 10-digit mobile number.</span></label>
+      <label class="group flex flex-col gap-spacing6"><span class="text-captionNormal text-grey-666">I am a… <span class="text-dark-red" aria-hidden="true">*</span></span><select name="profile" required class="h-[3rem] w-full rounded-8 border border-grey-ccc bg-white px-spacing12 text-bodySmall text-grey-333 placeholder:text-grey-999 focus:border-dark-red focus:outline-none group-data-[invalid=true]:border-error-red"><option value="">Select one</option><option>Class 11 &amp; 12 student</option><option>College student / graduate</option><option>Working professional</option><option>Student with an admit</option><option>Parent</option></select><span class="hidden text-captionNormal text-error-red group-data-[invalid=true]:block">Please choose an option.</span></label></div>
       <button type="submit" class="inline-flex h-cta-msite md:h-cta items-center justify-center gap-spacing8 whitespace-nowrap rounded-8 bg-dark-red bg-cta-gradient px-spacing24 text-buttonSmall md:text-buttonNormal font-medium text-white transition-[background,box-shadow] duration-150 hover:bg-none hover:bg-primary-tint-4 hover:shadow-cta active:bg-none active:bg-primary-shade-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-red motion-reduce:transition-none w-full">Save My Seat <svg class="size-4 shrink-0" aria-hidden="true"><use href="#arr"/></svg></button>
       <p class="text-center text-captionNormal text-grey-666">No fees · Limited seats · Live Q&amp;A</p>
     </form>
@@ -420,6 +508,18 @@ html{scroll-behavior:smooth}
     p.addEventListener('mouseenter',function(){ if(wide.matches) open(p); }); }); })();
 (function(){ var b=document.getElementById('faq-toggle'), m=document.getElementById('faq-more'); if(!b||!m) return;
   b.addEventListener('click',function(){ var open=m.hidden; m.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.textContent=open?'Show fewer questions':'Show all 7 questions'; }); })();
+</script>
+<script id="stories-js">
+(function(){var t=document.querySelector('.st-track');if(!t)return;var cards=t.children,p=document.querySelector('.st-prev'),n=document.querySelector('.st-next'),bar=document.querySelector('.st-bar i'),c=document.querySelector('.st-count');
+function step(){var a=cards[0],b=cards[1];return b?b.offsetLeft-a.offsetLeft:t.clientWidth;}
+function sync(){var max=t.scrollWidth-t.clientWidth,f=max>0?t.scrollLeft/max:0,vis=t.clientWidth/t.scrollWidth;
+ if(p)p.disabled=t.scrollLeft<4;if(n)n.disabled=t.scrollLeft>max-4;
+ if(bar){bar.style.width=(vis*100)+'%';bar.style.marginLeft=(f*(100-vis*100))+'%';}
+ if(c){var i=Math.min(cards.length,Math.round(t.scrollLeft/step())+1);c.textContent=String(i).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');}}
+var smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+if(p)p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:smooth});});
+if(n)n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:smooth});});
+t.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();})();
 </script>
 <!-- design-switcher (review only) -->
 <style>
