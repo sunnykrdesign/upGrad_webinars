@@ -76,6 +76,11 @@ html{scroll-behavior:smooth}
 @media(min-width:1200px){.st-wrap{margin-top:34px}}
 @media(max-width:767px){.st-head .st-nav{display:none}}
 </style>
+<style id="heading-weight">
+/* Section headings in medium (500), a weight the page actually loads, instead of a heavier synthesised bold. */
+main h2{font-weight:500!important}
+#speaker h2{font-weight:600!important}
+</style>
 <style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
 <script>(function(){
 function lock(){document.querySelectorAll('form').forEach(function(f){if(f.dataset.locked)return;f.dataset.locked=1;
