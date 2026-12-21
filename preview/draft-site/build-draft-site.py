@@ -11,7 +11,7 @@ LOCK='''<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;curs
 function lock(){document.querySelectorAll('form').forEach(function(f){if(f.dataset.locked)return;f.dataset.locked=1;
 f.querySelectorAll('input,select,textarea,button[type=submit],button:not([type])').forEach(function(e){e.disabled=true});
 f.querySelectorAll('button[type=submit],button:not([type])').forEach(function(b){b.textContent='Registration off in draft'});
-var n=document.createElement('p');n.className='draft-note';n.textContent='Registration is turned off in this draft. Nothing you type is sent or saved.';f.insertBefore(n,f.firstChild);});}
+var n=document.createElement('p');n.className='draft-note';n.textContent='Registration is turned off in this draft, so nothing you type is sent or saved. The speaker shown is a sample.';f.insertBefore(n,f.firstChild);});}
 document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();},true);
 if(document.readyState!=='loading')lock();else document.addEventListener('DOMContentLoaded',lock);
 document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='['||e.key===']')parent.postMessage({dsw:e.key},'*');});
@@ -40,7 +40,7 @@ body{{display:flex;flex-direction:column;height:100dvh}}
 #dsw .nav{{display:flex;gap:4px}}#dsw button{{width:36px;height:36px;border-radius:8px;border:0;background:#2a2a2a;color:#fff;cursor:pointer;font-size:16px}}#dsw button:hover{{background:#EE2C3C}}
 @media(max-width:767px){{#dsw{{left:8px;right:8px;bottom:84px;justify-content:space-between;padding-left:6px}}#dsw label{{display:none}}#dsw select{{flex:1;width:0;min-width:0;max-width:none;text-overflow:ellipsis}}}}
 </style></head><body>
-{BAR}<iframe id="view" title="Design preview" src="current.html"></iframe>
+<iframe id="view" title="Design preview" src="current.html"></iframe>
 <div id="dsw" role="region" aria-label="Design version switcher"><label for="dsw-s">Design</label><select id="dsw-s">{opts}</select><span class="nav"><button type="button" data-d="-1" aria-label="Previous design">‹</button><button type="button" data-d="1" aria-label="Next design">›</button></span></div>
 <script>{{
 const s=document.getElementById('dsw-s'),v=document.getElementById('view'),names=[...s.options].map(o=>o.value);
