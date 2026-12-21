@@ -4,7 +4,7 @@ Run from the repo root: python3 preview/draft-site/build-draft-site.py"""
 import re, os
 OUT='preview/draft-site'
 GROUPS=[('Live',[('index.html','current','Current design')]),
- ('Option 1 hero + takeaways',[('option-1.html','option-1','Option 1 · Numbered row takeaways'),('option-1b.html','option-1b','Option 1B · Dark tile grid'),('option-1c.html','option-1c','Option 1C · Journey timeline'),('option-1d.html','option-1d','Option 1D · Photo + checklist')]),
+ ('Option 1 hero + takeaways',[('option-1.html','option-1','Option 1 · Numbered row takeaways'),('option-1b.html','option-1b','Option 1B · Dark tile grid'),('option-1d.html','option-1d','Option 1D · Photo + checklist')]),
  ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1 · First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2 · Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3 · Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4 · Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5 · v2 on upGrad styles')])]
 LOCK='''<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
 <script>(function(){
@@ -29,7 +29,7 @@ opts=''.join(f'<optgroup label="{gl}">'+''.join(f'<option value="{n}">{t}</optio
 shell=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarship webinar page – design draft</title>
-<meta name="claude:search" content="A review draft of a study-abroad scholarship webinar landing page. A dropdown in the bottom-right corner switches between the current design, the Option 1 hero with four Key Takeaways variations, and five earlier iterations. Registration is turned off in every version.">
+<meta name="claude:search" content="A review draft of a study-abroad scholarship webinar landing page. A dropdown in the bottom-right corner switches between the current design, the Option 1 hero with three Key Takeaways variations, and five earlier iterations. Registration is turned off in every version.">
 <style>
 *{{box-sizing:border-box}}html,body{{margin:0;height:100%;background:#fff}}
 body{{display:flex;flex-direction:column;height:100dvh}}
