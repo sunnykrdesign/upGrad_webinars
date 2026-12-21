@@ -3,9 +3,10 @@ switcher that shows each design in a frame, plus a locked copy of every design.
 Run from the repo root: python3 preview/draft-site/build-draft-site.py"""
 import re, os
 OUT='preview/draft-site'
-GROUPS=[('Live',[('index.html','current','Current design')]),
- ('Option 1 hero + takeaways',[('option-1b.html','option-1b','Option 1B · Dark tile grid'),('option-1d.html','option-1d','Option 1D · Photo + checklist'),('option-1e.html','option-1e','Option 1E · Serif headline hero')]),
- ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1 · First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2 · Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3 · Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4 · Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5 · v2 on upGrad styles')])]
+GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1b.html','option-1b','Option 1B','Dark tile takeaways'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero')]),
+ ('Webinars listing',[('webinars.html','webinars','Upcoming webinars','From the listing PDF')]),
+ ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1','First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2','Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3','Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4','Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5','v2 on upGrad styles')])]
+COLLAPSED={'Earlier iterations'}
 LOCK='''<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
 <script>(function(){
 function lock(){document.querySelectorAll('form').forEach(function(f){if(f.dataset.locked)return;f.dataset.locked=1;
@@ -20,41 +21,94 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
 })();</script>'''
 BAR='<div id="draft-bar" role="note"><b>Design draft – not a live page.</b> Registration is turned off and nothing you type is sent or saved. The speaker name and photo are samples, for review only.</div>'
 for _,g in GROUPS:
-  for src,name,_ in g:
+  for src,name,_,_ in g:
     h=open(src).read()
     h=re.sub(r'<!-- design-switcher.*?<!-- /design-switcher -->\n?','',h,flags=re.S)
     h=h.replace('</head>',LOCK+'</head>',1)
     open(f'{OUT}/{name}.html','w').write(h)
-opts=''.join(f'<optgroup label="{gl}">'+''.join(f'<option value="{n}">{t}</option>' for _,n,t in g)+'</optgroup>' for gl,g in GROUPS)
-shell=f'''<!DOCTYPE html>
+import json
+nav=''
+for gl,g in GROUPS:
+  items=''.join(f'<button type="button" class="it" data-p="{n}"><b>{ti}</b><span>{no}</span></button>' for _,n,ti,no in g)
+  nav+=f'<details class="grp"{"" if gl in COLLAPSED else " open"}><summary>{gl}<i>{len(g)}</i></summary>{items}</details>'
+pages=json.dumps([{'p':n,'t':ti,'g':gl} for gl,g in GROUPS for _,n,ti,_ in g])
+shell=f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scholarship webinar page – design draft</title>
-<meta name="claude:search" content="A review draft of a study-abroad scholarship webinar landing page. A dropdown in the bottom-right corner switches between the current design, the Option 1 hero with two Key Takeaways variations and a serif-headline version, and five earlier iterations. Registration is turned off in every version.">
+<title>Scholarship webinars – design review</title>
+<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, the upcoming-webinars listing page, and earlier iterations. A bar above the page switches between desktop, tablet and phone widths. Registration is turned off in every version.">
 <style>
-*{{box-sizing:border-box}}html,body{{margin:0;height:100%;background:#fff}}
-body{{display:flex;flex-direction:column;height:100dvh}}
-#draft-bar{{flex:none;background:#141414;color:#fff;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;padding:9px 16px;text-align:center}}#draft-bar b{{color:#FF8A95}}
-#view{{flex:1;width:100%;min-height:0;border:0;display:block}}
-#dsw{{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;align-items:center;gap:8px;background:#141414;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif}}
-#dsw label{{white-space:nowrap;opacity:.7;font-weight:500}}
-#dsw select{{appearance:none;-webkit-appearance:none;background:#2a2a2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/14px;color:#fff;border:0;border-radius:8px;padding:0 32px 0 12px;height:36px;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;max-width:62vw}}
-#dsw select:focus-visible,#dsw button:focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
-#dsw .nav{{display:flex;gap:4px}}#dsw button{{width:36px;height:36px;border-radius:8px;border:0;background:#2a2a2a;color:#fff;cursor:pointer;font-size:16px}}#dsw button:hover{{background:#EE2C3C}}
-@media(max-width:767px){{#dsw{{left:8px;right:8px;bottom:12px;transition:bottom .2s}}#dsw.up{{bottom:84px}}#dsw{{justify-content:space-between;padding-left:6px}}#dsw label{{display:none}}#dsw select{{flex:1;width:0;min-width:0;max-width:none;text-overflow:ellipsis}}}}
-</style></head><body>
-<iframe id="view" title="Design preview" src="current.html"></iframe>
-<div id="dsw" role="region" aria-label="Design version switcher"><label for="dsw-s">Design</label><select id="dsw-s">{opts}</select><span class="nav"><button type="button" data-d="-1" aria-label="Previous design">‹</button><button type="button" data-d="1" aria-label="Next design">›</button></span></div>
+*{{box-sizing:border-box}}html,body{{margin:0;height:100%}}
+body{{display:grid;grid-template-columns:272px minmax(0,1fr);height:100dvh;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#141414;background:#E9E9EC}}
+body.nav-off{{grid-template-columns:0 minmax(0,1fr)}}
+#nav{{background:#141414;color:#fff;display:flex;flex-direction:column;min-width:0;overflow:hidden}}
+#nav .hd{{padding:18px 18px 14px;border-bottom:1px solid #262626}}
+#nav .hd b{{display:block;font-size:15px}}#nav .hd span{{font-size:12px;color:#9a9a9a}}
+#nav .ls{{flex:1;overflow:auto;padding:8px 10px 16px}}
+.grp{{margin-top:6px}}
+.grp summary{{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 8px 6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8d8d8d;cursor:pointer;border-radius:6px}}
+.grp summary::-webkit-details-marker{{display:none}}
+.grp summary::before{{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:8px;transition:transform .15s}}
+.grp[open] summary::before{{transform:rotate(45deg)}}
+.grp summary i{{margin-left:auto;font-style:normal;font-weight:600;letter-spacing:0;background:#262626;border-radius:999px;padding:1px 7px;color:#bdbdbd}}
+.grp summary:hover{{color:#fff}}
+.it{{display:block;width:100%;text-align:left;border:0;background:transparent;color:#fff;padding:9px 10px 9px 14px;margin:2px 0;border-radius:8px;cursor:pointer;position:relative;font:inherit}}
+.it b{{display:block;font-size:14px;font-weight:600}}.it span{{display:block;font-size:12px;color:#9a9a9a}}
+.it:hover{{background:#1f1f1f}}
+.it[aria-current="page"]{{background:#262626}}.it[aria-current="page"]::before{{content:"";position:absolute;left:4px;top:10px;bottom:10px;width:3px;border-radius:3px;background:#EE2C3C}}
+#nav .ft{{padding:12px 18px;border-top:1px solid #262626;font-size:11.5px;color:#8d8d8d}}
+#nav kbd{{font:inherit;background:#262626;border-radius:4px;padding:1px 5px;color:#ddd}}
+#stage{{display:flex;flex-direction:column;min-width:0;min-height:0}}
+#bar{{flex:none;display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;background:#fff;border-bottom:1px solid #ddd}}
+#bar button,#bar a{{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:34px;padding:0 10px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#141414;font:600 13px/1 inherit;cursor:pointer;text-decoration:none;gap:6px}}
+#bar button:hover,#bar a:hover{{border-color:#EE2C3C;color:#EE2C3C}}
+#bar :focus-visible,.it:focus-visible,.grp summary:focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
+#ttl{{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.2}}
+#ttl b{{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}#ttl span{{font-size:11.5px;color:#777}}
+#dev{{display:flex;padding:3px;gap:2px;background:#F0F0F2;border-radius:9px}}
+#dev button{{border:0;height:28px;background:transparent}}#dev button[aria-pressed="true"]{{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(0,0,0,.15)}}
+#wrap{{flex:1;min-height:0;display:flex;justify-content:center;overflow:auto}}
+#view{{display:block;border:0;background:#fff;width:100%;height:100%}}
+body[data-dev="tablet"] #view{{width:820px;flex:none;margin:16px 0;height:calc(100% - 32px);border-radius:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}}
+body[data-dev="phone"] #view{{width:390px;flex:none;margin:16px 0;height:calc(100% - 32px);border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}}
+#scrim{{display:none}}
+@media(max-width:899px){{body,body.nav-off{{grid-template-columns:minmax(0,1fr)}}
+#nav{{position:fixed;z-index:20;left:0;top:0;bottom:0;width:min(300px,86vw);transform:translateX(-100%);transition:transform .2s}}
+body.nav-open #nav{{transform:none}}body.nav-open #scrim{{display:block;position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.4)}}
+#dev,#open .lbl{{display:none}}body[data-dev] #view{{width:100%;margin:0;height:100%;border-radius:0;box-shadow:none}}}}
+@media(prefers-reduced-motion:reduce){{#nav,.grp summary::before{{transition:none}}}}
+</style></head><body data-dev="desktop">
+<nav id="nav" aria-label="Designs"><div class="hd"><b>Design review</b><span>Study abroad webinars</span></div><div class="ls">{nav}</div><div class="ft"><kbd>[</kbd> <kbd>]</kbd> previous / next &nbsp;·&nbsp; <kbd>\\</kbd> hide list</div></nav>
+<div id="scrim"></div>
+<section id="stage" aria-label="Design preview">
+<div id="bar"><button type="button" id="tog" aria-controls="nav" aria-label="Show or hide the design list" title="Show or hide the list (\\)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div id="ttl"><b>–</b><span></span></div>
+<button type="button" id="prev" aria-label="Previous design" title="Previous ([)">‹</button><button type="button" id="next" aria-label="Next design" title="Next (])">›</button>
+<div id="dev" role="group" aria-label="Preview width"><button type="button" data-d="desktop" aria-pressed="true">Desktop</button><button type="button" data-d="tablet" aria-pressed="false">Tablet</button><button type="button" data-d="phone" aria-pressed="false">Phone</button></div>
+<a id="open" href="current.html" target="_blank" rel="noopener" title="Open this design on its own"><span class="lbl">Open</span> ↗</a></div>
+<div id="wrap"><iframe id="view" title="Design preview"></iframe></div>
+</section>
 <script>{{
-const s=document.getElementById('dsw-s'),v=document.getElementById('view'),names=[...s.options].map(o=>o.value);
-function show(n,push){{if(!names.includes(n))n='current';s.value=n;if(!v.src.endsWith('/'+n+'.html'))v.src=n+'.html';if(push&&location.hash.slice(1)!==n)location.hash=n;}}
-function step(d){{show(names[(names.indexOf(s.value)+d+names.length)%names.length],true);}}
-s.addEventListener('change',()=>show(s.value,true));
-document.querySelectorAll('#dsw button').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.d)));
-addEventListener('keydown',e=>{{if(e.target.closest('input,textarea,select'))return;if(e.key==='[')step(-1);if(e.key===']')step(1);}});
-addEventListener('message',e=>{{if(e.source!==v.contentWindow||!e.data)return;if(e.data.dsw)step(e.data.dsw===']'?1:-1);if('mbar' in e.data)document.getElementById('dsw').classList.toggle('up',!!e.data.mbar);}});
-v.addEventListener('load',()=>document.getElementById('dsw').classList.remove('up'));
-addEventListener('hashchange',()=>show(location.hash.slice(1)||'current',false));
-show(location.hash.slice(1)||'current',false);
-}}</script></body></html>'''
+const P={pages},v=document.getElementById('view'),B=document.body,narrow=matchMedia('(max-width:899px)');
+let cur=null;
+function store(k,x){{try{{localStorage.setItem(k,x)}}catch(e){{}}}}function load(k){{try{{return localStorage.getItem(k)}}catch(e){{return null}}}}
+function show(n,push){{const i=P.findIndex(x=>x.p===n);const pg=P[i<0?0:i];cur=pg.p;
+ if(!v.src.endsWith('/'+cur+'.html'))v.src=cur+'.html';
+ document.querySelectorAll('.it').forEach(b=>{{const on=b.dataset.p===cur;b.toggleAttribute('aria-current',on);if(on){{b.setAttribute('aria-current','page');b.closest('details').open=true}}}});
+ document.querySelector('#ttl b').textContent=pg.t;document.querySelector('#ttl span').textContent=pg.g+' · '+(P.indexOf(pg)+1)+' of '+P.length;
+ document.getElementById('open').href=cur+'.html';document.title=pg.t+' – design review';
+ if(push&&location.hash.slice(1)!==cur)location.hash=cur;if(narrow.matches)B.classList.remove('nav-open');}}
+function step(d){{const i=P.findIndex(x=>x.p===cur);show(P[(i+d+P.length)%P.length].p,true);}}
+function dev(d){{B.dataset.dev=d;document.querySelectorAll('#dev button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===d)));store('review-dev',d);}}
+function toggleNav(){{if(narrow.matches)B.classList.toggle('nav-open');else{{B.classList.toggle('nav-off');store('review-nav',B.classList.contains('nav-off')?'off':'on');}}}}
+document.querySelectorAll('.it').forEach(b=>b.addEventListener('click',()=>show(b.dataset.p,true)));
+document.querySelectorAll('#dev button').forEach(b=>b.addEventListener('click',()=>dev(b.dataset.d)));
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+document.getElementById('tog').onclick=toggleNav;document.getElementById('scrim').onclick=()=>B.classList.remove('nav-open');
+addEventListener('keydown',e=>{{if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='[')step(-1);if(e.key===']')step(1);if(e.key==='\\\\')toggleNav();if(e.key==='Escape')B.classList.remove('nav-open');}});
+addEventListener('message',e=>{{if(e.source!==v.contentWindow||!e.data)return;if(e.data.dsw)step(e.data.dsw===']'?1:-1);}});
+addEventListener('hashchange',()=>show(location.hash.slice(1)||P[0].p,false));
+if(load('review-nav')==='off')B.classList.add('nav-off');dev(load('review-dev')||'desktop');
+show(location.hash.slice(1)||P[0].p,false);
+}}</script></body></html>"""
 open(f'{OUT}/index.html','w').write(shell)
 print('built', sorted(os.listdir(OUT)))
