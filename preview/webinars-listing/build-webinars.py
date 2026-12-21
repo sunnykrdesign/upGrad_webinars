@@ -13,7 +13,7 @@ footer=src[src.index('<footer'):src.index('</footer>')+9]
 footer=footer.replace('Let’s stay connected<span class="text-dark-red">.</span></p>','Let’s stay connected<span class="text-dark-red">.</span></p>\n        <p class="mt-spacing8 text-bodySmall text-grey-ccc">New webinar dates, student stories and study abroad tips, every week.</p>')
 footer=footer.replace('<span>Exclusive Scholarship Opportunities to Study Abroad</span><span>Mon, 7 Dec · 7:30 PM IST · Live Q&amp;A</span>','<span>Upcoming Study Abroad Webinars</span><span>Free · Live on Zoom · Expert Q&amp;A</span>')
 assert 'New webinar dates' in footer and 'Upcoming Study Abroad Webinars' in footer
-fonts='<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">'
+fonts='<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">'
 
 # (poster line, poster accent, card title, short date on poster, starts-on line)
 W=[("Secure your seat at a","Top Public University in Europe","Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?","07th Dec, Mon","Dec 7th ’26"),
@@ -77,14 +77,14 @@ css='''
 .wl .eb::before{content:"";width:20px;height:2px;border-radius:2px;background:currentColor}
 .wl :focus-visible{outline:2px solid var(--r);outline-offset:3px}
 /* hero: the PDF banner layout, cream version (option K) */
-.wl .hP .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.wl .hP .sub{line-height:1.5}.wl .hP h1 .k{line-height:1.32}.wl .hP .chip b{font-size:22px}
+.wl .hP .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.wl .hP .sub{line-height:1.5}.wl .hP h1,.wl .hP h1 .k{line-height:1.1}.wl .hP .chip b{font-size:22px}
 .wl .hP{background:#fff;padding:24px 0 8px}
 .wl .hP .card{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;border-radius:28px;padding:48px 56px;min-height:400px}
 .wl .hP .txt{padding:0;position:relative;z-index:1}
 .wl .hP .pl{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.wl .hP .pl i{width:7px;height:7px;border-radius:50%;background:currentColor}
 .wl .hP h1{margin-top:20px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:52px;line-height:1.06;letter-spacing:-.03em;max-width:17ch}
 .wl .hP h1 .k{display:inline;font-size:1em;letter-spacing:-.03em}
-.wl .hP h1 em{display:inline;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.2em;letter-spacing:-.01em;width:auto}
+.wl .hP h1 em{display:inline;font-style:normal;font-weight:inherit;letter-spacing:inherit;width:auto}
 .wl .hP .sub{margin-top:16px;max-width:44ch;font-size:17px}
 .wl .hP .cta{margin-top:26px}.wl .hP .btn{height:54px;border-radius:12px;padding:0 26px}
 .wl .hP .meta{font-size:14px;font-weight:600}
@@ -105,7 +105,7 @@ css='''
 .wl .main{padding:72px 0 88px;background:#fff}
 .wl .cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start}
 .wl h2{margin-top:12px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-weight:500;font-size:40px;line-height:1.1;letter-spacing:-.025em}
-.wl h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--r);font-size:1.18em;letter-spacing:0}
+.wl h2 em{font-style:normal;color:var(--r)}
 .wl .lead{margin-top:10px;font-size:16px;color:var(--g6)}
 .wl .grid{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 /* webinar card: built from the Figma card "2027 Intakes — Editable event card", sized with container units so it scales with the column */
@@ -160,7 +160,7 @@ css='''
 .wl .vid span{font-size:13.5px;font-weight:600;color:var(--r)}
 .wl .reg{padding:22px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 20px 40px -28px rgba(20,20,20,.25)}
 .wl .reg h3{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.01em}
-.wl .reg h3 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--r);font-size:1.2em}
+.wl .reg h3 em{font-style:normal;color:var(--r)}
 .wl .reg form{margin-top:16px;display:flex;flex-direction:column;gap:10px}
 .wl .reg label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wl .reg input{width:100%;height:46px;border:1px solid #d9d2cb;border-radius:10px;padding:0 14px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
