@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scholarship webinar page – design draft</title>
+<meta name="claude:search" content="A review draft of a study-abroad scholarship webinar landing page. A dropdown in the bottom-right corner switches between the current design, four new hero options and five earlier iterations. Registration is turned off in every version.">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#fff}
+body{display:flex;flex-direction:column;height:100dvh}
+#draft-bar{flex:none;background:#141414;color:#fff;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;padding:9px 16px;text-align:center}#draft-bar b{color:#FF8A95}
+#view{flex:1;width:100%;min-height:0;border:0;display:block}
+#dsw{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;align-items:center;gap:8px;background:#141414;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif}
+#dsw label{white-space:nowrap;opacity:.7;font-weight:500}
+#dsw select{appearance:none;-webkit-appearance:none;background:#2a2a2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/14px;color:#fff;border:0;border-radius:8px;padding:0 32px 0 12px;height:36px;font:600 14px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;max-width:62vw}
+#dsw select:focus-visible,#dsw button:focus-visible{outline:2px solid #EE2C3C;outline-offset:2px}
+#dsw .nav{display:flex;gap:4px}#dsw button{width:36px;height:36px;border-radius:8px;border:0;background:#2a2a2a;color:#fff;cursor:pointer;font-size:16px}#dsw button:hover{background:#EE2C3C}
+@media(max-width:767px){#dsw{left:8px;right:8px;bottom:84px;justify-content:space-between;padding-left:6px}#dsw label{display:none}#dsw select{flex:1;width:0;min-width:0;max-width:none;text-overflow:ellipsis}}
+</style></head><body>
+<div id="draft-bar" role="note"><b>Design draft – not a live page.</b> Registration is turned off and nothing you type is sent or saved. The speaker name and photo are samples, for review only.</div><iframe id="view" title="Design preview" src="current.html"></iframe>
+<div id="dsw" role="region" aria-label="Design version switcher"><label for="dsw-s">Design</label><select id="dsw-s"><optgroup label="Live"><option value="current">Current design</option></optgroup><optgroup label="New hero + takeaways options"><option value="option-1">Option 1 · Bold type + colour blocks</option><option value="option-2">Option 2 · Framed event card</option><option value="option-3">Option 3 · Photo banner + info bar</option><option value="option-4">Option 4 · Form first</option></optgroup><optgroup label="Earlier iterations"><option value="iteration-1">Iteration 1 · First build from the PDF</option><option value="iteration-2">Iteration 2 · Serif-accent redesign</option><option value="iteration-3">Iteration 3 · Photo-led with glass hero</option><option value="iteration-4">Iteration 4 · Editorial full-bleed hero</option><option value="iteration-5">Iteration 5 · v2 on upGrad styles</option></optgroup></select><span class="nav"><button type="button" data-d="-1" aria-label="Previous design">‹</button><button type="button" data-d="1" aria-label="Next design">›</button></span></div>
+<script>{
+const s=document.getElementById('dsw-s'),v=document.getElementById('view'),names=[...s.options].map(o=>o.value);
+function show(n,push){if(!names.includes(n))n='current';s.value=n;if(!v.src.endsWith('/'+n+'.html'))v.src=n+'.html';if(push&&location.hash.slice(1)!==n)location.hash=n;}
+function step(d){show(names[(names.indexOf(s.value)+d+names.length)%names.length],true);}
+s.addEventListener('change',()=>show(s.value,true));
+document.querySelectorAll('#dsw button').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.d)));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='[')step(-1);if(e.key===']')step(1);});
+addEventListener('message',e=>{if(e.source===v.contentWindow&&e.data&&e.data.dsw)step(e.data.dsw===']'?1:-1);});
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'current',false));
+show(location.hash.slice(1)||'current',false);
+}</script></body></html>
