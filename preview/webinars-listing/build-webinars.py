@@ -26,6 +26,12 @@ W=[("Secure your seat at a","Top Public University in Europe","Exclusive Scholar
    ("Funding sorted?","Education Loans, Decoded","Education Loans Decoded: How to Fund Your Degree Abroad","03rd Jan, Sun","Jan 3rd ’27"),
    ("Study Abroad.","Stay, Work &amp; Grow","Post-Study Work Rights: Where Can You Stay and Work After Graduation?","10th Jan, Sun","Jan 10th ’27")]
 # Banner photo and focal point for each webinar, in the same order as W.
+# Sample speakers and registration counts, in the same order as W. Realistic-looking design data only:
+# these are not real people or real numbers. Replace them with the confirmed speakers and live counts.
+SPK=[("Ananya Rao","Senior Admissions Counsellor, upGrad Abroad"),("Rohit Mehra","Study Abroad Finance Expert, upGrad Abroad"),("Priya Nair","Europe Admissions Lead, upGrad Abroad"),
+     ("Karan Malhotra","Head of Admissions, upGrad Abroad"),("Sneha Kapoor","Career Outcomes Advisor, upGrad Abroad"),("Arjun Sethi","UK Admissions Specialist, upGrad Abroad"),
+     ("Meghna Joshi","SOP &amp; Applications Coach, upGrad Abroad"),("Vikram Bhatia","Education Loan Advisor, upGrad Abroad"),("Nidhi Sharma","Visa &amp; Immigration Expert, upGrad Abroad")]
+COUNT=["1,240","980","860","1,530","720","640","1,110","590","470"]
 # Banner headline split as "white lead-in|yellow highlight|white rest", in the same order as W.
 HL=["|Top Public University|in Europe","|Without Burning a Hole|in Your Pocket","at a |Top Public University|","|2027 Intakes|Open at Top 100 Universities","in the |USA and Germany|","|Fast-Track Your Career|in the UK","|That Gets You In|","|Education Loans,|Decoded","|Stay, Work &amp; Grow|"]
 IMG=[("town","50% 55%"),("teen","30% 40%"),("town","70% 40%"),("campus","60% 45%"),("campus","35% 50%"),("campus","80% 40%"),("teen","55% 35%"),("teen","20% 50%"),("town","40% 60%")]
@@ -47,11 +53,11 @@ def card(i,w):
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">{pd}</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count">{USR}[COUNT] registered</span>
+    <span class="wc-count">{USR}{COUNT[i]} registered</span>
     <h3>{title}</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>{d}</b><span>{t_} IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>[Speaker Name]</b><span>[Designation], [Organisation]</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>{SPK[i][0]}</b><span>{SPK[i][1]}</span></dd></div>
     </dl>
     <a href="#register" class="wc-btn">Register Now {ARR}<span class="sr"> for {title}</span></a>
   </div>
