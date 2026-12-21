@@ -50,13 +50,21 @@
 .wl .cK figure{border-color:#fff}.wl .cK .p1{transform:rotate(-4deg)}.wl .cK .p3{transform:rotate(4deg)}.wl .cK .chip{background:#141414;color:#fff}.wl .cK .ci{background:#EE2C3C;color:#fff}
 /* list + side panel */
 .wl .main{padding:72px 0 88px;background:#fff}
+.wl .lh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
+.wl .flt{display:flex;flex-wrap:wrap;gap:8px}
+.wl .flt button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#333;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.wl .flt button span{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#F5F5F5;color:#666;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.wl .flt button:hover{border-color:var(--r);color:var(--r)}
+.wl .flt button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.wl .flt button[aria-pressed="true"] span{background:rgba(255,255,255,.18);color:#fff}
+.wl .flt-n{margin:16px 0 0;font-size:14px;color:var(--g6);min-height:1px}
+.wl .cols{margin-top:16px}
 .wl .cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start}
 .wl h2{margin-top:12px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-weight:500;font-size:40px;line-height:1.1;letter-spacing:-.025em}
 .wl h2 em{font-style:normal;color:var(--r)}
 .wl .lead{margin-top:10px;font-size:16px;color:var(--g6)}
-.wl .grid{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.wl .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 /* webinar card: built from the Figma card "2027 Intakes — Editable event card", sized with container units so it scales with the column */
-.wl .wc{container-type:inline-size;display:flex;flex-direction:column;border:1px solid #e6e6e6;border-radius:28px;overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s}
+.wl .wc{container-type:inline-size;cursor:pointer;display:flex;flex-direction:column;border:1px solid #e6e6e6;border-radius:30px;overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s}
 .wl .wc:hover{transform:translateY(-4px);box-shadow:0 26px 48px -28px rgba(20,20,20,.35)}
 .wl .wc-ban{position:relative;aspect-ratio:534/334;overflow:hidden;background:#2a2a2a;color:#fff;padding:5.6cqi 5.6cqi 4.6cqi;display:flex;flex-direction:column}
 .wl .wc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
@@ -67,25 +75,37 @@
 .wl .wc-badge svg{width:10px;height:10px}
 .wl .wc-hl{margin:3.4cqi 0 0;font-family:"Plus Jakarta Sans",Figtree,sans-serif;max-width:88%}
 .wl .wc-hl span{display:block;font-size:max(13px,3.5cqi);font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.wl .wc-hl b{display:block;margin-top:1.2cqi;font-size:max(20px,6.4cqi);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wl .wc-hl em{font-style:normal;color:#FFD231}
+.wl .wc-hl b{display:block;margin-top:1.2cqi;font-size:max(20px,6.7cqi);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wl .wc-hl em{font-style:normal;color:#FFD231}
 .wl .wc-strip{margin-top:auto;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-radius:10px;background:rgba(18,18,20,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .wl .wc-logo{flex:none;display:flex;align-items:center;height:26px;padding:0 8px;border-radius:6px;background:#fff}.wl .wc-logo img{height:13px;width:auto}
 .wl .wc-who{min-width:0;font-size:11px;line-height:1.3;color:#d4d4d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wl .wc-who b{display:block;color:#fff;font-size:12px;font-weight:700}
 .wl .wc-day{flex:none;padding-left:10px;border-left:1px solid rgba(255,255,255,.22);font-size:11px;line-height:1.3;font-weight:700;color:#fff}
 .wl .wc-b{display:flex;flex-direction:column;flex:1;padding:22px 6cqi 24px}
-.wl .wc-count{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#F5F5F5;color:#333;padding:7px 14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.wl .wc-top{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}.wl .wc-next{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B5202C}.wl .wc-next::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--r);box-shadow:0 0 0 3px rgba(238,44,60,.18)}
+.wl .wc-count{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#F5F5F5;color:#333;padding:7px 14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .wl .wc-count svg{width:12px;height:12px;color:#666}
-.wl .wc h3{margin-top:14px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:max(17px,4.2cqi);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#333;text-wrap:balance}
+.wl .wc h3{margin-top:14px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:max(17px,4.5cqi);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#333;text-wrap:balance}
 .wl .wc-meta{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;border-radius:18px;background:#F5F5F5;padding:14px 0}
 .wl .wc-meta div{min-width:0;padding:0 16px}.wl .wc-meta div+div{border-left:1px solid #e3e3e3}
 .wl .wc-meta dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#666}
 .wl .wc-meta dd{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:max(14px,3.3cqi);font-weight:700;color:#333;letter-spacing:-.01em}
 .wl .wc-meta dd.dt{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.dt b{display:block;font-size:max(14px,3.5cqi);font-weight:700;color:#333}
-.wl .wc-meta dd.sp{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.sp b{display:block;font-size:14px;font-weight:700;color:#333}
+.wl .wc-meta dd.sp{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.sp span{display:block}.wl .wc-meta dd.sp b{display:block;font-size:14px;font-weight:700;color:#333}
 .wl .wc-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;background:#EE2C3C var(--cta);color:#fff;font-weight:700;font-size:16px;transition:background .2s,box-shadow .2s}
 .wl .wc-meta{margin-bottom:18px}
+/* featured first card: banner beside the details on wide screens */
+@media(min-width:1200px){.wl .wc.feat{grid-column:1/-1;flex-direction:row;min-height:0}.wl .wc.feat .wc-ban{container-type:inline-size;flex:0 0 54%;aspect-ratio:auto;min-height:340px;padding:5.6cqi 5.6cqi 4.6cqi}
+.wl .wc.feat .wc-b{container-type:inline-size;justify-content:center;padding:28px 32px}.wl .wc.feat h3{font-size:22px}.wl .wc.feat .wc-meta dd.dt b{font-size:16px}}
+.wl .reg.pick{animation:pick 1.2s ease}@keyframes pick{0%,100%{box-shadow:0 20px 40px -28px rgba(20,20,20,.25)}30%{box-shadow:0 0 0 4px rgba(238,44,60,.35),0 20px 40px -28px rgba(20,20,20,.25)}}
+.wl .reg select{width:100%;height:46px;border:1px solid #d9d2cb;border-radius:10px;padding:0 40px 0 14px;font:inherit;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23666' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/14px;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
+.wl .reg select:focus{outline:none;border-color:var(--r);box-shadow:0 0 0 3px rgba(238,44,60,.15)}
+.wl-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e6e6e6;box-shadow:0 -10px 30px -18px rgba(0,0,0,.35);font-size:13px;color:var(--g6)}
+.wl-bar b{color:var(--ink)}.wl .wl-bar .btn{width:auto;height:44px;padding:0 18px;font-size:15px}
+.wl-bar[hidden]{display:none}@media(min-width:1024px){.wl-bar{display:none!important}}
+main.wl~footer ul a{min-height:44px}
+@media(max-width:1023px){main.wl~footer{padding-bottom:96px}}
 .wl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.wl .wc,.wl .wc-img{transition:none}.wl .wc:hover .wc-img{transform:none}}
+@media(prefers-reduced-motion:reduce){.wl .reg.pick{animation:none}.wl .wc,.wl .wc-img{transition:none}.wl .wc:hover .wc-img{transform:none}}
 .wl .side{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
 .wl .stats{border-radius:16px;overflow:hidden;background:var(--ink);color:#fff}
 .wl .stats-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:var(--r)}
@@ -155,13 +175,15 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <p class="chip"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><b>20K+</b> learners now studying abroad</p></div>
 </div></div></section>
 
-<section class="main" id="webinars" aria-labelledby="wl-list"><div class="wrap"><div class="cols">
-  <div>
-    <span class="eb">Free expert talks</span>
+<section class="main" id="webinars" aria-labelledby="wl-list"><div class="wrap">
+  <div class="lh"><div><span class="eb">Free expert talks</span>
     <h2 id="wl-list">Upcoming Study Abroad <em>Webinars</em></h2>
-    <p class="lead">Pick a session, save your seat, and bring your questions for the live Q&amp;A.</p>
+    <p class="lead">Pick a session, save your seat, and bring your questions for the live Q&amp;A.</p></div>
+    <div class="flt" role="group" aria-label="Filter sessions by topic"><button type="button" aria-pressed="true" data-t="all">All <span>9</span></button><button type="button" aria-pressed="false" data-t="Scholarships">Scholarships <span>1</span></button><button type="button" aria-pressed="false" data-t="Admissions">Admissions <span>4</span></button><button type="button" aria-pressed="false" data-t="Funding">Funding <span>2</span></button><button type="button" aria-pressed="false" data-t="Careers &amp; work">Careers &amp; work <span>2</span></button></div></div>
+  <p class="flt-n" role="status" aria-live="polite"></p>
+  <div class="cols"><div>
     <ul class="grid" role="list">
-<li class="wc">
+<li class="wc feat" data-t="Scholarships" data-i="1">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/town.jpg" alt="" loading="lazy" style="object-position:50% 55%">
     <span class="wc-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.2 2.8 5.5 6 6-3.2.5-5.5 2.8-6 6-.5-3.2-2.8-5.5-6-6 3.2-.5 5.5-2.8 6-6z" fill="currentColor"/></svg>Free Expert Talk</span>
@@ -169,16 +191,16 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">07th Dec, Mon</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>1,240 registered</span>
+    <p class="wc-top"><span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>1,240 registered</span><span class="wc-next">Next up</span></p>
     <h3>Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>Dec 7th ’26</b><span>7:30 PM IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>Ananya Rao</b><span>Senior Admissions Counsellor, upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>Ananya Rao</b><span>Senior Admissions Counsellor</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?</span></a>
+    <a href="#register" class="wc-btn" data-i="1">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?</span></a>
   </div>
 </li>
-<li class="wc">
+<li class="wc" data-t="Funding" data-i="2">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/teen.jpg" alt="" loading="lazy" style="object-position:30% 40%">
     <span class="wc-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.2 2.8 5.5 6 6-3.2.5-5.5 2.8-6 6-.5-3.2-2.8-5.5-6-6 3.2-.5 5.5-2.8 6-6z" fill="currentColor"/></svg>Free Expert Talk</span>
@@ -186,16 +208,16 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">07th Dec, Mon</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>980 registered</span>
+    <p class="wc-top"><span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>980 registered</span></p>
     <h3>Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>Dec 7th ’26</b><span>7:30 PM IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>Rohit Mehra</b><span>Study Abroad Finance Expert, upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>Rohit Mehra</b><span>Study Abroad Finance Expert</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?</span></a>
+    <a href="#register" class="wc-btn" data-i="2">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?</span></a>
   </div>
 </li>
-<li class="wc">
+<li class="wc" data-t="Admissions" data-i="3">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/town.jpg" alt="" loading="lazy" style="object-position:70% 40%">
     <span class="wc-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.2 2.8 5.5 6 6-3.2.5-5.5 2.8-6 6-.5-3.2-2.8-5.5-6-6 3.2-.5 5.5-2.8 6-6z" fill="currentColor"/></svg>Free Expert Talk</span>
@@ -203,16 +225,16 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">09th Dec, Wed</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>860 registered</span>
+    <p class="wc-top"><span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>860 registered</span></p>
     <h3>How to Study in Europe with Zero Tuition: Public Universities in Italy</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>Dec 9th ’26</b><span>7:30 PM IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>Priya Nair</b><span>Europe Admissions Lead, upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>Priya Nair</b><span>Europe Admissions Lead</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for How to Study in Europe with Zero Tuition: Public Universities in Italy</span></a>
+    <a href="#register" class="wc-btn" data-i="3">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for How to Study in Europe with Zero Tuition: Public Universities in Italy</span></a>
   </div>
 </li>
-<li class="wc">
+<li class="wc" data-t="Admissions" data-i="4">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/campus.jpg" alt="" loading="lazy" style="object-position:60% 45%">
     <span class="wc-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.2 2.8 5.5 6 6-3.2.5-5.5 2.8-6 6-.5-3.2-2.8-5.5-6-6 3.2-.5 5.5-2.8 6-6z" fill="currentColor"/></svg>Free Expert Talk</span>
@@ -220,16 +242,16 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">12th Dec, Sat</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>1,530 registered</span>
+    <p class="wc-top"><span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>1,530 registered</span></p>
     <h3>2027 Intakes: Apply Before It’s Too Late</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>Dec 12th ’26</b><span>7:30 PM IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>Karan Malhotra</b><span>Head of Admissions, upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>Karan Malhotra</b><span>Head of Admissions</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for 2027 Intakes: Apply Before It’s Too Late</span></a>
+    <a href="#register" class="wc-btn" data-i="4">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for 2027 Intakes: Apply Before It’s Too Late</span></a>
   </div>
 </li>
-<li class="wc">
+<li class="wc" data-t="Careers &amp; work" data-i="5">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/campus.jpg" alt="" loading="lazy" style="object-position:35% 50%">
     <span class="wc-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.2 2.8 5.5 6 6-3.2.5-5.5 2.8-6 6-.5-3.2-2.8-5.5-6-6 3.2-.5 5.5-2.8 6-6z" fill="currentColor"/></svg>Free Expert Talk</span>
@@ -237,16 +259,16 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">20th Dec, Sun</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>720 registered</span>
+    <p class="wc-top"><span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>720 registered</span></p>
     <h3>USA vs Germany: Where Will Your Investment Get the Most Payoff?</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>Dec 20th ’26</b><span>7:30 PM IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>Sneha Kapoor</b><span>Career Outcomes Advisor, upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>Sneha Kapoor</b><span>Career Outcomes Advisor</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for USA vs Germany: Where Will Your Investment Get the Most Payoff?</span></a>
+    <a href="#register" class="wc-btn" data-i="5">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for USA vs Germany: Where Will Your Investment Get the Most Payoff?</span></a>
   </div>
 </li>
-<li class="wc">
+<li class="wc" data-t="Admissions" data-i="6">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/campus.jpg" alt="" loading="lazy" style="object-position:80% 40%">
     <span class="wc-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.2 2.8 5.5 6 6-3.2.5-5.5 2.8-6 6-.5-3.2-2.8-5.5-6-6 3.2-.5 5.5-2.8 6-6z" fill="currentColor"/></svg>Free Expert Talk</span>
@@ -254,16 +276,16 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">22nd Dec, Tue</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>640 registered</span>
+    <p class="wc-top"><span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>640 registered</span></p>
     <h3>Master’s in the UK: Is the 1-Year Degree Worth It?</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>Dec 22nd ’26</b><span>7:30 PM IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>Arjun Sethi</b><span>UK Admissions Specialist, upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>Arjun Sethi</b><span>UK Admissions Specialist</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Master’s in the UK: Is the 1-Year Degree Worth It?</span></a>
+    <a href="#register" class="wc-btn" data-i="6">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Master’s in the UK: Is the 1-Year Degree Worth It?</span></a>
   </div>
 </li>
-<li class="wc">
+<li class="wc" data-t="Admissions" data-i="7">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/teen.jpg" alt="" loading="lazy" style="object-position:55% 35%">
     <span class="wc-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.2 2.8 5.5 6 6-3.2.5-5.5 2.8-6 6-.5-3.2-2.8-5.5-6-6 3.2-.5 5.5-2.8 6-6z" fill="currentColor"/></svg>Free Expert Talk</span>
@@ -271,16 +293,16 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">27th Dec, Sun</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>1,110 registered</span>
+    <p class="wc-top"><span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>1,110 registered</span></p>
     <h3>Ace Your SOP: What Admissions Teams Really Look For</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>Dec 27th ’26</b><span>7:30 PM IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>Meghna Joshi</b><span>SOP &amp; Applications Coach, upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>Meghna Joshi</b><span>SOP &amp; Applications Coach</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Ace Your SOP: What Admissions Teams Really Look For</span></a>
+    <a href="#register" class="wc-btn" data-i="7">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Ace Your SOP: What Admissions Teams Really Look For</span></a>
   </div>
 </li>
-<li class="wc">
+<li class="wc" data-t="Funding" data-i="8">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/teen.jpg" alt="" loading="lazy" style="object-position:20% 50%">
     <span class="wc-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.2 2.8 5.5 6 6-3.2.5-5.5 2.8-6 6-.5-3.2-2.8-5.5-6-6 3.2-.5 5.5-2.8 6-6z" fill="currentColor"/></svg>Free Expert Talk</span>
@@ -288,16 +310,16 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">03rd Jan, Sun</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>590 registered</span>
+    <p class="wc-top"><span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>590 registered</span></p>
     <h3>Education Loans Decoded: How to Fund Your Degree Abroad</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>Jan 3rd ’27</b><span>7:30 PM IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>Vikram Bhatia</b><span>Education Loan Advisor, upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>Vikram Bhatia</b><span>Education Loan Advisor</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Education Loans Decoded: How to Fund Your Degree Abroad</span></a>
+    <a href="#register" class="wc-btn" data-i="8">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Education Loans Decoded: How to Fund Your Degree Abroad</span></a>
   </div>
 </li>
-<li class="wc">
+<li class="wc" data-t="Careers &amp; work" data-i="9">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/town.jpg" alt="" loading="lazy" style="object-position:40% 60%">
     <span class="wc-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0c.5 3.2 2.8 5.5 6 6-3.2.5-5.5 2.8-6 6-.5-3.2-2.8-5.5-6-6 3.2-.5 5.5-2.8 6-6z" fill="currentColor"/></svg>Free Expert Talk</span>
@@ -305,13 +327,13 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">10th Jan, Sun</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>470 registered</span>
+    <p class="wc-top"><span class="wc-count"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>470 registered</span></p>
     <h3>Post-Study Work Rights: Where Can You Stay and Work After Graduation?</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>Jan 10th ’27</b><span>7:30 PM IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>Nidhi Sharma</b><span>Visa &amp; Immigration Expert, upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>Nidhi Sharma</b><span>Visa &amp; Immigration Expert</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Post-Study Work Rights: Where Can You Stay and Work After Graduation?</span></a>
+    <a href="#register" class="wc-btn" data-i="9">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="sr"> for Post-Study Work Rights: Where Can You Stay and Work After Graduation?</span></a>
   </div>
 </li>
     </ul>
@@ -322,6 +344,7 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <a class="vid" href="#" aria-label="Hear from our learners: watch now"><span class="vid-t"><img src="assets/img/campus.jpg" alt=""><i></i></span><span><b>Hear from our learners</b><span>Watch Now ›</span></span></a>
     <div class="reg" id="register"><h3>Register for <em>free</em></h3>
       <form novalidate>
+        <label class="sel"><span>Session</span><select name="session"><option value="">All upcoming webinars</option><option value="1">Dec 7th ’26 · Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?</option><option value="2">Dec 7th ’26 · Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?</option><option value="3">Dec 9th ’26 · How to Study in Europe with Zero Tuition: Public Universities in Italy</option><option value="4">Dec 12th ’26 · 2027 Intakes: Apply Before It’s Too Late</option><option value="5">Dec 20th ’26 · USA vs Germany: Where Will Your Investment Get the Most Payoff?</option><option value="6">Dec 22nd ’26 · Master’s in the UK: Is the 1-Year Degree Worth It?</option><option value="7">Dec 27th ’26 · Ace Your SOP: What Admissions Teams Really Look For</option><option value="8">Jan 3rd ’27 · Education Loans Decoded: How to Fund Your Degree Abroad</option><option value="9">Jan 10th ’27 · Post-Study Work Rights: Where Can You Stay and Work After Graduation?</option></select></label>
         <label><span>Full name</span><input name="name" autocomplete="name" placeholder="Full name" required></label>
         <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="Email" required></label>
         <label class="tel"><b>+91</b><span>Phone number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Phone number" required></label>
@@ -332,6 +355,7 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     </div>
   </aside>
 </div></div></section>
+<div class="wl-bar" hidden><span><b>Free</b> · Live on Zoom</span><a href="#register" class="btn">Register for free <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </main>
 <footer class="bg-grey-1a pb-[6rem] pt-spacing48 text-white md:pb-spacing32 md:pt-spacing64">
   <div class="mx-auto max-w-1440 px-4 md:px-spacing40 lg:px-spacing100">
@@ -350,7 +374,13 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
     <div class="mt-spacing40 flex flex-wrap justify-between gap-spacing8 border-t border-white/10 pt-spacing20 text-captionNormal text-grey-999"><span>Upcoming Study Abroad Webinars</span><span>Free · Live on Zoom · Expert Q&amp;A</span></div>
   </div>
 </footer>
-<script>(function(){var f=document.querySelector('.wl .reg form');if(!f)return;var m=f.querySelector('.msg');
+<script>(function(){var f=document.querySelector('.wl .reg form');if(!f)return;var m=f.querySelector('.msg'),sel=f.querySelector('select'),reg=document.getElementById('register'),
+rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function choose(i){if(sel)sel.value=String(i||'');reg.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});reg.classList.remove('pick');void reg.offsetWidth;reg.classList.add('pick');setTimeout(function(){var n=f.querySelector('input');n&&n.focus({preventScroll:true})},rm?0:450);}
+document.querySelectorAll('.wl .wc').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a,button')&&!e.target.closest('.wc-btn'))return;e.preventDefault();choose(c.dataset.i);});});
+var fb=[].slice.call(document.querySelectorAll('.wl .flt button')),cards=[].slice.call(document.querySelectorAll('.wl .wc')),fn=document.querySelector('.wl .flt-n');
+fb.forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.t,n=0;fb.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});cards.forEach(function(c){var on=t==='all'||c.dataset.t===t;c.hidden=!on;if(on)n++;});fn.textContent=t==='all'?'':'Showing '+n+' of '+cards.length+' sessions';});});
+var bar=document.querySelector('.wl-bar');if(bar&&'IntersectionObserver' in window){var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id||'hero']=e.isIntersecting});bar.hidden=!!(seen.hero||seen.register);});io.observe(document.querySelector('.wl .hero'));io.observe(reg);bar.querySelector('a').addEventListener('click',function(e){e.preventDefault();choose('');});}
 f.addEventListener('submit',function(e){e.preventDefault();var bad=[].slice.call(f.querySelectorAll('input')).filter(function(i){return !i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value))});
 m.hidden=false;m.textContent=bad.length?'Please fill in your name, email and phone number.':'Registration is not connected in this design yet.';if(bad.length)bad[0].focus();});})();</script>
 </body>

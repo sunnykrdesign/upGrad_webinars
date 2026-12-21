@@ -28,9 +28,10 @@ W=[("Secure your seat at a","Top Public University in Europe","Exclusive Scholar
 # Banner photo and focal point for each webinar, in the same order as W.
 # Sample speakers and registration counts, in the same order as W. Realistic-looking design data only:
 # these are not real people or real numbers. Replace them with the confirmed speakers and live counts.
-SPK=[("Ananya Rao","Senior Admissions Counsellor, upGrad Abroad"),("Rohit Mehra","Study Abroad Finance Expert, upGrad Abroad"),("Priya Nair","Europe Admissions Lead, upGrad Abroad"),
-     ("Karan Malhotra","Head of Admissions, upGrad Abroad"),("Sneha Kapoor","Career Outcomes Advisor, upGrad Abroad"),("Arjun Sethi","UK Admissions Specialist, upGrad Abroad"),
-     ("Meghna Joshi","SOP &amp; Applications Coach, upGrad Abroad"),("Vikram Bhatia","Education Loan Advisor, upGrad Abroad"),("Nidhi Sharma","Visa &amp; Immigration Expert, upGrad Abroad")]
+SPK=[("Ananya Rao","Senior Admissions Counsellor"),("Rohit Mehra","Study Abroad Finance Expert"),("Priya Nair","Europe Admissions Lead"),
+     ("Karan Malhotra","Head of Admissions"),("Sneha Kapoor","Career Outcomes Advisor"),("Arjun Sethi","UK Admissions Specialist"),
+     ("Meghna Joshi","SOP &amp; Applications Coach"),("Vikram Bhatia","Education Loan Advisor"),("Nidhi Sharma","Visa &amp; Immigration Expert")]
+TOPIC=['Scholarships','Funding','Admissions','Admissions','Careers &amp; work','Admissions','Admissions','Funding','Careers &amp; work']
 COUNT=["1,240","980","860","1,530","720","640","1,110","590","470"]
 # Banner headline split as "white lead-in|yellow highlight|white rest", in the same order as W.
 HL=["|Top Public University|in Europe","|Without Burning a Hole|in Your Pocket","at a |Top Public University|","|2027 Intakes|Open at Top 100 Universities","in the |USA and Germany|","|Fast-Track Your Career|in the UK","|That Gets You In|","|Education Loans,|Decoded","|Stay, Work &amp; Grow|"]
@@ -45,7 +46,7 @@ def card(i,w):
     img,pos=IMG[i]
     pre,hi,post=HL[i].split('|')
     d,t_=starts,'7:30 PM'
-    return f'''<li class="wc">
+    return f'''<li class="wc{" feat" if i==0 else ""}" data-t="{TOPIC[i]}" data-i="{i+1}">
   <div class="wc-ban" aria-hidden="true">
     <img class="wc-img" src="assets/img/{img}.jpg" alt="" loading="lazy" style="object-position:{pos}">
     <span class="wc-badge">{SPARK}Free Expert Talk</span>
@@ -53,15 +54,17 @@ def card(i,w):
     <div class="wc-strip"><span class="wc-logo"><img src="assets/img/upgrad-logo.png" alt="" width="784" height="201"></span><span class="wc-who"><b>Live on Zoom</b><span>Expert Q&amp;A</span></span><span class="wc-day">{pd}</span></div>
   </div>
   <div class="wc-b">
-    <span class="wc-count">{USR}{COUNT[i]} registered</span>
+    <p class="wc-top"><span class="wc-count">{USR}{COUNT[i]} registered</span>{'<span class="wc-next">Next up</span>' if i==0 else ''}</p>
     <h3>{title}</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>{d}</b><span>{t_} IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>{SPK[i][0]}</b><span>{SPK[i][1]}</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>{SPK[i][0]}</b><span>{SPK[i][1]}</span><span>upGrad Abroad</span></dd></div>
     </dl>
-    <a href="#register" class="wc-btn">Register Now {ARR}<span class="sr"> for {title}</span></a>
+    <a href="#register" class="wc-btn" data-i="{i+1}">Register Now {ARR}<span class="sr"> for {title}</span></a>
   </div>
 </li>'''
+FLT=''.join(f'<button type="button" aria-pressed="false" data-t="{x}">{x} <span>{TOPIC.count(x)}</span></button>' for x in ['Scholarships', 'Admissions', 'Funding', 'Careers &amp; work'])
+OPTS=''.join(f'<option value="{i+1}">{w[4].replace("’","\u2019")} · {w[2]}</option>' for i,w in enumerate(W))
 cards='\n'.join(card(i,w) for i,w in enumerate(W))
 css='''
 .wl{--cta:linear-gradient(180deg,#EE2C3C 0%,#DA202F 93.75%);--cta-hover:#F15663;--cta-shadow:0 12px 40px 0 rgba(190,35,48,.12);--r:#EE2C3C;--rd:#C91F2E;--ink:#141414;--g6:#5f5f5f;--line:#e7e0d8;--paper:#F7F3EF;color:var(--ink)}
@@ -103,13 +106,21 @@ css='''
 .wl .cK figure{border-color:#fff}.wl .cK .p1{transform:rotate(-4deg)}.wl .cK .p3{transform:rotate(4deg)}.wl .cK .chip{background:#141414;color:#fff}.wl .cK .ci{background:#EE2C3C;color:#fff}
 /* list + side panel */
 .wl .main{padding:72px 0 88px;background:#fff}
+.wl .lh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
+.wl .flt{display:flex;flex-wrap:wrap;gap:8px}
+.wl .flt button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#333;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.wl .flt button span{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#F5F5F5;color:#666;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.wl .flt button:hover{border-color:var(--r);color:var(--r)}
+.wl .flt button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.wl .flt button[aria-pressed="true"] span{background:rgba(255,255,255,.18);color:#fff}
+.wl .flt-n{margin:16px 0 0;font-size:14px;color:var(--g6);min-height:1px}
+.wl .cols{margin-top:16px}
 .wl .cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start}
 .wl h2{margin-top:12px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-weight:500;font-size:40px;line-height:1.1;letter-spacing:-.025em}
 .wl h2 em{font-style:normal;color:var(--r)}
 .wl .lead{margin-top:10px;font-size:16px;color:var(--g6)}
-.wl .grid{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.wl .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 /* webinar card: built from the Figma card "2027 Intakes — Editable event card", sized with container units so it scales with the column */
-.wl .wc{container-type:inline-size;display:flex;flex-direction:column;border:1px solid #e6e6e6;border-radius:28px;overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s}
+.wl .wc{container-type:inline-size;cursor:pointer;display:flex;flex-direction:column;border:1px solid #e6e6e6;border-radius:30px;overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s}
 .wl .wc:hover{transform:translateY(-4px);box-shadow:0 26px 48px -28px rgba(20,20,20,.35)}
 .wl .wc-ban{position:relative;aspect-ratio:534/334;overflow:hidden;background:#2a2a2a;color:#fff;padding:5.6cqi 5.6cqi 4.6cqi;display:flex;flex-direction:column}
 .wl .wc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
@@ -120,25 +131,37 @@ css='''
 .wl .wc-badge svg{width:10px;height:10px}
 .wl .wc-hl{margin:3.4cqi 0 0;font-family:"Plus Jakarta Sans",Figtree,sans-serif;max-width:88%}
 .wl .wc-hl span{display:block;font-size:max(13px,3.5cqi);font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.wl .wc-hl b{display:block;margin-top:1.2cqi;font-size:max(20px,6.4cqi);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wl .wc-hl em{font-style:normal;color:#FFD231}
+.wl .wc-hl b{display:block;margin-top:1.2cqi;font-size:max(20px,6.7cqi);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wl .wc-hl em{font-style:normal;color:#FFD231}
 .wl .wc-strip{margin-top:auto;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-radius:10px;background:rgba(18,18,20,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .wl .wc-logo{flex:none;display:flex;align-items:center;height:26px;padding:0 8px;border-radius:6px;background:#fff}.wl .wc-logo img{height:13px;width:auto}
 .wl .wc-who{min-width:0;font-size:11px;line-height:1.3;color:#d4d4d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wl .wc-who b{display:block;color:#fff;font-size:12px;font-weight:700}
 .wl .wc-day{flex:none;padding-left:10px;border-left:1px solid rgba(255,255,255,.22);font-size:11px;line-height:1.3;font-weight:700;color:#fff}
 .wl .wc-b{display:flex;flex-direction:column;flex:1;padding:22px 6cqi 24px}
-.wl .wc-count{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#F5F5F5;color:#333;padding:7px 14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.wl .wc-top{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}.wl .wc-next{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B5202C}.wl .wc-next::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--r);box-shadow:0 0 0 3px rgba(238,44,60,.18)}
+.wl .wc-count{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#F5F5F5;color:#333;padding:7px 14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .wl .wc-count svg{width:12px;height:12px;color:#666}
-.wl .wc h3{margin-top:14px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:max(17px,4.2cqi);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#333;text-wrap:balance}
+.wl .wc h3{margin-top:14px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:max(17px,4.5cqi);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#333;text-wrap:balance}
 .wl .wc-meta{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;border-radius:18px;background:#F5F5F5;padding:14px 0}
 .wl .wc-meta div{min-width:0;padding:0 16px}.wl .wc-meta div+div{border-left:1px solid #e3e3e3}
 .wl .wc-meta dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#666}
 .wl .wc-meta dd{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:max(14px,3.3cqi);font-weight:700;color:#333;letter-spacing:-.01em}
 .wl .wc-meta dd.dt{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.dt b{display:block;font-size:max(14px,3.5cqi);font-weight:700;color:#333}
-.wl .wc-meta dd.sp{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.sp b{display:block;font-size:14px;font-weight:700;color:#333}
+.wl .wc-meta dd.sp{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.sp span{display:block}.wl .wc-meta dd.sp b{display:block;font-size:14px;font-weight:700;color:#333}
 .wl .wc-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;background:#EE2C3C var(--cta);color:#fff;font-weight:700;font-size:16px;transition:background .2s,box-shadow .2s}
 .wl .wc-meta{margin-bottom:18px}
+/* featured first card: banner beside the details on wide screens */
+@media(min-width:1200px){.wl .wc.feat{grid-column:1/-1;flex-direction:row;min-height:0}.wl .wc.feat .wc-ban{container-type:inline-size;flex:0 0 54%;aspect-ratio:auto;min-height:340px;padding:5.6cqi 5.6cqi 4.6cqi}
+.wl .wc.feat .wc-b{container-type:inline-size;justify-content:center;padding:28px 32px}.wl .wc.feat h3{font-size:22px}.wl .wc.feat .wc-meta dd.dt b{font-size:16px}}
+.wl .reg.pick{animation:pick 1.2s ease}@keyframes pick{0%,100%{box-shadow:0 20px 40px -28px rgba(20,20,20,.25)}30%{box-shadow:0 0 0 4px rgba(238,44,60,.35),0 20px 40px -28px rgba(20,20,20,.25)}}
+.wl .reg select{width:100%;height:46px;border:1px solid #d9d2cb;border-radius:10px;padding:0 40px 0 14px;font:inherit;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23666' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/14px;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
+.wl .reg select:focus{outline:none;border-color:var(--r);box-shadow:0 0 0 3px rgba(238,44,60,.15)}
+.wl-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e6e6e6;box-shadow:0 -10px 30px -18px rgba(0,0,0,.35);font-size:13px;color:var(--g6)}
+.wl-bar b{color:var(--ink)}.wl .wl-bar .btn{width:auto;height:44px;padding:0 18px;font-size:15px}
+.wl-bar[hidden]{display:none}@media(min-width:1024px){.wl-bar{display:none!important}}
+main.wl~footer ul a{min-height:44px}
+@media(max-width:1023px){main.wl~footer{padding-bottom:96px}}
 .wl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.wl .wc,.wl .wc-img{transition:none}.wl .wc:hover .wc-img{transform:none}}
+@media(prefers-reduced-motion:reduce){.wl .reg.pick{animation:none}.wl .wc,.wl .wc-img{transition:none}.wl .wc:hover .wc-img{transform:none}}
 .wl .side{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
 .wl .stats{border-radius:16px;overflow:hidden;background:var(--ink);color:#fff}
 .wl .stats-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:var(--r)}
@@ -203,11 +226,13 @@ html=f'''<!DOCTYPE html>
     <p class="chip"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><b>20K+</b> learners now studying abroad</p></div>
 </div></div></section>
 
-<section class="main" id="webinars" aria-labelledby="wl-list"><div class="wrap"><div class="cols">
-  <div>
-    <span class="eb">Free expert talks</span>
+<section class="main" id="webinars" aria-labelledby="wl-list"><div class="wrap">
+  <div class="lh"><div><span class="eb">Free expert talks</span>
     <h2 id="wl-list">Upcoming Study Abroad <em>Webinars</em></h2>
-    <p class="lead">Pick a session, save your seat, and bring your questions for the live Q&amp;A.</p>
+    <p class="lead">Pick a session, save your seat, and bring your questions for the live Q&amp;A.</p></div>
+    <div class="flt" role="group" aria-label="Filter sessions by topic"><button type="button" aria-pressed="true" data-t="all">All <span>{len(W)}</span></button>{FLT}</div></div>
+  <p class="flt-n" role="status" aria-live="polite"></p>
+  <div class="cols"><div>
     <ul class="grid" role="list">
 {cards}
     </ul>
@@ -218,6 +243,7 @@ html=f'''<!DOCTYPE html>
     <a class="vid" href="#" aria-label="Hear from our learners: watch now"><span class="vid-t"><img src="assets/img/campus.jpg" alt=""><i></i></span><span><b>Hear from our learners</b><span>Watch Now ›</span></span></a>
     <div class="reg" id="register"><h3>Register for <em>free</em></h3>
       <form novalidate>
+        <label class="sel"><span>Session</span><select name="session"><option value="">All upcoming webinars</option>{OPTS}</select></label>
         <label><span>Full name</span><input name="name" autocomplete="name" placeholder="Full name" required></label>
         <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="Email" required></label>
         <label class="tel"><b>+91</b><span>Phone number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Phone number" required></label>
@@ -228,9 +254,16 @@ html=f'''<!DOCTYPE html>
     </div>
   </aside>
 </div></div></section>
+<div class="wl-bar" hidden><span><b>Free</b> · Live on Zoom</span><a href="#register" class="btn">Register for free {ARR}</a></div>
 </main>
 {footer}
-<script>(function(){{var f=document.querySelector('.wl .reg form');if(!f)return;var m=f.querySelector('.msg');
+<script>(function(){{var f=document.querySelector('.wl .reg form');if(!f)return;var m=f.querySelector('.msg'),sel=f.querySelector('select'),reg=document.getElementById('register'),
+rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function choose(i){{if(sel)sel.value=String(i||'');reg.scrollIntoView({{behavior:rm?'auto':'smooth',block:'center'}});reg.classList.remove('pick');void reg.offsetWidth;reg.classList.add('pick');setTimeout(function(){{var n=f.querySelector('input');n&&n.focus({{preventScroll:true}})}},rm?0:450);}}
+document.querySelectorAll('.wl .wc').forEach(function(c){{c.addEventListener('click',function(e){{if(e.target.closest('a,button')&&!e.target.closest('.wc-btn'))return;e.preventDefault();choose(c.dataset.i);}});}});
+var fb=[].slice.call(document.querySelectorAll('.wl .flt button')),cards=[].slice.call(document.querySelectorAll('.wl .wc')),fn=document.querySelector('.wl .flt-n');
+fb.forEach(function(b){{b.addEventListener('click',function(){{var t=b.dataset.t,n=0;fb.forEach(function(x){{x.setAttribute('aria-pressed',String(x===b))}});cards.forEach(function(c){{var on=t==='all'||c.dataset.t===t;c.hidden=!on;if(on)n++;}});fn.textContent=t==='all'?'':'Showing '+n+' of '+cards.length+' sessions';}});}});
+var bar=document.querySelector('.wl-bar');if(bar&&'IntersectionObserver' in window){{var seen={{}};var io=new IntersectionObserver(function(es){{es.forEach(function(e){{seen[e.target.id||'hero']=e.isIntersecting}});bar.hidden=!!(seen.hero||seen.register);}});io.observe(document.querySelector('.wl .hero'));io.observe(reg);bar.querySelector('a').addEventListener('click',function(e){{e.preventDefault();choose('');}});}}
 f.addEventListener('submit',function(e){{e.preventDefault();var bad=[].slice.call(f.querySelectorAll('input')).filter(function(i){{return !i.value.trim()||(i.type==='email'&&!/^\\S+@\\S+\\.\\S+$/.test(i.value))}});
 m.hidden=false;m.textContent=bad.length?'Please fill in your name, email and phone number.':'Registration is not connected in this design yet.';if(bad.length)bad[0].focus();}});}})();</script>
 </body>
