@@ -67,6 +67,15 @@ html{scroll-behavior:smooth}
 .st-arrow:disabled{opacity:.45;cursor:default;background:#fff;color:#111}
 @media(max-width:767px){.st-arrow{display:none}}
 </style>
+<style id="stories-v3">
+.st-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.st-head .st-nav{display:flex;gap:10px;flex-shrink:0;padding-bottom:4px}
+.st-head .st-arrow{position:static;margin:0;width:48px;height:48px;box-shadow:none;border-color:rgba(0,0,0,.15)}
+.st-wrap{margin-top:24px}
+@media(min-width:768px){.st-wrap{margin-top:30px}}
+@media(min-width:1200px){.st-wrap{margin-top:34px}}
+@media(max-width:767px){.st-head .st-nav{display:none}}
+</style>
 </head>
 <body class="bg-white">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -314,8 +323,8 @@ html{scroll-behavior:smooth}
 <section class="py-spacing40 md:py-spacing64">
   <div class="mx-auto max-w-1440 px-4 md:px-spacing40 lg:px-spacing100">
     <div class="st-head"><div><span class="text-captionSmall font-medium uppercase tracking-wide text-primary-shade-1">Student Stories</span>
-    <h2 class="mt-spacing8 max-w-[44rem] text-heading3 font-semibold text-black text-balance md:text-heading2">From aspiration to admit. Their journeys, in their words<span class="text-dark-red">.</span></h2></div></div>
-    <div class="st-wrap"><button type="button" class="st-arrow st-prev" aria-label="Previous stories"><svg class="size-5" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arr"/></svg></button>
+    <h2 class="mt-spacing8 max-w-[44rem] text-heading3 font-semibold text-black text-balance md:text-heading2">From aspiration to admit. Their journeys, in their words<span class="text-dark-red">.</span></h2></div><div class="st-nav"><button type="button" class="st-arrow st-prev" aria-label="Previous stories"><svg class="size-5" style="transform:rotate(180deg)" aria-hidden="true"><use href="#arr"/></svg></button><button type="button" class="st-arrow st-next" aria-label="More stories"><svg class="size-5" aria-hidden="true"><use href="#arr"/></svg></button></div></div>
+    <div class="st-wrap">
     <div class="st-track" aria-label="Student stories" tabindex="0">
       <figure class="story relative flex flex-col rounded-24 bg-[#FFF6ED] p-spacing24 transition-transform duration-300 [clip-path:polygon(0_0,100%_0,100%_calc(100%-2.75rem),calc(100%-2.75rem)_100%,0_100%)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:p-spacing32">
         <span class="story-fold absolute bottom-0 right-0 size-[2.75rem] rounded-tl-12 bg-[#FFECCF] shadow-[-3px_-3px_8px_rgba(154,92,58,0.12)]" aria-hidden="true"></span>
@@ -406,7 +415,7 @@ html{scroll-behavior:smooth}
           <span class="story-res mr-[2rem] shrink-0 text-right"><b class="block text-title2 font-medium text-dark-red">€10,000</b><span class="block text-captionSmall text-grey-333">Holland Scholarship</span></span>
         </figcaption>
       </figure>
-    </div><button type="button" class="st-arrow st-next" aria-label="More stories"><svg class="size-5" aria-hidden="true"><use href="#arr"/></svg></button></div>
+    </div></div>
   </div>
 </section>
 
