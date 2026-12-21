@@ -58,7 +58,7 @@ def card(i,w):
     <h3>{title}</h3>
     <dl class="wc-meta">
       <div><dt>Starts on</dt><dd class="dt"><b>{d}</b><span>{t_} IST</span></dd></div>
-      <div><dt>Speaker</dt><dd class="sp"><b>{SPK[i][0]}</b><span>{SPK[i][1]}</span><span>upGrad Abroad</span></dd></div>
+      <div><dt>Speaker</dt><dd class="sp"><b>{SPK[i][0]}</b><span>{SPK[i][1]}</span></dd></div>
     </dl>
     <a href="#register" class="wc-btn" data-i="{i+1}">Register Now {ARR}<span class="sr"> for {title}</span></a>
   </div>
@@ -129,9 +129,9 @@ css='''
 .wl .wc-ban>*:not(.wc-img){position:relative;z-index:1}
 .wl .wc-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:#fff;color:#8F1A24;border-radius:999px;padding:6px 13px 6px 11px;font-size:12px;font-weight:700;letter-spacing:-.01em}
 .wl .wc-badge svg{width:10px;height:10px}
-.wl .wc-hl{margin:3.4cqi 0 0;font-family:"Plus Jakarta Sans",Figtree,sans-serif;max-width:88%}
+.wl .wc-hl{margin:2.6cqi 0 0;font-family:"Plus Jakarta Sans",Figtree,sans-serif;max-width:88%}
 .wl .wc-hl span{display:block;font-size:max(13px,3.5cqi);font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.wl .wc-hl b{display:block;margin-top:1.2cqi;font-size:max(20px,6.7cqi);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wl .wc-hl em{font-style:normal;color:#FFD231}
+.wl .wc-hl b{display:block;margin-top:.4cqi;font-size:max(20px,6.7cqi);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wl .wc-hl em{font-style:normal;color:#FFD231}
 .wl .wc-strip{margin-top:auto;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-radius:10px;background:rgba(18,18,20,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .wl .wc-logo{flex:none;display:flex;align-items:center;height:26px;padding:0 8px;border-radius:6px;background:#fff}.wl .wc-logo img{height:13px;width:auto}
 .wl .wc-who{min-width:0;font-size:11px;line-height:1.3;color:#d4d4d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wl .wc-who b{display:block;color:#fff;font-size:12px;font-weight:700}
@@ -140,8 +140,8 @@ css='''
 .wl .wc-top{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}.wl .wc-next{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B5202C}.wl .wc-next::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--r);box-shadow:0 0 0 3px rgba(238,44,60,.18)}
 .wl .wc-count{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#F5F5F5;color:#333;padding:7px 14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .wl .wc-count svg{width:12px;height:12px;color:#666}
-.wl .wc h3{margin-top:14px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:max(17px,4.5cqi);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#333;text-wrap:balance}
-.wl .wc-meta{margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;border-radius:18px;background:#F5F5F5;padding:14px 0}
+.wl .wc h3{margin-top:14px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:max(17px,4.5cqi);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#333}
+.wl .wc-meta{margin:16px 0 0;display:grid;grid-template-columns:minmax(0,37fr) minmax(0,63fr);border-radius:18px;background:#F5F5F5;padding:6px 0 22px}
 .wl .wc-meta div{min-width:0;padding:0 16px}.wl .wc-meta div+div{border-left:1px solid #e3e3e3}
 .wl .wc-meta dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#666}
 .wl .wc-meta dd{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:max(14px,3.3cqi);font-weight:700;color:#333;letter-spacing:-.01em}
