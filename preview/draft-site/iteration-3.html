@@ -335,12 +335,12 @@ form .btn{padding:15px;font-size:16px;margin-top:6px}
   .foot{flex-direction:column;align-items:flex-start}
 }
 </style>
-<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}.draft-note{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#FCF0F1;color:#9c1c27;font:500 13px/1.4 system-ui,-apple-system,sans-serif}</style>
+<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
 <script>(function(){
 function lock(){document.querySelectorAll('form').forEach(function(f){if(f.dataset.locked)return;f.dataset.locked=1;
 f.querySelectorAll('input,select,textarea,button[type=submit],button:not([type])').forEach(function(e){e.disabled=true});
 f.querySelectorAll('button[type=submit],button:not([type])').forEach(function(b){b.textContent='Registration off in draft'});
-var n=document.createElement('p');n.className='draft-note';n.textContent='Registration is turned off in this draft, so nothing you type is sent or saved. The speaker shown is a sample.';f.insertBefore(n,f.firstChild);});}
+});}
 document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();},true);
 function mb(){var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
 function boot(){lock();mb();}

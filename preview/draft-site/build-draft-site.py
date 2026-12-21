@@ -6,12 +6,12 @@ OUT='preview/draft-site'
 GROUPS=[('Live',[('index.html','current','Current design')]),
  ('Option 1 hero + takeaways',[('option-1.html','option-1','Option 1 · Numbered row takeaways'),('option-1a.html','option-1a','Option 1A · Overlapping card'),('option-1b.html','option-1b','Option 1B · Dark tile grid'),('option-1c.html','option-1c','Option 1C · Journey timeline'),('option-1d.html','option-1d','Option 1D · Photo + checklist')]),
  ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1 · First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2 · Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3 · Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4 · Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5 · v2 on upGrad styles')])]
-LOCK='''<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}.draft-note{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#FCF0F1;color:#9c1c27;font:500 13px/1.4 system-ui,-apple-system,sans-serif}</style>
+LOCK='''<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
 <script>(function(){
 function lock(){document.querySelectorAll('form').forEach(function(f){if(f.dataset.locked)return;f.dataset.locked=1;
 f.querySelectorAll('input,select,textarea,button[type=submit],button:not([type])').forEach(function(e){e.disabled=true});
 f.querySelectorAll('button[type=submit],button:not([type])').forEach(function(b){b.textContent='Registration off in draft'});
-var n=document.createElement('p');n.className='draft-note';n.textContent='Registration is turned off in this draft, so nothing you type is sent or saved. The speaker shown is a sample.';f.insertBefore(n,f.firstChild);});}
+});}
 document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();},true);
 function mb(){var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
 function boot(){lock();mb();}
