@@ -155,7 +155,7 @@ css='''
 /* landscape cards: banner beside the details on tablet and desktop, one card per row */
 @media(min-width:768px){.wl .grid{grid-template-columns:minmax(0,1fr)}.wl .wc{flex-direction:row;min-height:0}.wl .wc .wc-ban{container-type:inline-size;flex:0 0 54%;aspect-ratio:auto;min-height:340px;padding:5.6cqi 5.6cqi 4.6cqi}
 .wl .wc .wc-b{container-type:inline-size;justify-content:center;padding:28px 32px}.wl .wc h3{font-size:22px}.wl .wc .wc-meta{grid-template-columns:auto minmax(0,1fr)}.wl .wc .wc-meta dd.dt b{font-size:16px;white-space:nowrap}}
-.wl .reg.pick{animation:pick 1.2s ease}@keyframes pick{0%,100%{box-shadow:0 20px 40px -28px rgba(20,20,20,.25)}30%{box-shadow:0 0 0 4px rgba(238,44,60,.35),0 20px 40px -28px rgba(20,20,20,.25)}}
+.wl .one:has(.reg.pick){animation:pick 1.2s ease}@keyframes pick{0%,100%{box-shadow:0 20px 40px -28px rgba(20,20,20,.25)}30%{box-shadow:0 0 0 4px rgba(238,44,60,.35),0 20px 40px -28px rgba(20,20,20,.25)}}
 .wl .reg select{width:100%;height:46px;border:1px solid #d9d2cb;border-radius:10px;padding:0 40px 0 14px;font:inherit;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23666' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/14px;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
 .wl .reg select:focus{outline:none;border-color:var(--r);box-shadow:0 0 0 3px rgba(238,44,60,.15)}
 .wl-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e6e6e6;box-shadow:0 -10px 30px -18px rgba(0,0,0,.35);font-size:13px;color:var(--g6)}
@@ -164,26 +164,25 @@ css='''
 main.wl~footer ul a{min-height:44px}
 @media(max-width:1023px){main.wl~footer{padding-bottom:96px}}
 .wl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.wl .reg.pick{animation:none}.wl .wc,.wl .wc-img{transition:none}.wl .wc:hover .wc-img{transform:none}}
+@media(prefers-reduced-motion:reduce){.wl .one:has(.reg.pick){animation:none}.wl .wc,.wl .wc-img{transition:none}.wl .wc:hover .wc-img{transform:none}}
 .wl .side{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
-.wl .stats{border-radius:16px;overflow:hidden;background:var(--ink);color:#fff}
-.wl .stats-h{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:var(--r)}
-.wl .stats-h b{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:15px;font-weight:600}
-.wl .stats-h span{font-size:12px;opacity:.9}
-.wl .stats dl{display:grid;grid-template-columns:1fr 1fr;margin:0}
-.wl .stats dl div{padding:16px 20px;border-top:1px solid rgba(255,255,255,.1)}
-.wl .stats dl div:nth-child(odd){border-right:1px solid rgba(255,255,255,.1)}
-.wl .stats dt{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:24px;font-weight:600;letter-spacing:-.02em}
-.wl .stats dd{margin:2px 0 0;font-size:12.5px;color:#bdbdbd;line-height:1.35}
-.wl .vid{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:border-color .2s}
-.wl .vid:hover{border-color:var(--r)}
-.wl .vid-t{position:relative;flex:none;width:112px;height:68px;border-radius:10px;overflow:hidden;background:#222}
-.wl .vid-t img{width:100%;height:100%;object-fit:cover;opacity:.8}
-.wl .vid-t i{position:absolute;inset:0;margin:auto;width:32px;height:22px;border-radius:6px;background:var(--r)}
-.wl .vid-t i::after{content:"";position:absolute;left:12px;top:6px;border:5px solid transparent;border-left:9px solid #fff;border-right:0}
-.wl .vid b{display:block;color:var(--ink);font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:15px;font-weight:600}
-.wl .vid span{font-size:13.5px;font-weight:600;color:var(--r)}
-.wl .reg{padding:22px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 20px 40px -28px rgba(20,20,20,.25)}
+/* side panel: one card holding the numbers, the video row and the form */
+.wl .one{border:1px solid #e7e0d8;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -32px rgba(20,20,20,.3)}
+.wl .nums{background:#F7F3EF;border-bottom:1px solid #ece4dc;padding:14px 20px}
+.wl .nums-h{margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#5f5f5f}
+.wl .nums-h b{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:15px;font-weight:600;color:var(--ink)}
+.wl .nums dl{margin:10px 0 0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 8px}
+.wl .nums dt{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:17px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.wl .nums dd{margin:2px 0 0;max-width:9.5ch;font-size:11.5px;line-height:1.35;color:#5f5f5f}
+.wl .vid{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #efe7df}
+.wl .vid-t{position:relative;flex:none;width:96px;height:60px;border-radius:10px;overflow:hidden}
+.wl .vid-t img{width:100%;height:100%;object-fit:cover}
+.wl .vid-t i{position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--r);display:flex;align-items:center;justify-content:center}
+.wl .vid-t svg{width:12px;height:12px;margin-left:2px}
+.wl .vid b{display:block;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:15px;font-weight:600;color:var(--ink)}
+.wl .vid span{font-size:13.5px;font-weight:600;color:var(--r)}.wl .vid:hover span span{text-decoration:underline}
+@media(max-width:359px){.wl .nums dl{grid-template-columns:1fr 1fr}.wl .nums dd{max-width:none}}
+.wl .reg{padding:20px 20px 18px}
 .wl .reg h3{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.01em}
 .wl .reg h3 em{font-style:normal;color:var(--r)}
 .wl .reg form{margin-top:16px;display:flex;flex-direction:column;gap:10px}
@@ -241,9 +240,9 @@ html=f'''<!DOCTYPE html>
     </ul>
   </div>
   <aside class="side" aria-label="About upGrad Abroad and registration">
-    <div class="stats"><div class="stats-h"><b>upGrad Abroad</b><span>in numbers</span></div>
+    <div class="one"><div class="nums"><p class="nums-h"><b>upGrad Abroad</b><span>in numbers</span></p>
       <dl><div><dt>20K+</dt><dd>Learners enrolled</dd></div><div><dt>12+</dt><dd>Destination options</dd></div><div><dt>300+</dt><dd>Partner universities</dd></div><div><dt>₹100 Cr+</dt><dd>Awarded in scholarships</dd></div></dl></div>
-    <a class="vid" href="#" aria-label="Hear from our learners: watch now"><span class="vid-t"><img src="assets/img/campus.jpg" alt=""><i></i></span><span><b>Hear from our learners</b><span>Watch Now ›</span></span></a>
+    <a class="vid" href="#" aria-label="Hear from our learners: watch now"><span class="vid-t"><img src="assets/img/campus.jpg" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i></span><span><b>Hear from our learners</b><span>Watch Now ›</span></span></a>
     <div class="reg" id="register"><h3>Register for <em>free</em></h3>
       <form novalidate>
         <label class="sel"><span>Session</span><select name="session"><option value="">All upcoming webinars</option>{OPTS}</select></label>
@@ -254,7 +253,7 @@ html=f'''<!DOCTYPE html>
         <p class="note">Free · Live on Zoom · Expert Q&amp;A</p>
         <p class="msg" role="status" hidden></p>
       </form>
-    </div>
+    </div></div>
   </aside>
 </div></div></section>
 <div class="wl-bar" hidden><span><b>Free</b> · Live on Zoom</span><a href="#register" class="btn">Register for free {ARR}</a></div>
