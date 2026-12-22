@@ -3,7 +3,7 @@ switcher that shows each design in a frame, plus a locked copy of every design.
 Run from the repo root: python3 preview/draft-site/build-draft-site.py"""
 import re, os
 OUT='preview/draft-site'
-GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1b.html','option-1b','Option 1B','Dark tile takeaways'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1f.html','option-1f','Option 1F','1E + bento takeaways'),('option-1g.html','option-1g','Option 1G','1F, red follows hover')]),
+GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1f.html','option-1f','Option 1F','1E + bento takeaways'),('option-1g.html','option-1g','Option 1G','1F, red follows hover')]),
  ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge')]),
  ('Webinars listing',[('webinars-b.html','webinars-b','Webinars B','Calendar'),('webinars-c.html','webinars-c','Webinars C','With side panel')]),
  ('Study Abroad page',[('study-abroad.html','study-abroad','Study Abroad A','Single webinar ticket'),('study-abroad-b.html','study-abroad-b','Study Abroad B','Webinar carousel')]),
@@ -99,7 +99,7 @@ function show(n,push){{if(n==='thank-you')n='thank-you-c';const i=P.findIndex(x=
  heroUI();document.title=pg.t+' – design review';
  if(push&&location.hash.slice(1)!==cur)location.hash=cur;if(narrow.matches)B.classList.remove('nav-open');}}
 function step(d){{const i=P.findIndex(x=>x.p===cur);show(P[(i+d+P.length)%P.length].p,true);}}
-const HERO=new Set(['current','option-1b','option-1d','option-1e','option-1f','option-1g']);let hero='date';
+const HERO=new Set(['current','option-1d','option-1e','option-1f','option-1g']);let hero='date';
 function heroUI(){{const ok=HERO.has(cur);document.querySelectorAll('#hero button').forEach(b=>{{b.disabled=!ok;b.setAttribute('aria-pressed',String(b.dataset.h===hero))}});
  document.querySelector('#hero p').textContent=DEMO[cur]?'The timer is always on here. The event date has passed, so it counts to three days from now as a demo.':!ok?'This design has no single event to count down to.':hero==='countdown'?'Demo: counting to 7:30 PM tomorrow.':'';
  document.getElementById('open').href=src(cur)+(ok&&hero==='countdown'?'?view=countdown':'');if(ok&&v.contentWindow)v.contentWindow.postMessage({{hero}},'*');}}
