@@ -2,7 +2,7 @@ import re,sys
 GROUPS=[('Live',[('index.html','Current design')]),
 ('Option 1 hero + takeaways',[('option-1b.html','Option 1B · Dark tile grid'),('option-1d.html','Option 1D · Photo + checklist'),('option-1e.html','Option 1E · Serif headline hero'),('option-1f.html','Option 1F · Bento takeaways'),('option-1g.html','Option 1G · Bento, red follows hover')]),
 ('After registering',[('thank-you-c.html','Thank-you C · Red band, wide ticket'),('thank-you-e.html','Thank-you E · Speaker badge')]),
-('Webinars listing',[('webinars.html','Webinars A · Landscape cards'),('webinars-b.html','Webinars B · Stakeholder card'),('webinars-c.html','Webinars C · With side panel')]),
+('Webinars listing',[('webinars.html','Webinars A · Landscape cards'),('webinars-b.html','Webinars B · Stakeholder card'),('webinars-c.html','Webinars C · With side panel'),('webinars-d.html','Webinars D · Pick and register')]),
 ('Study Abroad page',[('study-abroad.html','Study Abroad A · Single ticket'),('study-abroad-b.html','Study Abroad B · Webinar carousel')]),
 ('Earlier iterations',[('iteration-1.html','Iteration 1 · First build from the PDF'),('iteration-2.html','Iteration 2 · Serif-accent redesign'),('iteration-3.html','Iteration 3 · Photo-led with glass hero'),('iteration-4.html','Iteration 4 · Editorial full-bleed hero'),('iteration-5.html','Iteration 5 · v2 on upGrad styles')])]
 PAGES=[x for _,g in GROUPS for x in g]
