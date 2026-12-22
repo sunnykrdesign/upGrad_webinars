@@ -41,6 +41,8 @@ html[data-hero="countdown"] .o1 .when,html[data-hero="countdown"] #hero-facts{di
 /* breathing room: the intro fits two lines on desktop and never leaves one word alone; the line saved goes into the gaps */
 .ov.o1 .sub{max-width:30rem;text-wrap:balance}#about h1+p{text-wrap:balance}
 .cd-b{margin-top:15px}.cd-u{gap:8px}
+/* extra space between the timer and the button (padding, so it never collapses into the button margin) */
+.cd{padding-bottom:clamp(10px,1.8vh,16px)}
 @media(min-width:768px){.ov.o1 .sub{margin-top:clamp(12px,2.4vh,22px)}.ov.o1 .when,.ov.o1 .cd{margin-top:clamp(18px,3.9vh,36px)}.ov.o1 .cta{margin-top:clamp(18px,3.9vh,36px)}}
 @media(max-width:767px){.ov.o1 .cd{margin-top:22px}.ov.o1 .cta{margin-top:22px}}
 /* date line: medium, not bold */
