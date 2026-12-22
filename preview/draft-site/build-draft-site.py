@@ -4,7 +4,7 @@ Run from the repo root: python3 preview/draft-site/build-draft-site.py"""
 import re, os
 OUT='preview/draft-site'
 GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1b.html','option-1b','Option 1B','Dark tile takeaways'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1f.html','option-1f','Option 1F','1E + bento takeaways'),('option-1g.html','option-1g','Option 1G','1F, red follows hover')]),
- ('After registering',[('thank-you.html','thank-you','Thank-you page','Shown after sign-up')]),
+ ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge')]),
  ('Webinars listing',[('webinars.html','webinars','Upcoming webinars','From the listing PDF')]),
  ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1','First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2','Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3','Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4','Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5','v2 on upGrad styles')])]
 COLLAPSED={'Earlier iterations'}
@@ -36,7 +36,7 @@ pages=json.dumps([{'p':n,'t':ti,'g':gl} for gl,g in GROUPS for _,n,ti,_ in g])
 shell=f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarship webinars – design review</title>
-<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, the thank-you page shown after registering, the upcoming-webinars listing page, and earlier iterations. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
+<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, two versions of the thank-you page shown after registering, the upcoming-webinars listing page, and earlier iterations. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
 <style>
 *{{box-sizing:border-box}}html,body{{margin:0;height:100%}}
 body{{display:grid;grid-template-columns:272px minmax(0,1fr);height:100dvh;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#141414;background:#E9E9EC}}
@@ -57,7 +57,7 @@ body.nav-off{{grid-template-columns:0 minmax(0,1fr)}}
 .grp[open] summary::before{{transform:rotate(45deg)}}
 .grp summary i{{margin-left:auto;font-style:normal;font-weight:600;letter-spacing:0;background:#262626;border-radius:999px;padding:1px 7px;color:#bdbdbd}}
 .grp summary:hover{{color:#fff}}
-.it{{display:block;width:100%;text-align:left;border:0;background:transparent;color:#fff;padding:9px 10px 9px 14px;margin:2px 0;border-radius:8px;cursor:pointer;position:relative;font:inherit}}
+.it{{scroll-margin:72px 0;{display:block;width:100%;text-align:left;border:0;background:transparent;color:#fff;padding:9px 10px 9px 14px;margin:2px 0;border-radius:8px;cursor:pointer;position:relative;font:inherit}}
 .it b{{display:block;font-size:14px;font-weight:600}}.it span{{display:block;font-size:12px;color:#9a9a9a}}
 .it:hover{{background:#1f1f1f}}
 .it[aria-current="page"]{{background:#262626}}.it[aria-current="page"]::before{{content:"";position:absolute;left:4px;top:10px;bottom:10px;width:3px;border-radius:3px;background:#EE2C3C}}
@@ -88,11 +88,11 @@ body.nav-open #nav{{transform:none}}body.nav-open #scrim{{display:block;position
 </section>
 <script>{{
 const P={pages},v=document.getElementById('view'),B=document.body,narrow=matchMedia('(max-width:899px)');
-let cur=null;const DEMO={{'thank-you':'?view=countdown'}},src=n=>n+'.html'+(DEMO[n]||'');
+let cur=null;const DEMO={{'thank-you-c':'?view=countdown','thank-you-e':'?view=countdown'}},src=n=>n+'.html'+(DEMO[n]||'');
 function store(k,x){{try{{localStorage.setItem(k,x)}}catch(e){{}}}}function load(k){{try{{return localStorage.getItem(k)}}catch(e){{return null}}}}
-function show(n,push){{const i=P.findIndex(x=>x.p===n);const pg=P[i<0?0:i];cur=pg.p;
+function show(n,push){{if(n==='thank-you')n='thank-you-c';const i=P.findIndex(x=>x.p===n);const pg=P[i<0?0:i];cur=pg.p;
  if(!v.src.endsWith('/'+src(cur))){{B.classList.remove('mbar','pop');v.src=src(cur)}}
- document.querySelectorAll('.it').forEach(b=>{{const on=b.dataset.p===cur;b.toggleAttribute('aria-current',on);if(on){{b.setAttribute('aria-current','page');b.closest('details').open=true}}}});
+ document.querySelectorAll('.it').forEach(b=>{{const on=b.dataset.p===cur;b.toggleAttribute('aria-current',on);if(on){{b.setAttribute('aria-current','page');b.closest('details').open=true;b.scrollIntoView({{block:'nearest'}})}}}});
  heroUI();document.title=pg.t+' – design review';
  if(push&&location.hash.slice(1)!==cur)location.hash=cur;if(narrow.matches)B.classList.remove('nav-open');}}
 function step(d){{const i=P.findIndex(x=>x.p===cur);show(P[(i+d+P.length)%P.length].p,true);}}
