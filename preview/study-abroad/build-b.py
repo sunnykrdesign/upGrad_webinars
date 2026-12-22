@@ -5,7 +5,8 @@ A=open('study-abroad.html').read()
 A=re.sub(r'<!-- design-switcher.*?<!-- /design-switcher -->\n?','',A,flags=re.S)
 I='assets/img/study-abroad/'
 # The image slot is always 16:10. Marketing supplies the finished picture with the speaker in it:
-# swap the image and drop .wc-w, which stands in for the speaker until then.
+# swap the image, put the speaker's name in its alt text, and drop .wc-w, which stands in
+# for the speaker until then (the dark fade goes with it).
 # sessions come from webinars.html; the first one is the webinar on the single ticket
 W=[('07','December','Mon','Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?','Dr. Meera Krishnan','Head of Scholarships &amp; Admissions','assets/img/hero.jpg','50% 30%','index.html'),
 ('09','December','Wed','How to Study in Europe with Zero Tuition: Public Universities in Italy','Priya Nair','Europe Admissions Lead',I+'italy.webp','50% 60%','webinars.html'),
@@ -39,7 +40,7 @@ CSS='''/* ---------- webinar carousel: the ticket, upright and repeated --------
 .wc-t li:first-child:nth-last-child(2),.wc-t li:first-child:nth-last-child(2)~li{flex-basis:calc((100% - 20px)/2)}
 .wc-m{--bl:11px;--br:11px;display:flex;flex-direction:column;flex:1;padding:12px 12px 22px;border-radius:22px 22px 0 0;background:#fff}
 .wc-i{position:relative;aspect-ratio:16/10;border-radius:13px;overflow:hidden;background:#FFD0D5}.wc-i img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
-.wc-i::after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(rgba(24,12,13,0),rgba(24,12,13,.62) 58%,rgba(24,12,13,.86))}
+.wc-i:has(.wc-w)::after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(rgba(24,12,13,0),rgba(24,12,13,.62) 58%,rgba(24,12,13,.86))}
 .wc h3{margin:20px 12px 2px;font-size:21px;line-height:1.34;font-weight:500;letter-spacing:-.018em;text-wrap:pretty}
 .wc-w{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:11px;color:#fff}.wc-a{position:relative;box-shadow:0 0 0 2px #fff;display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#FFD9DD;color:#A81C2A;font-size:14px;font-weight:500;overflow:hidden}.wc-a img{position:absolute;left:50%;top:-11px;height:98px;width:auto;max-width:none;transform:translateX(-49%)}
 .wc-w b,.wc-e b{display:block;font-size:15px;line-height:1.3;font-weight:500;letter-spacing:-.01em}.wc-w p>span,.wc-e p>span{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--g6)}.wc-w p>span{color:#f0e8e8}
