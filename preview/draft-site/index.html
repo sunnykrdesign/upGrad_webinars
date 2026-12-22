@@ -9,6 +9,11 @@ body.nav-off{grid-template-columns:0 minmax(0,1fr)}
 #nav{background:#141414;color:#fff;display:flex;flex-direction:column;min-width:0;overflow:hidden}
 #nav .hd{padding:18px 18px 14px;border-bottom:1px solid #262626}
 #nav .hd b{display:block;font-size:15px}#nav .hd span{font-size:12px;color:#9a9a9a}
+#hero{padding:12px 18px 14px;border-bottom:1px solid #262626}#hero>span{font-size:12px;color:#9a9a9a}
+#hero>div{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:7px;padding:3px;border-radius:10px;background:#262626}
+#hero button{height:34px;border:0;border-radius:8px;background:transparent;color:#d0d0d0;font:inherit;font-size:13px;font-weight:600;cursor:pointer}#hero button:hover{color:#fff}
+#hero button[aria-pressed="true"]{background:#fff;color:#141414}#hero button:disabled{opacity:.35;cursor:not-allowed}#hero button:focus-visible{outline:2px solid #EE2C3C;outline-offset:2px}
+#hero p{margin:8px 0 0;font-size:11.5px;line-height:1.4;color:#8d8d8d}#hero p:empty{display:none}
 #nav .ls{flex:1;overflow:auto;padding:8px 10px 16px}
 .grp{margin-top:6px}
 .grp summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 8px 6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8d8d8d;cursor:pointer;border-radius:6px}
@@ -43,7 +48,7 @@ body.nav-open #nav{transform:none}body.nav-open #scrim{display:block;position:fi
 #dev,#open .lbl{display:none}body[data-dev] #view{width:100%;margin:0;height:100%;border-radius:0;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){#nav,.grp summary::before{transition:none}}
 </style></head><body data-dev="desktop">
-<nav id="nav" aria-label="Designs"><div class="hd"><b>Design review</b><span>Study abroad webinars</span></div><div class="ls"><details class="grp" open><summary>Webinar page<i>6</i></summary><button type="button" class="it" data-p="current"><b>Current design</b><span>Live version</span></button><button type="button" class="it" data-p="option-1b"><b>Option 1B</b><span>Dark tile takeaways</span></button><button type="button" class="it" data-p="option-1d"><b>Option 1D</b><span>Photo + checklist</span></button><button type="button" class="it" data-p="option-1e"><b>Option 1E</b><span>Serif headline hero</span></button><button type="button" class="it" data-p="option-1f"><b>Option 1F</b><span>1E + bento takeaways</span></button><button type="button" class="it" data-p="option-1g"><b>Option 1G</b><span>1F, red follows hover</span></button></details><details class="grp" open><summary>Webinars listing<i>1</i></summary><button type="button" class="it" data-p="webinars"><b>Upcoming webinars</b><span>From the listing PDF</span></button></details><details class="grp"><summary>Earlier iterations<i>5</i></summary><button type="button" class="it" data-p="iteration-1"><b>Iteration 1</b><span>First build from the PDF</span></button><button type="button" class="it" data-p="iteration-2"><b>Iteration 2</b><span>Serif-accent redesign</span></button><button type="button" class="it" data-p="iteration-3"><b>Iteration 3</b><span>Photo-led with glass hero</span></button><button type="button" class="it" data-p="iteration-4"><b>Iteration 4</b><span>Editorial full-bleed hero</span></button><button type="button" class="it" data-p="iteration-5"><b>Iteration 5</b><span>v2 on upGrad styles</span></button></details></div><div class="ft"><kbd>[</kbd> <kbd>]</kbd> previous / next &nbsp;·&nbsp; <kbd>\</kbd> hide list</div></nav>
+<nav id="nav" aria-label="Designs"><div class="hd"><b>Design review</b><span>Study abroad webinars</span></div><div id="hero" role="group" aria-labelledby="hero-l"><span id="hero-l">Hero shows</span><div><button type="button" data-h="date" aria-pressed="true">Date</button><button type="button" data-h="countdown" aria-pressed="false">Countdown</button></div><p></p></div><div class="ls"><details class="grp" open><summary>Webinar page<i>6</i></summary><button type="button" class="it" data-p="current"><b>Current design</b><span>Live version</span></button><button type="button" class="it" data-p="option-1b"><b>Option 1B</b><span>Dark tile takeaways</span></button><button type="button" class="it" data-p="option-1d"><b>Option 1D</b><span>Photo + checklist</span></button><button type="button" class="it" data-p="option-1e"><b>Option 1E</b><span>Serif headline hero</span></button><button type="button" class="it" data-p="option-1f"><b>Option 1F</b><span>1E + bento takeaways</span></button><button type="button" class="it" data-p="option-1g"><b>Option 1G</b><span>1F, red follows hover</span></button></details><details class="grp" open><summary>Webinars listing<i>1</i></summary><button type="button" class="it" data-p="webinars"><b>Upcoming webinars</b><span>From the listing PDF</span></button></details><details class="grp"><summary>Earlier iterations<i>5</i></summary><button type="button" class="it" data-p="iteration-1"><b>Iteration 1</b><span>First build from the PDF</span></button><button type="button" class="it" data-p="iteration-2"><b>Iteration 2</b><span>Serif-accent redesign</span></button><button type="button" class="it" data-p="iteration-3"><b>Iteration 3</b><span>Photo-led with glass hero</span></button><button type="button" class="it" data-p="iteration-4"><b>Iteration 4</b><span>Editorial full-bleed hero</span></button><button type="button" class="it" data-p="iteration-5"><b>Iteration 5</b><span>v2 on upGrad styles</span></button></details></div><div class="ft"><kbd>[</kbd> <kbd>]</kbd> previous / next &nbsp;·&nbsp; <kbd>\</kbd> hide list</div></nav>
 <div id="scrim"></div>
 <section id="stage" aria-label="Design preview">
 <div id="bar"><button type="button" id="tog" aria-controls="nav" aria-label="Show or hide the design list" title="Show or hide the list (\)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -61,9 +66,16 @@ function show(n,push){const i=P.findIndex(x=>x.p===n);const pg=P[i<0?0:i];cur=pg
  if(!v.src.endsWith('/'+cur+'.html'))v.src=cur+'.html';
  document.querySelectorAll('.it').forEach(b=>{const on=b.dataset.p===cur;b.toggleAttribute('aria-current',on);if(on){b.setAttribute('aria-current','page');b.closest('details').open=true}});
  document.querySelector('#ttl b').textContent=pg.t;document.querySelector('#ttl span').textContent=pg.g+' · '+(P.indexOf(pg)+1)+' of '+P.length;
- document.getElementById('open').href=cur+'.html';document.title=pg.t+' – design review';
+ heroUI();document.title=pg.t+' – design review';
  if(push&&location.hash.slice(1)!==cur)location.hash=cur;if(narrow.matches)B.classList.remove('nav-open');}
 function step(d){const i=P.findIndex(x=>x.p===cur);show(P[(i+d+P.length)%P.length].p,true);}
+const HERO=new Set(['current','option-1b','option-1d','option-1e','option-1f','option-1g']);let hero='date';
+function heroUI(){const ok=HERO.has(cur);document.querySelectorAll('#hero button').forEach(b=>{b.disabled=!ok;b.setAttribute('aria-pressed',String(b.dataset.h===hero))});
+ document.querySelector('#hero p').textContent=!ok?'This design has no single event to count down to.':hero==='countdown'?'Demo: counting to 7:30 PM tomorrow.':'';
+ document.getElementById('open').href=cur+'.html'+(ok&&hero==='countdown'?'?view=countdown':'');if(ok&&v.contentWindow)v.contentWindow.postMessage({hero},'*');}
+function setHero(h){hero=h;store('review-hero',h);heroUI();}
+v.addEventListener('load',heroUI);
+document.querySelectorAll('#hero button').forEach(b=>b.addEventListener('click',()=>setHero(b.dataset.h)));
 function dev(d){B.dataset.dev=d;document.querySelectorAll('#dev button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===d)));store('review-dev',d);}
 function toggleNav(){if(narrow.matches)B.classList.toggle('nav-open');else{B.classList.toggle('nav-off');store('review-nav',B.classList.contains('nav-off')?'off':'on');}}
 document.querySelectorAll('.it').forEach(b=>b.addEventListener('click',()=>show(b.dataset.p,true)));
@@ -73,6 +85,6 @@ document.getElementById('tog').onclick=toggleNav;document.getElementById('scrim'
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='[')step(-1);if(e.key===']')step(1);if(e.key==='\\')toggleNav();if(e.key==='Escape')B.classList.remove('nav-open');});
 addEventListener('message',e=>{if(e.source!==v.contentWindow||!e.data)return;if(e.data.dsw)step(e.data.dsw===']'?1:-1);});
 addEventListener('hashchange',()=>show(location.hash.slice(1)||P[0].p,false));
-if(load('review-nav')==='off')B.classList.add('nav-off');dev(load('review-dev')||'desktop');
+if(load('review-hero')==='countdown')hero='countdown';if(load('review-nav')==='off')B.classList.add('nav-off');dev(load('review-dev')||'desktop');
 show(location.hash.slice(1)||P[0].p,false);
 }</script></body></html>
