@@ -13,7 +13,7 @@ footer=src[src.index('<footer'):src.index('</footer>')+9]
 footer=footer.replace('Let’s stay connected<span class="text-dark-red">.</span></p>','Let’s stay connected<span class="text-dark-red">.</span></p>\n        <p class="mt-spacing8 text-bodySmall text-grey-ccc">New webinar dates, student stories and study abroad tips, every week.</p>')
 footer=footer.replace('<span>Exclusive Scholarship Opportunities to Study Abroad</span><span>Mon, 7 Dec · 7:30 PM IST · Live Q&amp;A</span>','<span>Upcoming Study Abroad Webinars</span><span>Free · Live on Zoom · Expert Q&amp;A</span>')
 assert 'New webinar dates' in footer and 'Upcoming Study Abroad Webinars' in footer
-fonts='<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">'
+fonts='<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">'
 
 # (poster line, poster accent, card title, short date on poster, starts-on line)
 W=[("Secure your seat at a","Top Public University in Europe","Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?","07th Dec, Mon","Dec 7th ’26"),
@@ -81,14 +81,14 @@ css='''
 .wl :focus-visible{outline:2px solid var(--r);outline-offset:3px}
 /* hero: the PDF banner layout, cream version (option K) */
 .wl .hP .proof{position:absolute;z-index:3;left:50%;bottom:-12%;transform:translateX(-50%);margin:0;white-space:nowrap;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:#333}
-.wl .hP .proof b{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:15px;font-weight:700;color:#141414}
+.wl .hP .proof b{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:15px;font-weight:600;color:#141414}
 .wl .hP .proof .av{display:flex}.wl .hP .proof .av i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background-size:cover;background-position:center;margin-left:-10px}.wl .hP .proof .av i:first-child{margin-left:0}
 .wl .hP .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.wl .hP .sub{line-height:1.5}.wl .hP h1,.wl .hP h1 .k{line-height:1.1}
 .wl .hP{background:#fff;padding:24px 0 8px}
 .wl .hP .card{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;border-radius:28px;padding:48px 56px;min-height:400px}
 .wl .hP .txt{padding:0;position:relative;z-index:1}
-.wl .hP .pl{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.wl .hP .pl i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.wl .hP h1{margin-top:20px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:52px;line-height:1.06;letter-spacing:-.03em;max-width:17ch}
+.wl .hP .pl{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.wl .hP .pl i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.wl .hP h1{margin-top:20px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:52px;line-height:1.06;letter-spacing:-.03em;max-width:17ch}
 .wl .hP h1 .k{display:inline;font-size:1em;letter-spacing:-.03em}
 .wl .hP h1 em{display:inline;font-style:normal;font-weight:inherit;letter-spacing:inherit;width:auto}
 .wl .hP .sub{margin-top:16px;max-width:44ch;font-size:17px}
@@ -130,27 +130,27 @@ css='''
 .wl .wc:hover .wc-img{transform:scale(1.05)}
 .wl .wc-ban::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,10,12,.78) 0%,rgba(10,10,12,.5) 52%,rgba(10,10,12,.12) 100%),linear-gradient(0deg,rgba(10,10,12,.55) 0%,rgba(10,10,12,0) 38%)}
 .wl .wc-ban>*:not(.wc-img){position:relative;z-index:1}
-.wl .wc-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:#fff;color:#8F1A24;border-radius:999px;padding:6px 13px 6px 11px;font-size:12px;font-weight:700;letter-spacing:-.01em}
+.wl .wc-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;background:#fff;color:#8F1A24;border-radius:999px;padding:6px 13px 6px 11px;font-size:12px;font-weight:600;letter-spacing:-.01em}
 .wl .wc-badge svg{width:10px;height:10px}
 .wl .wc-hl{margin:2.6cqi 0 0;font-family:"Plus Jakarta Sans",Figtree,sans-serif;max-width:88%}
-.wl .wc-hl span{display:block;font-size:max(13px,3.5cqi);font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.wl .wc-hl b{display:block;margin-top:.4cqi;font-size:max(20px,6.7cqi);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wl .wc-hl em{font-style:normal;color:#FFD231}
+.wl .wc-hl span{display:block;font-size:max(13px,3.5cqi);font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.wl .wc-hl b{display:block;margin-top:.4cqi;font-size:max(20px,6.7cqi);font-weight:600;line-height:1.18;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wl .wc-hl em{font-style:normal;color:#FFD231}
 .wl .wc-strip{margin-top:auto;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:10px;padding:7px 12px 7px 7px;border-radius:10px;background:rgba(18,18,20,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .wl .wc-logo{flex:none;display:flex;align-items:center;height:26px;padding:0 8px;border-radius:6px;background:#fff}.wl .wc-logo img{height:13px;width:auto}
-.wl .wc-who{min-width:0;font-size:11px;line-height:1.3;color:#d4d4d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wl .wc-who b{display:block;color:#fff;font-size:12px;font-weight:700}
-.wl .wc-day{flex:none;padding-left:10px;border-left:1px solid rgba(255,255,255,.22);font-size:11px;line-height:1.3;font-weight:700;color:#fff}
+.wl .wc-who{min-width:0;font-size:11px;line-height:1.3;color:#d4d4d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wl .wc-who b{display:block;color:#fff;font-size:12px;font-weight:600}
+.wl .wc-day{flex:none;padding-left:10px;border-left:1px solid rgba(255,255,255,.22);font-size:11px;line-height:1.3;font-weight:600;color:#fff}
 .wl .wc-b{display:flex;flex-direction:column;flex:1;padding:22px 6cqi 24px}
-.wl .wc-top{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}.wl .wc-next{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B5202C}.wl .wc-next::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--r);box-shadow:0 0 0 3px rgba(238,44,60,.18)}
-.wl .wc-count{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#F5F5F5;color:#333;padding:7px 14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.wl .wc-top{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}.wl .wc-next{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#B5202C}.wl .wc-next::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--r);box-shadow:0 0 0 3px rgba(238,44,60,.18)}
+.wl .wc-count{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#F5F5F5;color:#333;padding:7px 14px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .wl .wc-count svg{width:12px;height:12px;color:#666}
-.wl .wc h3{margin-top:14px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:max(17px,4.5cqi);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:#333}
+.wl .wc h3{margin-top:14px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:max(17px,4.5cqi);font-weight:600;line-height:1.3;letter-spacing:-.015em;color:#333}
 .wl .wc-meta{margin:16px 0 0;display:grid;grid-template-columns:minmax(0,37fr) minmax(0,63fr);border-radius:18px;background:#F5F5F5;padding:6px 0 22px}
 .wl .wc-meta div{min-width:0;padding:0 16px}.wl .wc-meta div+div{border-left:1px solid #e3e3e3}
-.wl .wc-meta dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#666}
-.wl .wc-meta dd{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:max(14px,3.3cqi);font-weight:700;color:#333;letter-spacing:-.01em}
-.wl .wc-meta dd.dt{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.dt b{display:block;font-size:max(14px,3.5cqi);font-weight:700;color:#333}
-.wl .wc-meta dd.sp{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.sp span{display:block}.wl .wc-meta dd.sp b{display:block;font-size:14px;font-weight:700;color:#333}
-.wl .wc-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;background:#EE2C3C var(--cta);color:#fff;font-weight:700;font-size:16px;transition:background .2s,box-shadow .2s}
+.wl .wc-meta dt{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#666}
+.wl .wc-meta dd{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:max(14px,3.3cqi);font-weight:600;color:#333;letter-spacing:-.01em}
+.wl .wc-meta dd.dt{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.dt b{display:block;font-size:max(14px,3.5cqi);font-weight:600;color:#333}
+.wl .wc-meta dd.sp{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.sp span{display:block}.wl .wc-meta dd.sp b{display:block;font-size:14px;font-weight:600;color:#333}
+.wl .wc-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;background:#EE2C3C var(--cta);color:#fff;font-weight:600;font-size:16px;transition:background .2s,box-shadow .2s}
 .wl .wc-meta{margin-bottom:18px}
 /* landscape cards: banner beside the details on tablet and desktop, one card per row */
 @media(min-width:768px){.wl .grid{grid-template-columns:minmax(0,1fr)}.wl .wc{flex-direction:row;min-height:0}.wl .wc .wc-ban{container-type:inline-size;flex:0 0 54%;aspect-ratio:auto;min-height:340px;padding:5.6cqi 5.6cqi 4.6cqi}
@@ -213,6 +213,12 @@ html=f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {fonts}
 <link rel="stylesheet" href="assets/css/v3.css">
+<style>
+@font-face{{font-family:"CircularXX TT";font-weight:400 450;font-style:normal;font-display:swap;src:local("CircularXX TT Book"),local("CircularXXTT-Book"),url("assets/fonts/CircularXXTT-Book.woff2") format("woff2")}}
+@font-face{{font-family:"CircularXX TT";font-weight:500;font-style:normal;font-display:swap;src:local("CircularXX TT Medium"),local("CircularXXTT-Medium"),url("assets/fonts/CircularXXTT-Medium.woff2") format("woff2")}}
+@font-face{{font-family:"CircularXX TT";font-weight:600 700;font-style:normal;font-display:swap;src:local("CircularXX TT Bold"),local("CircularXXTT-Bold"),url("assets/fonts/CircularXXTT-Bold.woff2") format("woff2")}}
+:root{{--font-circular:"CircularXX TT","Circular XX","Figtree","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+</style>
 <style>{css}</style>
 </head>
 <body class="bg-white">
