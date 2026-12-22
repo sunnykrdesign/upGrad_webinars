@@ -15,7 +15,7 @@ def scholarships():
 def application():
     def sheet(c,r,x,l,a): return f'<g class="{c}"><g transform="translate({x} 8) rotate({r})"><rect x="-66" y="-84" width="132" height="172" rx="12" fill="#fff" {SH}/>{t(-52 if a=="start" else 52,-60,l,12.5,"#605C58",a)}'+''.join(bar(-52,-44+i*15,104) for i in range(8))+'</g></g>'
     lines=''.join(bar(-60,y,w) for y,w in ((-42,120),(-28,104),(30,120),(44,96),(58,112)))
-    return sheet('fl',-11,-74,'Essay','start')+sheet('fr',11,74,'LOR','end')+f'<rect x="-78" y="-94" width="156" height="190" rx="14" fill="#fff" {SH}/>{t(-60,-62,"SOP",17)}{lines}<rect x="-66" y="-15" width="132" height="34" rx="8" fill="#FFE1E4"/>{bar(-58,-7,112,"#EE2C3C",6,"l1")}{bar(-58,6,66,"#EE2C3C",6,"l2")}<g class="pc"><g transform="translate(14 9) rotate(38)"><path d="M0 0-7.5-15h15z" fill="#F6D9B8"/><path d="M0 0-2.6-5.2h5.2z" fill="#17181C"/><path d="M-7.5-77h15v62h-15z" fill="#17181C"/><path d="M-7.5-77h5v62h-5z" fill="#33353B"/><path d="M-7.5-84h15v8h-15z" fill="#D9D3CC"/><path d="M-7.5-84v-5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v5z" fill="#EE2C3C"/></g></g>'
+    return sheet('fl',-11,-74,'Essay','start')+sheet('fr',11,74,'LOR','end')+f'<rect x="-78" y="-94" width="156" height="190" rx="14" fill="#fff" {SH}/>{t(-60,-62,"SOP",17)}{lines}<rect x="-66" y="-15" width="132" height="34" rx="8" fill="#FFE1E4"/>{bar(-58,-7,112,"#EE2C3C")}{bar(-58,6,66,"#EE2C3C",6,"l2")}<g class="pc"><g transform="translate(14 9) rotate(38)"><path d="M0 0-7.5-15h15z" fill="#F6D9B8"/><path d="M0 0-2.6-5.2h5.2z" fill="#17181C"/><path d="M-7.5-77h15v62h-15z" fill="#17181C"/><path d="M-7.5-77h5v62h-5z" fill="#33353B"/><path d="M-7.5-84h15v8h-15z" fill="#D9D3CC"/><path d="M-7.5-84v-5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v5z" fill="#EE2C3C"/></g></g>'
 
 def deadlines():
     pink={(2,2):'d1',(1,1):'d2',(0,5):'d3'};g=''
@@ -47,36 +47,38 @@ CSS='''
 .tkc h2{margin:12px 0 0;font:500 42px/1.12 @F@!important;letter-spacing:-.03em;color:#17181C;text-wrap:balance}
 .tkc .lead{margin:14px 0 0;font-size:18px;line-height:1.5;color:#605C58;text-wrap:balance}.tkc .btn{flex:none}
 .tkc ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.tkc li{container-type:inline-size;position:relative;overflow:hidden;height:408px;border-radius:24px}
-.tkc .tx{padding:28px 22px 0}
+.tkc li{container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;border-radius:24px}
+.tkc .tx{padding:28px 22px 16px}
 .tkc h3{margin:0;font:600 22px/1.2 @F@;font-size:clamp(19px,8.5cqw,25px);letter-spacing:-.026em;text-wrap:balance}
 .tkc li p{margin:10px 0 0;font-size:17px;line-height:1.5;text-wrap:balance}.tkc li p span{white-space:nowrap}
-.tkc .pic{position:absolute;left:50%;bottom:-22px;width:310px;transform:translateX(-50%);display:block}
+/* the picture follows the text closely and runs off the bottom edge */
+.tkc .pic{display:block;flex:none;width:268px;width:91cqw;margin:auto auto -5.5cqw}.tkc .c3 h3,.tkc .c4 h3{max-width:8.5em}
 .tkc text{font-family:@F@;font-weight:600;letter-spacing:-.01em}.tkc text.s{font-family:Figtree,sans-serif;font-weight:400;letter-spacing:0}
 .tkc .c1{background:linear-gradient(160deg,#FBF6F0,#F1E7DC)}.tkc .c1 p{color:#605C58}
 .tkc .c2{background:linear-gradient(160deg,#FFEDEE,#FFCDD2)}.tkc .c2 p{color:#6B3A40}
 .tkc .c3{background:linear-gradient(160deg,#2B2B2E,#17181C);color:#fff}.tkc .c3 p{color:#C9C9CC}
 .tkc .c4{background:linear-gradient(150deg,#F2404F,#C91A2A);color:#fff}.tkc .c4 p{color:#fff}
-@media(max-width:1439px){.tkc .tx{padding:28px 19px 0}}
-@media(max-width:1279px){.tkc ul{gap:14px}.tkc li{height:372px}.tkc .tx{padding:24px 18px 0}.tkc li p{font-size:16px;margin-top:8px}.tkc .pic{width:260px;width:max(106cqw,236px);bottom:-16px}}
-@media(max-width:1139px){.tkc ul{grid-template-columns:1fr 1fr;gap:16px}.tkc li{height:384px}.tkc .tx{padding:28px 26px 0}.tkc h3{font-size:25px}.tkc li p{font-size:17px}.tkc .pic{width:320px;bottom:-22px}}
+@media(max-width:1439px){.tkc .tx{padding:26px 19px 14px}}
+@media(max-width:1279px){.tkc ul{gap:14px}.tkc .tx{padding:24px 18px 14px}.tkc li p{font-size:16px;margin-top:8px}}
+@media(max-width:1139px){.tkc ul{grid-template-columns:1fr 1fr;gap:16px}.tkc .tx{padding:28px 26px 16px}.tkc h3{font-size:25px}.tkc li p{font-size:17px}.tkc .pic{width:280px;margin-bottom:-16px}}
 @media(max-width:767px){.tkc{padding:44px 0}.tkc .hd{display:block}.tkc .lb{font-size:14.5px}.tkc h2{font-size:29px!important;margin-top:8px}.tkc .lead{font-size:16px;margin-top:9px}.tkc .btn{margin-top:20px}
 .tkc ul{grid-template-columns:repeat(4,min(284px,78vw));gap:14px;margin:26px -16px 0;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}.tkc ul::-webkit-scrollbar{display:none}.tkc ul:focus-visible{outline:2px solid #EE2C3C;outline-offset:4px}
-.tkc li{scroll-snap-align:start;height:372px}.tkc .tx{padding:24px 22px 0}.tkc h3{font-size:20px;font-size:clamp(18px,8cqw,22px)}.tkc li p{font-size:16px;margin-top:8px}.tkc .pic{width:296px;bottom:-18px}}
+.tkc li{scroll-snap-align:start}.tkc .tx{padding:24px 22px 14px}.tkc h3{font-size:20px;font-size:clamp(18px,8cqw,22px)}.tkc li p{font-size:16px;margin-top:8px}.tkc .pic{width:252px;width:89cqw;margin-bottom:-5.5cqw}}
 /* each picture plays once when its card scrolls into view, then stays still; pointing at a card replays only its main detail */
 @media(prefers-reduced-motion:no-preference){
-.tkc .pic [class]{transform-box:fill-box;transform-origin:center}.tkc .l1,.tkc .l2{transform-origin:0 50%!important}
-.tkc.arm li:not(.seen) :is(.up,.dn,.mn,.tk,.fl,.fr,.l1,.l2,.pc,.d1,.d2,.d3,.rd,.bb,.s1,.s2,.s3,.mv){opacity:0}
+.tkc .pic [class]{transform-box:fill-box;transform-origin:center}.tkc .l2{transform-origin:0 50%!important}
+.tkc.arm li:not(.seen) :is(.up,.dn,.mn,.tk,.fl,.fr,.d1,.d2,.d3,.rd,.bb,.s1,.s2,.s3,.mv){opacity:0}
+.tkc.arm li:not(.seen) .l2{transform:scaleX(.55)}.tkc.arm li:not(.seen) .pc{transform:translateX(-30px)}
 .tkc .go{--e:cubic-bezier(.2,.8,.2,1);--p:cubic-bezier(.3,1.5,.5,1)}
 .tkc .go .mn{animation:tkUp .6s var(--e) var(--d) both}.tkc .go .up{animation:tkDn .55s var(--e) calc(var(--d) + .25s) both}.tkc .go .dn{animation:tkUp .55s var(--e) calc(var(--d) + .25s) both}.tkc .go .tk{animation:tkPop .45s var(--p) calc(var(--d) + .7s) both}
-.tkc .go .fl{animation:tkFl .7s var(--e) var(--d) both}.tkc .go .fr{animation:tkFr .7s var(--e) var(--d) both}.tkc .go .l1{animation:tkLn .45s linear calc(var(--d) + .7s) both}.tkc .go .l2{animation:tkLn .3s linear calc(var(--d) + 1.27s) both}.tkc .go .pc{animation:tkPc .87s linear calc(var(--d) + .7s) both}
+.tkc .go .fl{animation:tkFl .7s var(--e) var(--d) both}.tkc .go .fr{animation:tkFr .7s var(--e) var(--d) both}.tkc .go .l2{animation:tkLn .5s ease-in-out calc(var(--d) + .6s) both}.tkc .go .pc{animation:tkPc .5s ease-in-out calc(var(--d) + .6s) both}
 .tkc .go .d1{animation:tkPop .4s var(--p) calc(var(--d) + .2s) both}.tkc .go .d2{animation:tkPop .4s var(--p) calc(var(--d) + .34s) both}.tkc .go .d3{animation:tkPop .4s var(--p) calc(var(--d) + .48s) both}.tkc .go .rd{animation:tkPop .5s var(--p) calc(var(--d) + .7s) both}.tkc .go .bb{animation:tkDn .5s var(--e) calc(var(--d) + .95s) both}
 .tkc .go .s1{animation:tkDrop .5s var(--e) var(--d) both}.tkc .go .s2{animation:tkDrop .5s var(--e) calc(var(--d) + .22s) both}.tkc .go .s3{animation:tkDrop .6s var(--e) calc(var(--d) + .44s) both}.tkc .go .mv{animation:tkIn .4s ease calc(var(--d) + .75s) both}
-.tkc .re .tk,.tkc .re .rd{animation:tkHit .5s var(--e)}.tkc .re .l1{animation:tkLn .45s linear both}.tkc .re .l2{animation:tkLn .3s linear .57s both}.tkc .re .pc{animation:tkPc .87s linear both}.tkc .re .bb{animation:tkHop .5s var(--e)}.tkc .re .s3{animation:tkHop .55s var(--e)}
+.tkc .re .tk,.tkc .re .rd{animation:tkHit .5s var(--e)}.tkc .re .l2{animation:tkLn .5s ease-in-out both}.tkc .re .pc{animation:tkPc .5s ease-in-out both}.tkc .re .bb{animation:tkHop .5s var(--e)}.tkc .re .s3{animation:tkHop .55s var(--e)}
 @keyframes tkUp{from{opacity:0;transform:translateY(22px)}}@keyframes tkDn{from{opacity:0;transform:translateY(-16px)}}@keyframes tkDrop{from{opacity:0;transform:translateY(-46px)}}@keyframes tkIn{from{opacity:0}}
-@keyframes tkPop{from{opacity:0;transform:scale(.4)}}@keyframes tkHit{40%{transform:scale(1.22)}}@keyframes tkHop{40%{transform:translateY(-9px)}}@keyframes tkLn{from{transform:scaleX(0)}}
-@keyframes tkFl{from{opacity:0;transform:translateX(56px) rotate(11deg)}}@keyframes tkFr{from{opacity:0;transform:translateX(-56px) rotate(-11deg)}}
-@keyframes tkPc{0%{transform:translate(-72px,-13px)}52%{transform:translate(40px,-13px)}66%{transform:translate(-72px,0)}100%{transform:none}}}
+@keyframes tkPop{from{opacity:0;transform:scale(.4)}}@keyframes tkHit{40%{transform:scale(1.22)}}@keyframes tkHop{40%{transform:translateY(-9px)}}@keyframes tkLn{from{transform:scaleX(.55)}}
+@keyframes tkFl{from{opacity:0;transform:translateX(20px) rotate(4deg)}}@keyframes tkFr{from{opacity:0;transform:translateX(-20px) rotate(-4deg)}}
+@keyframes tkPc{from{transform:translateX(-30px)}}}
 '''.replace('@F@',F)
 
 JS='''<script>(function(){var s=document.querySelector('.tkc');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
