@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarship webinars – design review</title>
-<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, the upcoming-webinars listing page, and earlier iterations. A bar above the page switches between desktop, tablet and phone widths. Registration is turned off in every version.">
+<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, the upcoming-webinars listing page, and earlier iterations. A bar above the page switches between desktop and phone widths. Registration is turned off in every version.">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{display:grid;grid-template-columns:272px minmax(0,1fr);height:100dvh;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#141414;background:#E9E9EC}
@@ -39,7 +39,6 @@ body.nav-off{grid-template-columns:0 minmax(0,1fr)}
 #dev button{border:0;height:28px;background:transparent}#dev button[aria-pressed="true"]{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #wrap{flex:1;min-height:0;display:flex;justify-content:center;overflow:auto}
 #view{display:block;border:0;background:#fff;width:100%;height:100%}
-body[data-dev="tablet"] #view{width:820px;flex:none;margin:16px 0;height:calc(100% - 32px);border-radius:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
 body[data-dev="phone"] #view{width:390px;flex:none;margin:16px 0;height:calc(100% - 32px);border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
 #scrim{display:none}
 @media(max-width:899px){body,body.nav-off{grid-template-columns:minmax(0,1fr)}
@@ -54,7 +53,7 @@ body.nav-open #nav{transform:none}body.nav-open #scrim{display:block;position:fi
 <div id="bar"><button type="button" id="tog" aria-controls="nav" aria-label="Show or hide the design list" title="Show or hide the list (\)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div id="ttl"><b>–</b><span></span></div>
 <button type="button" id="prev" aria-label="Previous design" title="Previous ([)">‹</button><button type="button" id="next" aria-label="Next design" title="Next (])">›</button>
-<div id="dev" role="group" aria-label="Preview width"><button type="button" data-d="desktop" aria-pressed="true">Desktop</button><button type="button" data-d="tablet" aria-pressed="false">Tablet</button><button type="button" data-d="phone" aria-pressed="false">Phone</button></div>
+<div id="dev" role="group" aria-label="Preview width"><button type="button" data-d="desktop" aria-pressed="true">Desktop</button><button type="button" data-d="phone" aria-pressed="false">Phone</button></div>
 <a id="open" href="current.html" target="_blank" rel="noopener" title="Open this design on its own"><span class="lbl">Open</span> ↗</a></div>
 <div id="wrap"><iframe id="view" title="Design preview"></iframe></div>
 </section>
@@ -85,6 +84,6 @@ document.getElementById('tog').onclick=toggleNav;document.getElementById('scrim'
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='[')step(-1);if(e.key===']')step(1);if(e.key==='\\')toggleNav();if(e.key==='Escape')B.classList.remove('nav-open');});
 addEventListener('message',e=>{if(e.source!==v.contentWindow||!e.data)return;if(e.data.dsw)step(e.data.dsw===']'?1:-1);});
 addEventListener('hashchange',()=>show(location.hash.slice(1)||P[0].p,false));
-if(load('review-hero')==='countdown')hero='countdown';if(load('review-nav')==='off')B.classList.add('nav-off');dev(load('review-dev')||'desktop');
+if(load('review-hero')==='countdown')hero='countdown';if(load('review-nav')==='off')B.classList.add('nav-off');dev(load('review-dev')==='phone'?'phone':'desktop');
 show(location.hash.slice(1)||P[0].p,false);
 }</script></body></html>
