@@ -7,13 +7,13 @@ I='assets/img/study-abroad/'
 # The image slot is always 16:10. Marketing supplies the finished picture with the speaker in it:
 # swap the image, put the speaker's name in its alt text, and drop .wc-w, which stands in
 # for the speaker until then (the dark fade goes with it).
-# sessions come from webinars.html; the first one is the webinar on the single ticket
+# sessions come from the webinars listing; the first one is the webinar on the single ticket
 W=[('07','December','Mon','Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?','Dr. Meera Krishnan','Head of Scholarships &amp; Admissions','assets/img/hero.jpg','50% 30%','index.html'),
-('09','December','Wed','How to Study in Europe with Zero Tuition: Public Universities in Italy','Priya Nair','Europe Admissions Lead',I+'italy.webp','50% 60%','webinars.html'),
-('12','December','Sat','2027 Intakes: Apply Before It’s Too Late','Karan Malhotra','Head of Admissions','assets/img/campus.jpg','40% 60%','webinars.html'),
-('20','December','Sun','USA vs Germany: Where Will Your Investment Get the Most Payoff?','Sneha Kapoor','Career Outcomes Advisor',I+'germany.webp','50% 60%','webinars.html'),
-('22','December','Tue','Master’s in the UK: Is the 1-Year Degree Worth It?','Arjun Sethi','UK Admissions Specialist',I+'uk.webp','50% 50%','webinars.html'),
-('27','December','Sun','Ace Your SOP: What Admissions Teams Really Look For','Meghna Joshi','SOP &amp; Applications Coach','assets/img/teen.jpg','40% 30%','webinars.html')]
+('09','December','Wed','How to Study in Europe with Zero Tuition: Public Universities in Italy','Priya Nair','Europe Admissions Lead',I+'italy.webp','50% 60%','webinars-b.html'),
+('12','December','Sat','2027 Intakes: Apply Before It’s Too Late','Karan Malhotra','Head of Admissions','assets/img/campus.jpg','40% 60%','webinars-b.html'),
+('20','December','Sun','USA vs Germany: Where Will Your Investment Get the Most Payoff?','Sneha Kapoor','Career Outcomes Advisor',I+'germany.webp','50% 60%','webinars-b.html'),
+('22','December','Tue','Master’s in the UK: Is the 1-Year Degree Worth It?','Arjun Sethi','UK Admissions Specialist',I+'uk.webp','50% 50%','webinars-b.html'),
+('27','December','Sun','Ace Your SOP: What Admissions Teams Really Look For','Meghna Joshi','SOP &amp; Applications Coach','assets/img/teen.jpg','40% 30%','webinars-b.html')]
 def av(n):
     if 'Meera' in n: return '<span class="wc-a"><img src="assets/img/speaker-cutout.webp" width="640" height="897" alt=""></span>'
     return '<span class="wc-a" aria-hidden="true">'+''.join(x[0] for x in n.split())+'</span>'

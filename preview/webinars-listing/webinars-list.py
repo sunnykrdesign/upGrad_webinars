@@ -1,8 +1,7 @@
-"""Build webinars-d.html: "Pick and register".
-A compact list of sessions on the left; the chosen session's card (the stakeholders' event card) and
-the form on the right. Below 1024px the card and form open as a sheet when a session is tapped.
-Hero and footer come from build-webinars-c.py; sessions, card pictures and links from webinars-base.py.
-Run from the repo root: python3 preview/webinars-listing/build-webinars-d.py"""
+"""The session list with the chosen session's card and form beside it; it writes no page itself.
+build-webinars-b.py uses it as the calendar page's list view. Below 1024px the card and form open as
+a sheet when a session is tapped. Hero and footer come from build-webinars-c.py, the rest from
+webinars-base.py."""
 import re
 src=open('preview/webinars-listing/build-webinars-c.py').read();C={};exec(src[:src.rindex("open('webinars-c.html'")],C);h=C['h'];B=C['B']
 W,SPK,TOPIC,COUNT,PAGE,I,SA=(B[k] for k in ('W','SPK','TOPIC','COUNT','PAGE','I','SA'))
@@ -87,4 +86,3 @@ var fb=Q('.fl button');fb.forEach(function(b){b.addEventListener('click',functio
 Q('a[href="#register"]').forEach(function(a){a.addEventListener('click',function(e){if(small.matches){e.preventDefault();q('#webinars').scrollIntoView({behavior:still?'auto':'smooth'})}})});
 q('.wn').addEventListener('click',function(e){if(this.getAttribute('href')==='#')e.preventDefault()});
 f.addEventListener('submit',function(e){e.preventDefault();var bad=[].slice.call(f.querySelectorAll('input')).filter(function(i){return !i.value.trim()||(i.type==='email'&&!/^\\S+@\\S+\\.\\S+$/.test(i.value))});m.hidden=false;m.textContent=bad.length?'Please fill in your name, email and phone number.':'Registration is not connected in this design yet.';if(bad.length)bad[0].focus()})})();'''+h[j:]
-open('webinars-d.html','w').write(h);print('webinars-d.html',len(h))

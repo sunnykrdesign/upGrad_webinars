@@ -1,12 +1,29 @@
 """Shared pieces for the webinars listing pages; it writes no page itself.
 Holds the hero, the stakeholders' event card, the form and the session data that
-build-webinars-c.py, -d.py and -b.py build on.
+build-webinars-c.py, build-webinars-b.py and webinars-list.py build on.
 The hero picture is assets/img/hero-learners.webp: the three learners cut out on a transparent
 background, 1312 x 856. Replace that file to change the photo.
-Sessions, topics and counts come from build-webinars.py, the header from webinars.html."""
+The header and social links come from option-1e.html."""
 import re
-A=open('webinars.html').read();src=open('preview/webinars-listing/build-webinars.py').read()
-exec(src[src.index('W=[('):src.index('IMG=[(')])
+# (poster line, poster accent, card title, short date on poster, starts-on line)
+W=[("Secure your seat at a","Top Public University in Europe","Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?","07th Dec, Mon","Dec 7th ’26"),
+   ("Study Abroad","Without Burning a Hole in Your Pocket","Exclusive Scholarships to Study Abroad: How to Save 60% Abroad?","07th Dec, Mon","Dec 7th ’26"),
+   ("Secure your seat","at a Top Public University","How to Study in Europe with Zero Tuition: Public Universities in Italy","09th Dec, Wed","Dec 9th ’26"),
+   ("Why wait?","2027 Intakes Open at Top 100 Universities","2027 Intakes: Apply Before It’s Too Late","12th Dec, Sat","Dec 12th ’26"),
+   ("Top-paying careers","in the USA and Germany","USA vs Germany: Where Will Your Investment Get the Most Payoff?","20th Dec, Sun","Dec 20th ’26"),
+   ("1-Year Master’s","Fast-Track Your Career in the UK","Master’s in the UK: Is the 1-Year Degree Worth It?","22nd Dec, Tue","Dec 22nd ’26"),
+   ("Write an SOP","That Gets You In","Ace Your SOP: What Admissions Teams Really Look For","27th Dec, Sun","Dec 27th ’26"),
+   ("Funding sorted?","Education Loans, Decoded","Education Loans Decoded: How to Fund Your Degree Abroad","03rd Jan, Sun","Jan 3rd ’27"),
+   ("Study Abroad.","Stay, Work &amp; Grow","Post-Study Work Rights: Where Can You Stay and Work After Graduation?","10th Jan, Sun","Jan 10th ’27")]
+# Sample speakers and registration counts, in the same order as W. Realistic-looking design data only:
+# these are not real people or real numbers. Replace them with the confirmed speakers and live counts.
+SPK=[("Ananya Rao","Senior Admissions Counsellor"),("Rohit Mehra","Study Abroad Finance Expert"),("Priya Nair","Europe Admissions Lead"),
+     ("Karan Malhotra","Head of Admissions"),("Sneha Kapoor","Career Outcomes Advisor"),("Arjun Sethi","UK Admissions Specialist"),
+     ("Meghna Joshi","SOP &amp; Applications Coach"),("Vikram Bhatia","Education Loan Advisor"),("Nidhi Sharma","Visa &amp; Immigration Expert")]
+TOPIC=['Scholarships','Funding','Admissions','Admissions','Careers &amp; work','Admissions','Admissions','Funding','Careers &amp; work']
+COUNT=["1,240","980","860","1,530","720","640","1,110","590","470"]
+# Banner headline split as "white lead-in|yellow highlight|white rest", in the same order as W.
+HL=["|Top Public University|in Europe","|Without Burning a Hole|in Your Pocket","at a |Top Public University|","|2027 Intakes|Open at Top 100 Universities","in the |USA and Germany|","|Fast-Track Your Career|in the UK","|That Gets You In|","|Education Loans,|Decoded","|Stay, Work &amp; Grow|"]
 SPK[0]=("Dr. Meera Krishnan","Head of Scholarships &amp; Admissions")  # the speaker on this session's own page
 # Speaker photos: a cut-out (transparent background, head and shoulders, about 640 x 900) per session.
 # Until a speaker has one, the card shows a photo of the session's topic: (file, position, size).
@@ -37,8 +54,12 @@ def card(i,w):
 cards='\n'.join(card(i,w) for i,w in enumerate(W))
 FLT=''.join(f'<button type="button" aria-pressed="false" data-t="{x}">{x} <span>{TOPIC.count(x)}</span></button>' for x in ['Scholarships','Admissions','Funding','Careers &amp; work'])
 OPTS=''.join(f'<option value="{i+1}">{w[4]} · {w[2]}</option>' for i,w in enumerate(W))
-header=A[A.index('<header'):A.index('</header>')+9]
-F=A[A.index('<footer'):A.index('</footer>')];SOC=[(h,re.sub(r' class="[^"]*"','',s,count=1),n) for h,s,n in re.findall(r'<a href="([^"]+)"[^>]*>.*?(<svg.*?</svg>)</span>(\w+)</a>',F,re.S)]
+E=open('option-1e.html').read()
+header=E[E.index('<header'):E.index('</header>')+9]
+header=re.sub(r'\s*<a href="#about"[^>]*>About the session</a>','',header)
+header=re.sub(r'\s*<a href="#speaker"[^>]*>Speaker</a>','',header)
+header=header.replace('>Register for Free</a>','>Register Now</a>').replace('href="#top"','href="#top"',1)
+F=E[E.index('<footer'):E.index('</footer>')];SOC=[(h,re.sub(r' class="[^"]*"','',s,count=1),n) for h,s,n in re.findall(r'<a href="([^"]+)"[^>]*>.*?(<svg.*?</svg>)</span>(\w+)</a>',F,re.S)]
 assert [x[2] for x in SOC]==['Instagram','YouTube','LinkedIn'],SOC
 soc=''.join(f'<li><a href="{h}" target="_blank" rel="noopener">{s}{n}</a></li>' for h,s,n in SOC)
 css='''
@@ -99,7 +120,25 @@ css='''
 @media(min-width:1240px) and (max-width:1339px){.bd h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.wv *{transition:none!important;animation:none!important}}
 '''
-head=A[:A.index('<style>{' if '<style>{' in A else '<style>\n.wl{')]
+head='''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming Study Abroad Webinars | Free Expert Talks | upGrad</title>
+<meta name="description" content="Free live sessions on scholarships, admissions, visas and funding to study abroad. Join the 20K+ learners who started their journey here.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v3.css">
+<style>
+@font-face{font-family:"CircularXX TT";font-weight:400 450;font-style:normal;font-display:swap;src:local("CircularXX TT Book"),local("CircularXXTT-Book"),url("assets/fonts/CircularXXTT-Book.woff2") format("woff2")}
+@font-face{font-family:"CircularXX TT";font-weight:500;font-style:normal;font-display:swap;src:local("CircularXX TT Medium"),local("CircularXXTT-Medium"),url("assets/fonts/CircularXXTT-Medium.woff2") format("woff2")}
+@font-face{font-family:"CircularXX TT";font-weight:600 700;font-style:normal;font-display:swap;src:local("CircularXX TT Bold"),local("CircularXXTT-Bold"),url("assets/fonts/CircularXXTT-Bold.woff2") format("woff2")}
+:root{--font-circular:"CircularXX TT","Circular XX","Figtree","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+</style>
+'''
 html=head+f'''<style>{css}</style>
 </head>
 <body class="bg-white">
