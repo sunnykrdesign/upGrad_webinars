@@ -112,12 +112,12 @@ main.wl~footer ul a{min-height:44px}
 .wl .side{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
 /* side panel: one card holding the numbers, the video row and the form */
 .wl .one{border:1px solid #e7e0d8;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 24px 48px -32px rgba(20,20,20,.3)}
-.wl .nums{background:#F7F3EF;border-bottom:1px solid #ece4dc;padding:14px 20px}
-.wl .nums-h{margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#5f5f5f}
-.wl .nums-h b{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:15px;font-weight:600;color:var(--ink)}
-.wl .nums dl{margin:10px 0 0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 8px}
-.wl .nums dt{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:17px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-.wl .nums dd{margin:2px 0 0;max-width:9.5ch;font-size:11.5px;line-height:1.35;color:#5f5f5f}
+.wl .nums{background:var(--ink);color:#fff;padding:18px 20px 16px}
+.wl .nums-h{margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#a9a9a9}
+.wl .nums-h b{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:15px;font-weight:600;color:#fff}
+.wl .nums dl{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.wl .nums dt{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:22px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.wl .nums dd{margin:2px 0 0;font-size:12.5px;line-height:1.35;color:#bdbdbd}
 .wl .vid{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #efe7df}
 .wl .vid-t{position:relative;flex:none;width:96px;height:60px;border-radius:10px;overflow:hidden}
 .wl .vid-t img{width:100%;height:100%;object-fit:cover}
@@ -125,7 +125,6 @@ main.wl~footer ul a{min-height:44px}
 .wl .vid-t svg{width:12px;height:12px;margin-left:2px}
 .wl .vid b{display:block;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:15px;font-weight:600;color:var(--ink)}
 .wl .vid span{font-size:13.5px;font-weight:600;color:var(--r)}.wl .vid:hover span span{text-decoration:underline}
-@media(max-width:359px){.wl .nums dl{grid-template-columns:1fr 1fr}.wl .nums dd{max-width:none}}
 .wl .reg{padding:20px 20px 18px}
 .wl .reg h3{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.01em}
 .wl .reg h3 em{font-style:normal;color:var(--r)}
