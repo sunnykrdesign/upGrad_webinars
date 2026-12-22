@@ -6,7 +6,7 @@ OUT='preview/draft-site'
 GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1b.html','option-1b','Option 1B','Dark tile takeaways'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1f.html','option-1f','Option 1F','1E + bento takeaways'),('option-1g.html','option-1g','Option 1G','1F, red follows hover')]),
  ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge')]),
  ('Webinars listing',[('webinars.html','webinars','Upcoming webinars','From the listing PDF')]),
- ('Study Abroad page',[('study-abroad.html','study-abroad','Study Abroad page','With the new webinar card')]),
+ ('Study Abroad page',[('study-abroad.html','study-abroad','Study Abroad A','Single webinar ticket'),('study-abroad-b.html','study-abroad-b','Study Abroad B','Webinar carousel')]),
  ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1','First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2','Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3','Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4','Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5','v2 on upGrad styles')])]
 COLLAPSED={'Earlier iterations'}
 LOCK='''<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
