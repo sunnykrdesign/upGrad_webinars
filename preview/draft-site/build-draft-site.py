@@ -5,7 +5,7 @@ import re, os
 OUT='preview/draft-site'
 GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1b.html','option-1b','Option 1B','Dark tile takeaways'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1f.html','option-1f','Option 1F','1E + bento takeaways'),('option-1g.html','option-1g','Option 1G','1F, red follows hover')]),
  ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge')]),
- ('Webinars listing',[('webinars-b.html','webinars-b','Webinars B','Calendar'),('webinars-c.html','webinars-c','Webinars C','With side panel'),('webinars-e.html','webinars-e','Webinars E','Calendar + list')]),
+ ('Webinars listing',[('webinars-b.html','webinars-b','Webinars B','Calendar'),('webinars-c.html','webinars-c','Webinars C','With side panel')]),
  ('Study Abroad page',[('study-abroad.html','study-abroad','Study Abroad A','Single webinar ticket'),('study-abroad-b.html','study-abroad-b','Study Abroad B','Webinar carousel')]),
  ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1','First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2','Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3','Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4','Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5','v2 on upGrad styles')])]
 COLLAPSED={'Earlier iterations'}
@@ -39,7 +39,7 @@ pages=json.dumps([{'p':n,'t':ti,'g':gl} for gl,g in GROUPS for _,n,ti,_ in g])
 shell=f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarship webinars – design review</title>
-<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, two versions of the thank-you page shown after registering, three versions of the upcoming-webinars listing page, a rough Study Abroad page with a webinar card placed in it, and earlier iterations. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
+<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, two versions of the thank-you page shown after registering, two versions of the upcoming-webinars listing page, a rough Study Abroad page with a webinar card placed in it, and earlier iterations. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
 <style>
 *{{box-sizing:border-box}}html,body{{margin:0;height:100%}}
 body{{display:grid;grid-template-columns:272px minmax(0,1fr);height:100dvh;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#141414;background:#E9E9EC}}
