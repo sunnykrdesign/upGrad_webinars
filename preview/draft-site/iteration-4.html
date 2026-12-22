@@ -334,13 +334,13 @@ h1,h2,h3,h4{letter-spacing:-.045em}
 </style>
 <style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
 <script>(function(){
-function lock(){document.querySelectorAll('form').forEach(function(f){if(f.dataset.locked)return;f.dataset.locked=1;
+function lock(){document.querySelectorAll('form').forEach(function(f){if(f.dataset.locked||'demo' in f.dataset)return;f.dataset.locked=1;
 f.querySelectorAll('input,select,textarea,button[type=submit],button:not([type])').forEach(function(e){e.disabled=true});
 f.querySelectorAll('button[type=submit],button:not([type])').forEach(function(b){b.textContent='Registration off in draft'});
 });}
-document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();},true);
+document.addEventListener('submit',function(e){e.preventDefault();if('demo' in e.target.dataset)return;e.stopImmediatePropagation();},true);
 function mb(){var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
-function boot(){lock();mb();}
+function boot(){lock();mb();var r=document.querySelector('.rp-done');if(r)r.insertAdjacentHTML('beforeend','<p style="margin:0;font-size:12px;color:#6b7480">Preview only: no seat was booked and nothing was sent.</p>');}
 if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot);
 document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='['||e.key===']')parent.postMessage({dsw:e.key},'*');});
 })();</script></head>
