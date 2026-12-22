@@ -14,7 +14,7 @@ f.querySelectorAll('input,select,textarea,button[type=submit],button:not([type])
 f.querySelectorAll('button[type=submit],button:not([type])').forEach(function(b){b.textContent='Registration off in draft'});
 });}
 document.addEventListener('submit',function(e){e.preventDefault();if('demo' in e.target.dataset)return;e.stopImmediatePropagation();},true);
-function mb(){var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
+function mb(){var g=document.getElementById('register');if(g)new MutationObserver(function(){parent.postMessage({popup:!g.hidden},'*')}).observe(g,{attributes:true,attributeFilter:['hidden']});var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
 function boot(){lock();mb();var r=document.querySelector('.rp-done');if(r)r.insertAdjacentHTML('beforeend','<p style="margin:0;font-size:12px;color:#6b7480">Preview only: no seat was booked and nothing was sent.</p>');}
 if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot);
 document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='['||e.key===']')parent.postMessage({dsw:e.key},'*');});
@@ -35,18 +35,18 @@ pages=json.dumps([{'p':n,'t':ti,'g':gl} for gl,g in GROUPS for _,n,ti,_ in g])
 shell=f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarship webinars – design review</title>
-<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, the upcoming-webinars listing page, and earlier iterations. A bar above the page switches between desktop and phone widths. Registration is turned off in every version.">
+<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, the upcoming-webinars listing page, and earlier iterations. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
 <style>
 *{{box-sizing:border-box}}html,body{{margin:0;height:100%}}
 body{{display:grid;grid-template-columns:272px minmax(0,1fr);height:100dvh;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#141414;background:#E9E9EC}}
 body.nav-off{{grid-template-columns:0 minmax(0,1fr)}}
 #nav{{background:#141414;color:#fff;display:flex;flex-direction:column;min-width:0;overflow:hidden}}
-#nav .hd{{padding:18px 18px 14px;border-bottom:1px solid #262626}}
+#nav .hd{{position:relative;padding:18px 18px 14px;border-bottom:1px solid #262626}}
 #nav .hd b{{display:block;font-size:15px}}#nav .hd span{{font-size:12px;color:#9a9a9a}}
-#hero{{padding:12px 18px 14px;border-bottom:1px solid #262626}}#hero>span{{font-size:12px;color:#9a9a9a}}
-#hero>div{{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:7px;padding:3px;border-radius:10px;background:#262626}}
-#hero button{{height:34px;border:0;border-radius:8px;background:transparent;color:#d0d0d0;font:inherit;font-size:13px;font-weight:600;cursor:pointer}}#hero button:hover{{color:#fff}}
-#hero button[aria-pressed="true"]{{background:#fff;color:#141414}}#hero button:disabled{{opacity:.35;cursor:not-allowed}}#hero button:focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
+.tl{{padding:12px 18px 14px;border-bottom:1px solid #262626}}.tl>span{{font-size:12px;color:#9a9a9a}}
+.tl>div{{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:7px;padding:3px;border-radius:10px;background:#262626}}
+.tl button{{height:34px;border:0;border-radius:8px;background:transparent;color:#d0d0d0;font:inherit;font-size:13px;font-weight:600;cursor:pointer}}.tl button:hover{{color:#fff}}
+.tl button[aria-pressed="true"]{{background:#fff;color:#141414}}.tl button:disabled{{opacity:.35;cursor:not-allowed}}.tl button:focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
 #hero p{{margin:8px 0 0;font-size:11.5px;line-height:1.4;color:#8d8d8d}}#hero p:empty{{display:none}}
 #nav .ls{{flex:1;overflow:auto;padding:8px 10px 16px}}
 .grp{{margin-top:6px}}
@@ -63,14 +63,12 @@ body.nav-off{{grid-template-columns:0 minmax(0,1fr)}}
 #nav .ft{{padding:12px 18px;border-top:1px solid #262626;font-size:11.5px;color:#8d8d8d}}
 #nav kbd{{font:inherit;background:#262626;border-radius:4px;padding:1px 5px;color:#ddd}}
 #stage{{display:flex;flex-direction:column;min-width:0;min-height:0}}
-#bar{{flex:none;display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;background:#fff;border-bottom:1px solid #ddd}}
-#bar button,#bar a{{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:34px;padding:0 10px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#141414;font:600 13px/1 inherit;cursor:pointer;text-decoration:none;gap:6px}}
-#bar button:hover,#bar a:hover{{border-color:#EE2C3C;color:#EE2C3C}}
-#bar :focus-visible,.it:focus-visible,.grp summary:focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
-#ttl{{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.2}}
-#ttl b{{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}#ttl span{{font-size:11.5px;color:#777}}
-#dev{{display:flex;padding:3px;gap:2px;background:#F0F0F2;border-radius:9px}}
-#dev button{{border:0;height:28px;background:transparent}}#dev button[aria-pressed="true"]{{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(0,0,0,.15)}}
+#tog,#hide{{display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:#fff}}
+#tog{{position:fixed;z-index:15;left:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:rgba(20,20,20,.86);box-shadow:0 0 0 1.5px rgba(255,255,255,.4),0 4px 14px rgba(0,0,0,.16);transition:bottom .2s,background .15s}}#tog:hover{{background:#EE2C3C}}
+body:not(.nav-off) #tog{{display:none}}
+#hide{{position:absolute;right:10px;top:14px;width:36px;height:36px;border-radius:8px;background:transparent;color:#bdbdbd}}#hide:hover{{background:#262626;color:#fff}}
+#open{{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:13px;color:#d0d0d0;text-decoration:none;border-radius:4px}}#open:hover{{color:#fff;text-decoration:underline}}
+:is(#tog,#hide,#open,.it,.grp summary):focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
 #wrap{{flex:1;min-height:0;display:flex;justify-content:center;overflow:auto}}
 #view{{display:block;border:0;background:#fff;width:100%;height:100%}}
 body[data-dev="phone"] #view{{width:390px;flex:none;margin:16px 0;height:calc(100% - 32px);border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}}
@@ -78,17 +76,13 @@ body[data-dev="phone"] #view{{width:390px;flex:none;margin:16px 0;height:calc(10
 @media(max-width:899px){{body,body.nav-off{{grid-template-columns:minmax(0,1fr)}}
 #nav{{position:fixed;z-index:20;left:0;top:0;bottom:0;width:min(300px,86vw);transform:translateX(-100%);transition:transform .2s}}
 body.nav-open #nav{{transform:none}}body.nav-open #scrim{{display:block;position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.4)}}
-#dev,#open .lbl{{display:none}}body[data-dev] #view{{width:100%;margin:0;height:100%;border-radius:0;box-shadow:none}}}}
-@media(prefers-reduced-motion:reduce){{#nav,.grp summary::before{{transition:none}}}}
+#dev,#dev-l{{display:none!important}}body #tog{{display:grid!important}}body.nav-open #tog{{display:none!important}}body.mbar #tog{{bottom:92px}}body.pop #tog{{display:none!important}}#open{{margin-top:0;min-height:32px}}body[data-dev] #view{{width:100%;margin:0;height:100%;border-radius:0;box-shadow:none}}}}
+@media(prefers-reduced-motion:reduce){{#nav,#tog,.grp summary::before{{transition:none}}}}
 </style></head><body data-dev="desktop">
-<nav id="nav" aria-label="Designs"><div class="hd"><b>Design review</b><span>Study abroad webinars</span></div><div id="hero" role="group" aria-labelledby="hero-l"><span id="hero-l">Hero shows</span><div><button type="button" data-h="date" aria-pressed="true">Date</button><button type="button" data-h="countdown" aria-pressed="false">Countdown</button></div><p></p></div><div class="ls">{nav}</div><div class="ft"><kbd>[</kbd> <kbd>]</kbd> previous / next &nbsp;·&nbsp; <kbd>\\</kbd> hide list</div></nav>
+<nav id="nav" aria-label="Designs"><div class="hd"><b>Design review</b><span>Study abroad webinars</span><button type="button" id="hide" aria-label="Hide the design list" title="Hide the list (\\)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6-6 6 6 6M19 6l-6 6 6 6"/></svg></button></div><div id="tools" class="tl"><span id="dev-l">Screen size</span><div id="dev" role="group" aria-labelledby="dev-l"><button type="button" data-d="desktop" aria-pressed="true">Desktop</button><button type="button" data-d="phone" aria-pressed="false">Phone</button></div><a id="open" href="current.html" target="_blank" rel="noopener"><span>Open this design on its own</span><span aria-hidden="true">↗</span></a></div><div id="hero" class="tl" role="group" aria-labelledby="hero-l"><span id="hero-l">Hero shows</span><div><button type="button" data-h="date" aria-pressed="true">Date</button><button type="button" data-h="countdown" aria-pressed="false">Countdown</button></div><p></p></div><div class="ls">{nav}</div><div class="ft"><kbd>[</kbd> <kbd>]</kbd> previous / next &nbsp;·&nbsp; <kbd>\\</kbd> hide list</div></nav>
+<button type="button" id="tog" aria-controls="nav" aria-label="Show the design list" title="Show the list (\\)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div id="scrim"></div>
 <section id="stage" aria-label="Design preview">
-<div id="bar"><button type="button" id="tog" aria-controls="nav" aria-label="Show or hide the design list" title="Show or hide the list (\\)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<div id="ttl"><b>–</b><span></span></div>
-<button type="button" id="prev" aria-label="Previous design" title="Previous ([)">‹</button><button type="button" id="next" aria-label="Next design" title="Next (])">›</button>
-<div id="dev" role="group" aria-label="Preview width"><button type="button" data-d="desktop" aria-pressed="true">Desktop</button><button type="button" data-d="phone" aria-pressed="false">Phone</button></div>
-<a id="open" href="current.html" target="_blank" rel="noopener" title="Open this design on its own"><span class="lbl">Open</span> ↗</a></div>
 <div id="wrap"><iframe id="view" title="Design preview"></iframe></div>
 </section>
 <script>{{
@@ -96,9 +90,8 @@ const P={pages},v=document.getElementById('view'),B=document.body,narrow=matchMe
 let cur=null;
 function store(k,x){{try{{localStorage.setItem(k,x)}}catch(e){{}}}}function load(k){{try{{return localStorage.getItem(k)}}catch(e){{return null}}}}
 function show(n,push){{const i=P.findIndex(x=>x.p===n);const pg=P[i<0?0:i];cur=pg.p;
- if(!v.src.endsWith('/'+cur+'.html'))v.src=cur+'.html';
+ if(!v.src.endsWith('/'+cur+'.html'))B.classList.remove('mbar','pop');if(!v.src.endsWith('/'+cur+'.html'))v.src=cur+'.html';
  document.querySelectorAll('.it').forEach(b=>{{const on=b.dataset.p===cur;b.toggleAttribute('aria-current',on);if(on){{b.setAttribute('aria-current','page');b.closest('details').open=true}}}});
- document.querySelector('#ttl b').textContent=pg.t;document.querySelector('#ttl span').textContent=pg.g+' · '+(P.indexOf(pg)+1)+' of '+P.length;
  heroUI();document.title=pg.t+' – design review';
  if(push&&location.hash.slice(1)!==cur)location.hash=cur;if(narrow.matches)B.classList.remove('nav-open');}}
 function step(d){{const i=P.findIndex(x=>x.p===cur);show(P[(i+d+P.length)%P.length].p,true);}}
@@ -113,10 +106,9 @@ function dev(d){{B.dataset.dev=d;document.querySelectorAll('#dev button').forEac
 function toggleNav(){{if(narrow.matches)B.classList.toggle('nav-open');else{{B.classList.toggle('nav-off');store('review-nav',B.classList.contains('nav-off')?'off':'on');}}}}
 document.querySelectorAll('.it').forEach(b=>b.addEventListener('click',()=>show(b.dataset.p,true)));
 document.querySelectorAll('#dev button').forEach(b=>b.addEventListener('click',()=>dev(b.dataset.d)));
-document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
-document.getElementById('tog').onclick=toggleNav;document.getElementById('scrim').onclick=()=>B.classList.remove('nav-open');
+const T=document.getElementById('tog'),H=document.getElementById('hide');T.onclick=()=>{{toggleNav();H.focus()}};H.onclick=()=>{{toggleNav();T.focus()}};document.getElementById('scrim').onclick=()=>B.classList.remove('nav-open');
 addEventListener('keydown',e=>{{if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='[')step(-1);if(e.key===']')step(1);if(e.key==='\\\\')toggleNav();if(e.key==='Escape')B.classList.remove('nav-open');}});
-addEventListener('message',e=>{{if(e.source!==v.contentWindow||!e.data)return;if(e.data.dsw)step(e.data.dsw===']'?1:-1);}});
+addEventListener('message',e=>{{if(e.source!==v.contentWindow||!e.data)return;if('mbar' in e.data)B.classList.toggle('mbar',!!e.data.mbar);if('popup' in e.data)B.classList.toggle('pop',!!e.data.popup);if(e.data.dsw)step(e.data.dsw===']'?1:-1);}});
 addEventListener('hashchange',()=>show(location.hash.slice(1)||P[0].p,false));
 if(load('review-hero')==='countdown')hero='countdown';if(load('review-nav')==='off')B.classList.add('nav-off');dev(load('review-dev')==='phone'?'phone':'desktop');
 show(location.hash.slice(1)||P[0].p,false);
