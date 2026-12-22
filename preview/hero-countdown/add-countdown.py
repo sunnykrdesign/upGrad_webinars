@@ -6,7 +6,7 @@ How it shows:
 - Review: the design review panel (or ?view=countdown on the page) forces it on. Outside the live
   window it then counts to 7:30 PM IST tomorrow, so the design can be judged on any day."""
 import re
-PAGES=['index','option-1d','option-1e','option-1f','option-1g']
+PAGES=['index','option-1d','option-1e','option-1g']
 EVENT='2026-12-07T19:30:00+05:30'
 # One split-flap card: top half and bottom half, plus the two leaves that fold during a flip.
 cell=lambda u,l:(f'<span class="cd-u" data-u="{u}"><small>{l}</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i>'

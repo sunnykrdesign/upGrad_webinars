@@ -2,7 +2,7 @@
 the look comes from that file; the campus photo, text and fields come from "option D".
 Safe to run again. Run from the repo root: python3 preview/register-popup/add-popup.py"""
 import re
-PAGES=['index.html','option-1d.html','option-1e.html','option-1f.html','option-1g.html']
+PAGES=['index.html','option-1d.html','option-1e.html','option-1g.html']
 A='assets/img/popup/'
 im=lambda n,s,c='':f'<img src="{A}{n}.svg" width="{s}" height="{s}" alt=""{" class="+chr(34)+c+chr(34) if c else ""}>'
 err=lambda n,t:f'<span class="rp-err" id="rp-{n}-err" hidden>{im("error",14)}<span>{t}</span></span>'

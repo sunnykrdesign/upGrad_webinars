@@ -1,6 +1,6 @@
 import re,sys
 GROUPS=[('Live',[('index.html','Current design')]),
-('Option 1 hero + takeaways',[('option-1d.html','Option 1D · Photo + checklist'),('option-1e.html','Option 1E · Serif headline hero'),('option-1f.html','Option 1F · Bento takeaways'),('option-1g.html','Option 1G · Bento, red follows hover')]),
+('Option 1 hero + takeaways',[('option-1d.html','Option 1D · Photo + checklist'),('option-1e.html','Option 1E · Serif headline hero'),('option-1g.html','Option 1G · Bento, red follows hover')]),
 ('After registering',[('thank-you-c.html','Thank-you C · Red band, wide ticket'),('thank-you-e.html','Thank-you E · Speaker badge')]),
 ('Webinars listing',[('webinars-b.html','Webinars B · Calendar'),('webinars-c.html','Webinars C · With side panel')]),
 ('Study Abroad page',[('study-abroad.html','Study Abroad A · Single ticket'),('study-abroad-b.html','Study Abroad B · Webinar carousel')]),
