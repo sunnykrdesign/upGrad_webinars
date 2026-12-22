@@ -149,9 +149,9 @@ css='''
 .wl .wc-meta dd.sp{display:block;font-size:12.5px;font-weight:500;color:#666;line-height:1.35}.wl .wc-meta dd.sp span{display:block}.wl .wc-meta dd.sp b{display:block;font-size:14px;font-weight:700;color:#333}
 .wl .wc-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;background:#EE2C3C var(--cta);color:#fff;font-weight:700;font-size:16px;transition:background .2s,box-shadow .2s}
 .wl .wc-meta{margin-bottom:18px}
-/* featured first card: banner beside the details on wide screens */
-@media(min-width:1200px){.wl .wc.feat{grid-column:1/-1;flex-direction:row;min-height:0}.wl .wc.feat .wc-ban{container-type:inline-size;flex:0 0 54%;aspect-ratio:auto;min-height:340px;padding:5.6cqi 5.6cqi 4.6cqi}
-.wl .wc.feat .wc-b{container-type:inline-size;justify-content:center;padding:28px 32px}.wl .wc.feat h3{font-size:22px}.wl .wc.feat .wc-meta dd.dt b{font-size:16px}}
+/* landscape cards: banner beside the details on tablet and desktop, one card per row */
+@media(min-width:768px){.wl .grid{grid-template-columns:minmax(0,1fr)}.wl .wc{flex-direction:row;min-height:0}.wl .wc .wc-ban{container-type:inline-size;flex:0 0 54%;aspect-ratio:auto;min-height:340px;padding:5.6cqi 5.6cqi 4.6cqi}
+.wl .wc .wc-b{container-type:inline-size;justify-content:center;padding:28px 32px}.wl .wc h3{font-size:22px}.wl .wc .wc-meta{grid-template-columns:auto minmax(0,1fr)}.wl .wc .wc-meta dd.dt b{font-size:16px;white-space:nowrap}}
 .wl .reg.pick{animation:pick 1.2s ease}@keyframes pick{0%,100%{box-shadow:0 20px 40px -28px rgba(20,20,20,.25)}30%{box-shadow:0 0 0 4px rgba(238,44,60,.35),0 20px 40px -28px rgba(20,20,20,.25)}}
 .wl .reg select{width:100%;height:46px;border:1px solid #d9d2cb;border-radius:10px;padding:0 40px 0 14px;font:inherit;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23666' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/14px;color:var(--ink);appearance:none;-webkit-appearance:none;cursor:pointer}
 .wl .reg select:focus{outline:none;border-color:var(--r);box-shadow:0 0 0 3px rgba(238,44,60,.15)}
