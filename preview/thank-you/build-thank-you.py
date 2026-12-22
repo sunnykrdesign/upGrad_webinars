@@ -14,6 +14,8 @@ im=lambda n,s:f'<img src="assets/img/brand/{n}.svg" width="{s}" height="{s}" alt
 sv=lambda p,w=1.8:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 TICK='<path d="m5 12.500 4.500 4.500L19 7.500"/>'; MAIL='<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/>'; CHAT='<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.500 9.500h7M8.500 12.500h4"/>'
 FRND='<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.4-3.800 3-6 6.500-6s6.100 2.200 6.500 6M18.500 8v6M15.500 11h6"/>'; SHR='<circle cx="6" cy="12" r="2.600"/><circle cx="17.500" cy="5.500" r="2.600"/><circle cx="17.500" cy="18.500" r="2.600"/><path d="m8.300 10.700 6.900-3.900M8.300 13.300l6.900 3.900"/>'
+# the confirmation tick: a twelve-point seal, red on the light page and white on the red band
+SEAL='<svg viewBox="0 0 100 100" aria-hidden="true"><path class="sl" d="M44.94 4.12Q50 0 55.06 4.12L57.92 6.44Q61 8.95 64.92 8.32L68.56 7.73Q75 6.7 77.32 12.79L78.64 16.24Q80.05 19.95 83.76 21.36L87.21 22.68Q93.3 25 92.27 31.44L91.68 35.08Q91.05 39 93.56 42.08L95.88 44.94Q100 50 95.88 55.06L93.56 57.92Q91.05 61 91.68 64.92L92.27 68.56Q93.3 75 87.21 77.32L83.76 78.64Q80.05 80.05 78.64 83.76L77.32 87.21Q75 93.3 68.56 92.27L64.92 91.68Q61 91.05 57.92 93.56L55.06 95.88Q50 100 44.94 95.88L42.08 93.56Q39 91.05 35.08 91.68L31.44 92.27Q25 93.3 22.68 87.21L21.36 83.76Q19.95 80.05 16.24 78.64L12.79 77.32Q6.7 75 7.73 68.56L8.32 64.92Q8.95 61 6.44 57.92L4.12 55.06Q0 50 4.12 44.94L6.44 42.08Q8.95 39 8.32 35.08L7.73 31.44Q6.7 25 12.79 22.68L16.24 21.36Q19.95 19.95 21.36 16.24L22.68 12.79Q25 6.7 31.44 7.73L35.08 8.32Q39 8.95 42.08 6.44Z"/><path class="ck" pathLength="1" d="m32.500 51.500 12 11.800L68 39.300"/></svg>'
 cell=lambda u,l:(f'<span class="cd-u" data-u="{u}"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>{l}</small></span>')
 CSS='''
 .ty{--r:#EE2C3C;--ink:#141414;--g6:#5f5f5f;color:var(--ink)}.ty *{box-sizing:border-box}:where(.ty main) :where(ul,dl,dd,p){margin:0;padding:0;list-style:none}
@@ -26,7 +28,7 @@ CSS='''
 .hd-ok{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:500;color:#333}.hd-ok svg{width:20px;height:20px;color:#3F9161}
 /* hero pieces both versions share */
 .hero{background:#F7F3EF;overflow:hidden}.hero .g{position:relative}
-.ok{display:grid;place-items:center;width:46px;height:46px;margin:8px 0 0 8px;border-radius:50%;background:var(--r);color:#fff;box-shadow:0 0 0 8px rgba(238,44,60,.12)}.ok svg{width:23px;height:23px}
+.ok{display:block;width:70px;height:70px;--sl:var(--r);--ck:#fff}.ok svg{display:block;width:100%;height:100%;overflow:visible}.ok .sl{fill:var(--sl)}.ok .ck{fill:none;stroke:var(--ck);stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round}
 .hero h1{margin-top:20px;font-weight:600;line-height:.9;font-size:88px}
 .hero h1 .k{display:block;font-size:.387em;line-height:1.378;letter-spacing:-.025em;margin-bottom:.142em}
 .hero h1 em{display:block;position:relative;width:max-content;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--r);white-space:nowrap}
@@ -60,7 +62,7 @@ FLAP
 .pre .inv{background:linear-gradient(150deg,#F2404F,#C91A2A);color:#fff}.pre .inv::after{content:"";position:absolute;right:-70px;top:-70px;z-index:-1;width:260px;height:260px;border-radius:50%;border:44px solid rgba(255,255,255,.1)}
 .pre .inv .ic{background:rgba(255,255,255,.18);color:#fff}.pre .inv .no{color:rgba(255,255,255,.85)}.pre .inv p{color:#FFF1F2}.pre .inv .btn{height:46px;margin-top:20px;padding:0 20px;background:#fff;color:#BE2330;font-size:15px}.pre .inv .btn:hover{background:#FFE9EB}.pre .inv .btn svg{width:18px;height:18px}.pre .inv .btn:focus-visible{outline-color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:no-preference){.ok{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}.ok path{stroke-dasharray:24;animation:draw .4s .3s ease-out both}.tkw{animation:rise .6s .1s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}@keyframes rise{from{opacity:0;transform:translateY(22px)}}}
+@media(prefers-reduced-motion:no-preference){.ok{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}.ok .ck{stroke-dasharray:1 2;animation:draw .4s .35s ease-out both}.tkw{animation:rise .6s .1s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{transform:scale(.4) rotate(-45deg);opacity:0}}@keyframes draw{from{stroke-dashoffset:1;stroke-opacity:0}10%{stroke-opacity:1}to{stroke-dashoffset:0}}@keyframes rise{from{opacity:0;transform:translateY(22px)}}}
 @media(max-width:1240px){.ty .wrap{padding:0 40px}}
 @media(max-width:1099px){.wa .g{gap:40px}}
 @media(max-width:767px){.ty .wrap{padding:0 16px}.ty h2{font-size:29px}.hd-ok{min-height:40px}
@@ -104,7 +106,7 @@ NAME,ROLE='Dr. Meera Krishnan','Head of Scholarships &amp; Admissions, upGrad Ab
 IMG=f'<img class="sp" src="assets/img/speaker-cutout.webp" width="640" height="897" alt="{NAME}">'
 WHO=f'<div class="who"><small>Your speaker</small><b>{NAME}</b><span>{ROLE}</span></div>'
 STROKE=lambda c,o:f'<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C70 5 180 3 297 10" fill="none" stroke="{c}" stroke-opacity="{o}" stroke-width="5" stroke-linecap="round"/></svg>'
-TXT=lambda s:f'<div class="txt"><span class="ok">{sv(TICK,2.6)}</span><h1><span class="k">Thanks for registering.</span> <em>You’re in!{s}</em></h1>\n<p class="sub">Your seat for <b>Exclusive Scholarship Opportunities to Study Abroad</b> is confirmed. The Zoom link is on its way to your registered email.</p></div>'
+TXT=lambda s:f'<div class="txt"><span class="ok">{SEAL}</span><h1><span class="k">Thanks for registering.</span> <em>You’re in!{s}</em></h1>\n<p class="sub">Your seat for <b>Exclusive Scholarship Opportunities to Study Abroad</b> is confirmed. The Zoom link is on its way to your registered email.</p></div>'
 HEAD='<p class="eb">Free expert talk · Live on Zoom</p><h2>Exclusive Scholarship Opportunities to Study Abroad</h2>'
 FX='<dl class="fx"><div><dt>Date</dt><dd>Mon, 7 Dec</dd></div><div><dt>Time</dt><dd>7:30 PM IST</dd></div><div><dt>Seat</dt><dd class="y">Confirmed</dd></div><div><dt>Ticket</dt><dd>Free pass</dd></div></dl>'
 CD=f'<div class="cd" data-s="on"><p>Event starts in</p><span class="sr" id="cd-sr"></span><div class="cd-b" aria-hidden="true">{cell("d","Days")}{cell("h","Hours")}{cell("m","Mins")}{cell("s","Secs")}</div></div>'
@@ -112,7 +114,7 @@ CAL=f'<div class="cal"><p id="cal-l">Add to calendar</p><ul aria-labelledby="cal
 C_CSS='''
 /* version C: centred headline on a red band, one wide ticket across its edge */
 .hero .g{display:flex;flex-direction:column;align-items:center;padding:clamp(22px,4.2vh,34px) 0 clamp(30px,5vh,44px)}
-.txt{position:relative;z-index:1;text-align:center;color:#fff}.ok{margin:7px auto 0;background:#fff;color:#D9202E;box-shadow:0 0 0 7px rgba(255,255,255,.2)}
+.txt{position:relative;z-index:1;text-align:center;color:#fff}.ok{margin:0 auto;--sl:#fff;--ck:#D9202E}
 .hero h1{margin-top:18px;font-size:clamp(80px,10.4vh,92px)}.hero h1 em{margin:0 auto;color:#fff}.sub{max-width:560px;margin-left:auto!important;margin-right:auto!important;color:#fff}.sub b{color:#fff}
 .wide{--x:79px;--w:290px;--e:0px;--up:92px;position:relative;z-index:0;width:100%;margin-top:52px}
 .band{position:absolute;z-index:-1;left:-100vw;right:-100vw;top:-640px;height:calc(640px + var(--x));background:linear-gradient(to top,#CF1D2C,#DF2433 440px)}
@@ -128,7 +130,7 @@ C_CSS='''
 @media(max-width:1130px){.wide{--w:244px}.tk{--s:calc(100% - 290px);grid-template-columns:var(--w) minmax(0,1fr) 290px}.end{padding:24px 22px 24px 24px}.mid{padding:28px 22px 26px}.fx dd{font-size:14.5px}.tk h2{font-size:22px}}
 @media(max-width:1039px){.hd{display:none}.wide{--e:120px;margin-top:88px}.tk{--s:calc(100% - 120px);grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:auto 120px;-webkit-mask-image:radial-gradient(circle 11px at 0 var(--s),#0000 97%,#000),radial-gradient(circle 11px at 100% var(--s),#0000 97%,#000);mask-image:radial-gradient(circle 11px at 0 var(--s),#0000 97%,#000),radial-gradient(circle 11px at 100% var(--s),#0000 97%,#000)}.ph,.mid{min-height:250px}.pop{border-radius:0}
 .end{grid-column:1/-1;padding:0 30px;border-left:0;border-top:2px dashed #dcd5cd;margin:-1px 0 0}.end .cd{display:flex;align-items:center;justify-content:space-between}.end .cd-b{margin:0}}
-@media(max-width:767px){.hero .g{padding:24px 0 28px}.ok{width:44px;height:44px;margin-top:7px}.hero h1{font-size:clamp(62px,19vw,78px)}
+@media(max-width:767px){.hero .g{padding:24px 0 28px}.ok{width:62px;height:62px}.hero h1{font-size:clamp(62px,19vw,78px)}
 .wide{--x:139px;--w:100%;--e:0px;margin-top:62px}.tk{--s:calc(100% - 136px);display:block;border-radius:20px}.ph{height:226px;min-height:0}.pop{top:-44px;bottom:auto;height:270px}.pop .sp{top:-50px;height:440px}.who{left:20px;right:20px;bottom:auto;top:146px;width:auto}.who span{font-size:clamp(11.5px,3.4vw,13px)}
 .mid{display:block;min-height:0;padding:20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.fx{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px!important;padding-top:16px!important}.end{height:136px;padding:0 20px}.end .cd{display:block}.end .cd-b{margin-top:10px}.cal{display:block;width:100%;margin-top:24px}}
 '''
@@ -173,7 +175,7 @@ E_CSS='''
 @media(max-width:1049px){.hero .g{display:block;min-height:0;padding:36px 0 40px}.txt{max-width:560px;margin:0 auto;text-align:center}.ok,.hero h1 em{margin-left:auto;margin-right:auto}.hero h1{font-size:88px}.sub{font-size:17px}.cal ul{gap:8px}.cal :is(a,button){padding:0 16px;gap:9px;font-size:14px}.tk h2{font-size:20px}
 .stage{position:relative;display:flex;align-items:center;justify-content:center;gap:40px;overflow:hidden;margin:32px -40px 0;padding:0 40px 44px}.lan{flex:none;width:310px}.pic{height:300px}.pic .sp{height:530px;top:-44px}.tkw{flex:0 1 372px;max-width:372px;margin-top:60px}.dots{display:none}
 .b1{left:calc(50% - 380px);width:372px;height:70%}.b2{left:calc(50% - 40px);width:300px;height:44%}.b3{left:calc(50% + 260px);height:34%}.cal{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}.cal ul{margin:0}}
-@media(max-width:767px){.hero .g{padding:24px 0 28px}.ok{width:44px;height:44px;margin-top:7px}.hero h1{font-size:clamp(62px,19vw,78px)}.sub{font-size:16px}.cal :is(a,button){padding:0 8px;gap:8px}
+@media(max-width:767px){.hero .g{padding:24px 0 28px}.ok{width:62px;height:62px}.hero h1{font-size:clamp(62px,19vw,78px)}.sub{font-size:16px}.cal :is(a,button){padding:0 8px;gap:8px}
 .stage{display:block;margin:22px -16px 0;padding:0 16px 26px}.lan{width:264px;margin:0 auto}.hw{top:-77px;width:57.600px;height:164.800px;margin-left:-28.800px}.badge{margin-top:62px}.ft{padding:36px 12px 12px}.badge{--t:5px;--cr:28px}.pic{border-radius:16px 16px 0 0}.who{border-radius:0 0 16px 16px}.face::before{top:13px;width:46px;height:10px;margin-left:-23px}.ti{right:20px;top:44px;width:32px;height:32px}.bk{padding:36px 18px 14px}.av{width:42px;height:42px}.av img{height:112px;top:-8px}.by{gap:10px}.by b{font-size:15.5px}.by span{font-size:11.5px}.bk h3{margin-top:14px!important;font-size:15.5px}.bk ul{margin-top:4px!important}.bk li{padding:10px 0;font-size:13.5px;line-height:1.3}.bt img{height:16px}.pic{height:232px}.pic .sp{top:-34px;height:390px}.who{padding:13px 14px 15px}.who b{font-size:18px}
 .tkw{max-width:none;margin-top:22px}.tk{border-radius:20px}.up{padding:22px 20px 20px}.lo{padding:0 20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.b1{left:19%;width:62%;height:62%}.b2{left:0;width:50%;height:36%}.b3{left:62%;right:0;height:38%}.cal{display:block;margin-top:24px}.cal ul{margin-top:12px}}
 '''
