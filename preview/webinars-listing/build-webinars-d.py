@@ -1,7 +1,7 @@
 """Build webinars-d.html: "Pick and register".
 A compact list of sessions on the left; the chosen session's card (the stakeholders' event card) and
 the form on the right. Below 1024px the card and form open as a sheet when a session is tapped.
-Hero and footer come from build-webinars-c.py; sessions, card pictures and links from build-webinars-b.py.
+Hero and footer come from build-webinars-c.py; sessions, card pictures and links from webinars-base.py.
 Run from the repo root: python3 preview/webinars-listing/build-webinars-d.py"""
 import re
 src=open('preview/webinars-listing/build-webinars-c.py').read();C={};exec(src[:src.rindex("open('webinars-c.html'")],C);h=C['h'];B=C['B']

@@ -1,10 +1,10 @@
-"""Build webinars-c.html: the look of webinars-b.html in the layout of webinars.html.
+"""Build webinars-c.html: the red-hero card design in the layout of webinars.html.
 Wide cards run down the left; numbers, learner video and form share one panel on the right that
 stays in view while the list scrolls; the footer runs edge to edge. Everything else (sessions,
-photos, hero, behaviour) comes from build-webinars-b.py, so edit it there.
+photos, hero, behaviour) comes from webinars-base.py, so edit it there.
 Run from the repo root: python3 preview/webinars-listing/build-webinars-c.py"""
 import re
-src=open('preview/webinars-listing/build-webinars-b.py').read();B={};exec(src[:src.rindex("open('webinars-b.html'")],B);h=B['html']
+B={};exec(open('preview/webinars-listing/webinars-base.py').read(),B);h=B['html']
 def cut(a,b,keep=0):
     i=h.index(a);j=h.index(b,i)+(0 if keep else len(b));return h[i:j]
 def r(a,b,n=1):
