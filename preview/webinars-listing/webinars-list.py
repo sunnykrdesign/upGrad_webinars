@@ -2,14 +2,14 @@
 build-webinars-b.py uses it as the calendar page's list view. Below 1024px the card and form open as
 a sheet when a session is tapped. Hero and footer come from build-webinars-c.py, the rest from
 webinars-base.py."""
-import re
+import re,datetime
 src=open('preview/webinars-listing/build-webinars-c.py').read();C={};exec(src[:src.rindex("open('webinars-c.html'")],C);h=C['h'];B=C['B']
 W,SPK,TOPIC,COUNT,PAGE,I,SA=(B[k] for k in ('W','SPK','TOPIC','COUNT','PAGE','I','SA'))
 # In a list the second session can't share the first one's title, so it uses its own headline.
 NAME={1:'Study Abroad Without Burning a Hole in Your Pocket'}
 # Small picture per session: (file, position, size)
-TH={1:[(I+'hero.jpg','0% 47%','270%')],2:[(SA+'italy.webp','40% 55%','cover')],3:[(I+'campus.jpg','100% 74%','215%')],4:[(SA+'usa.webp','50% 55%','cover'),(SA+'germany.webp','50% 45%','cover')],
- 5:[(SA+'uk.webp','80% 40%','cover')],6:[(I+'teen.jpg','88% 86%','205%')],7:[(I+'campus.jpg','2% 62%','215%')],8:[(I+'town.jpg','22% 66%','165%')]}
+TH={1:[(I+'hero.jpg','0% 47%','270%')],2:[(SA+'italy.webp','40% 55%','cover')],3:[(I+'campus.jpg','97% 60%','auto 118%')],4:[(SA+'usa.webp','50% 55%','cover'),(SA+'germany.webp','50% 45%','cover')],
+ 5:[(SA+'uk.webp','80% 40%','cover')],6:[(I+'teen.jpg','88% 86%','205%')],7:[(I+'campus.jpg','4% 64%','190%')],8:[(I+'town.jpg','22% 66%','165%')]}
 def r(a,b,n=1):
     global h
     assert h.count(a)==n,(h.count(a),a[:80]);h=h.replace(a,b)
@@ -28,6 +28,13 @@ def info(i):
     more=f'<a href="{PAGE[i]}">View details ›</a>' if i in PAGE else ''
     return f'<div{" class=on" if i==0 else ""}><div class="yl"><p class="ct">{B["FIRE"]}{COUNT[i]} registered</p>{more}</div><h3>{title(i)}</h3></div>'
 N=range(len(W))
+# Dates, read from the session list
+MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];WK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+LONG=['January','February','March','April','May','June','July','August','September','October','November','December']
+def date(w):
+    m,d,y=re.match(r"(\w+) (\d+)\w* ’(\d+)$",w[4]).groups();return datetime.date(2000+int(y),MON.index(m)+1,int(d))
+DATE=[date(w) for w in W];DAYS=sorted(set(DATE));one=datetime.timedelta(days=1)
+assert all(WK[d.weekday()]==w[3].split(', ')[1] for d,w in zip(DATE,W)),'a weekday does not match its date'
 css='''
 /* ---- layout D: pick and register ---- */
 .pr{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:44px;margin-top:26px}.pr>div{min-width:0}

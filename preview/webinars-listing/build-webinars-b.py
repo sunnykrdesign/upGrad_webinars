@@ -3,22 +3,14 @@ A switch turns the calendar into a list; the page opens on the calendar.
 Dates, weeks and day counts come from the session list, so new sessions place themselves: give each
 one a short name in SHORT. Everything else comes from webinars-list.py.
 Run from the repo root: python3 preview/webinars-listing/build-webinars-b.py"""
-import re,datetime
+import re
 D={};exec(open('preview/webinars-listing/webinars-list.py').read(),D);h=D['h'];B=D['B']
-W,I,N,SPK,title,thumb=(D[k] for k in ('W','I','N','SPK','title','thumb'))
-# A short name per session, and a different photo crop where the small picture doesn't suit a tile
+W,N,SPK,title,thumb,DATE,DAYS,MON,WK,LONG,one=(D[k] for k in ('W','N','SPK','title','thumb','DATE','DAYS','MON','WK','LONG','one'))
+# A short name per session, for the narrow calendar tiles
 SHORT=['Save 60% abroad','Study on a budget','Zero tuition in Italy','2027 intakes','USA vs Germany','Master’s in the UK','Ace your SOP','Education loans','Post-study work']
-TILE={3:[(I+'campus.jpg','97% 60%','auto 118%')],7:[(I+'campus.jpg','4% 64%','190%')]}
-D['TH'].update(TILE)
 def r(a,b,n=1):
     global h
     assert h.count(a)==n,(h.count(a),a[:80]);h=h.replace(a,b)
-MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];WK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
-LONG=['January','February','March','April','May','June','July','August','September','October','November','December']
-def date(w):
-    m,d,y=re.match(r"(\w+) (\d+)\w* ’(\d+)$",w[4]).groups();return datetime.date(2000+int(y),MON.index(m)+1,int(d))
-DATE=[date(w) for w in W];DAYS=sorted(set(DATE));one=datetime.timedelta(days=1)
-assert all(WK[d.weekday()]==w[3].split(', ')[1] for d,w in zip(DATE,W)),'a weekday does not match its date'
 def cell(d,first):
     s=[i for i in N if DATE[i]==d]
     if not s:
