@@ -44,7 +44,7 @@ CSS='''/* ---------- webinar carousel: the ticket, upright and repeated --------
 .wc-m{--bl:11px;--br:11px;display:flex;flex-direction:column;flex:1;padding:12px 12px 22px;border-radius:22px 22px 0 0;background:#fff}
 .wc-i{position:relative;aspect-ratio:16/10;border-radius:13px;overflow:hidden;background:#FFD0D5}.wc-i>img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
 .wc-i:has(.wc-w)::after{content:"";position:absolute;inset:36% 0 0;background:linear-gradient(rgba(24,12,13,0),rgba(24,12,13,.62) 58%,rgba(24,12,13,.86))}
-.wc h3{margin:20px 12px 0;font-size:22px;line-height:1.27;font-weight:500;letter-spacing:-.02em;text-wrap:pretty}.wc-s{margin:7px 12px 2px;font-size:15px;line-height:1.4;color:#4a4a4a;text-wrap:pretty}
+.wc h3{margin:20px 12px 0;font-size:20px;line-height:1.3;font-weight:500;letter-spacing:-.02em;text-wrap:pretty}.wc-s{margin:6px 12px 2px;font-size:14px;line-height:1.4;color:#4a4a4a;text-wrap:pretty}
 .wc-w{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:11px;color:#fff}.wc-a{position:relative;box-shadow:0 0 0 2px #fff;display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#FFD9DD;color:#A81C2A;font-size:14px;font-weight:400;overflow:hidden}.wc-a img{position:absolute;left:50%;top:-11px;height:98px;width:auto;max-width:none;transform:translateX(-49%)}
 .wc-w b,.wc-e b{display:block;font-size:15px;line-height:1.3;font-weight:400;letter-spacing:-.01em}.wc-w p>span,.wc-e p>span{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--g6)}.wc-w p>span{color:#f0e8e8}
 .wc-e{--tl:11px;--tr:11px;display:flex;align-items:center;gap:12px;margin-top:-1px;padding:20px 24px 24px;border-top:2px dashed #dcd5cd;border-radius:0 0 22px 22px;background:#fff}.wc-e p{flex:1;min-width:0;white-space:nowrap}
@@ -59,7 +59,7 @@ CSS='''/* ---------- webinar carousel: the ticket, upright and repeated --------
 @media(max-width:1000px){.wc-t li{flex-basis:calc((100% - 20px)/2)}.wc .wb-b{padding:0 14px}}
 @media(max-width:819px){.wc-e{flex-wrap:wrap;gap:16px 12px}.wc .wb-b{flex:1 0 100%;height:48px}}
 @media(max-width:767px){.wc{padding:52px 0 48px}.wc-n{display:none!important}.wc-t{--pad:16px;gap:12px;margin-top:10px;padding-top:14px;padding-bottom:40px}.wc-t li{flex-basis:min(84%,340px)}.wc-t li:only-child{flex-basis:100%}.wc-t li:first-child:nth-last-child(2),.wc-t li:first-child:nth-last-child(2)~li{flex-basis:min(84%,340px)}.wc-w p>span{font-size:12.500px}
-.wc h3{margin:18px 10px 0;font-size:21px}.wc-s{margin:6px 10px 0}.wc-w{left:11px;right:8px;bottom:11px;gap:9px}.wc-a{width:36px;height:36px;font-size:12.500px}.wc-a img{top:-9px;height:84px}.wc-e{padding:18px 20px 20px}}
+.wc h3{margin:18px 10px 0;font-size:19px}.wc-s{margin:6px 10px 0}.wc-w{left:11px;right:8px;bottom:11px;gap:9px}.wc-a{width:36px;height:36px;font-size:12.500px}.wc-a img{top:-9px;height:84px}.wc-e{padding:18px 20px 20px}}
 /* ---------------------------------------------------- */
 '''
 h,n=re.subn(r'<!-- NEW: webinar card -->.*?<!-- /NEW -->',lambda m:HTML,A,flags=re.S);assert n==1
