@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Abroad Programs · webinar card placement</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&family=Instrument+Serif:ital@1&display=swap">
+<style>
+/* rough rebuild of upgrad.com/study-abroad, only here to judge the webinar card in place */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--r:#EE2C3C;--navy:#0B0B2E;--ink:#141414;--g6:#5f5f5f;--mar:linear-gradient(0deg,#1A1A1A,#5F1218)}
+html{-webkit-text-size-adjust:100%}body{font-family:Geist,Figtree,system-ui,sans-serif;color:var(--navy);background:#fff;overflow-x:hidden}
+img,svg{display:block;max-width:100%}img{height:auto}ul,dl{list-style:none}
+.w{max-width:1440px;margin:0 auto;padding:0 104px}
+.s{padding:76px 0}
+.h{font-size:42px;line-height:1.2;font-weight:500;letter-spacing:-.02em;text-wrap:balance}.h b{font-weight:500;color:var(--r)}
+.d{margin-top:9px;font-size:18px;line-height:1.4;color:#3b3b3b;text-wrap:pretty}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 24px;border-radius:6px;background:var(--r);color:#fff;font-size:18px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.b.m{height:44px;font-size:16px;padding:0 20px}.b.o{background:none}.b.wh{background:#fff;color:var(--navy);border:1px solid #ddd}
+.b::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.3px 1.3px 0 0;transform:rotate(45deg);margin-right:3px}.b.dl::after,.b.ph::after,.b.n::after{display:none}
+.b svg{width:18px;height:18px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.14)}
+header .w{display:flex;align-items:center;height:69px}header img{width:103px;height:auto}
+.xc{display:inline-flex;align-items:center;gap:12px;height:44px;margin-left:32px;padding:0 24px;border:1px solid var(--r);border-radius:6px;color:var(--r);font-size:14px;font-weight:500}
+.cv::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:translateY(-3px) rotate(45deg)}
+header nav{display:flex;gap:32px;margin:0 auto;font-size:16px;color:#000}header nav span{display:inline-flex;align-items:center;gap:10px}
+header .rt{display:flex;gap:8px}.bg,.sm-t{display:none}
+/* hero */
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:40px;align-items:start;padding-top:80px}
+.hero h1{font-size:64px;line-height:1;font-weight:400;letter-spacing:-.0225em}.hero p{margin-top:32px;font-size:18px;line-height:1.4}.hero .b{margin-top:24px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);max-width:1104px;margin:88px auto 72px;text-align:center}.st li+li{border-left:1px solid var(--navy)}.st b{display:block;font-size:32px;line-height:1.2;font-weight:400;letter-spacing:-.02em}.st span{font-size:14px;font-weight:300}
+/* smartest way */
+.bl{background:#000;color:#fff;padding:120px 0}.bl .w{display:grid;grid-template-columns:minmax(0,1fr) 579px;gap:80px;align-items:center}.bl .d{color:#f7f7f7}.bl .ct{display:flex;gap:16px;margin-top:48px}
+.sm{display:grid;grid-template-columns:1fr 1fr;gap:21px 13px}.sm li{display:grid;grid-template-columns:47% 1fr;min-height:149px;border:1px solid #fff;border-radius:12px;overflow:hidden}.sm b{display:grid;place-items:center;background:var(--mar);font-size:24px;font-weight:500;letter-spacing:-.016em}.sm span{display:flex;align-items:center;padding:0 14px;font-size:14px;line-height:1.5;background:var(--c)}
+/* destinations */
+.mp{display:grid;grid-template-columns:minmax(0,1fr) 386px;gap:64px;align-items:center;margin-top:20px}
+.us{border-radius:16px;overflow:hidden;background:#000;color:#fff;position:relative;box-shadow:0 8px 24px rgba(20,20,20,.12)}.us>img{width:100%;height:259px;object-fit:cover}.us .tc{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:6px;background:#000;font-size:12px;font-weight:500}.us .tc svg{width:15px;height:15px}
+.us .x{padding:20px}.us h3{display:flex;align-items:center;gap:8px;font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.02em}.us h3 img{width:34px}.us li{margin-top:12px;font-size:16px;font-weight:300;color:#ddd}.us h3+ul{margin-top:21px}.us .ct{display:flex;gap:16px;margin-top:40px}.us .ct .b:first-child{flex:1}
+/* iim */
+.ii{display:grid;grid-template-columns:285px minmax(0,1fr);gap:32px;align-items:center;margin-top:48px}.ii img{width:100%;height:161px;object-fit:cover;border-radius:8px}.ii p{font-size:20px;line-height:1.6;letter-spacing:-.02em}
+.fa{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;text-align:center}.fa div+div{border-left:3px solid rgba(238,44,60,.35)}.fa dt{font-size:18px;line-height:1.4;font-weight:500}.fa dd{margin-top:8px;font-size:14px;line-height:1.5;color:#343434}
+
+/* ---------- webinar card: the new section ---------- */
+.wb{--pop:58px;background:#F7F3EF;padding:calc(72px + var(--pop)) 0 80px;color:var(--ink);font-family:Figtree,system-ui,sans-serif}
+.wb-c{--sp:326px;--st:322px;position:relative;filter:drop-shadow(0 14px 26px rgba(40,16,12,.1))}
+.wb-t{display:grid;grid-template:"h p e" 1fr "j p e" auto/minmax(0,1fr) var(--sp) var(--st);min-height:384px}
+/* each piece cuts its own notches (--tl --tr --bl --br), so the speaker can rise above the top edge */
+.nt{--tl:.01px;--tr:.01px;--bl:.01px;--br:.01px;--m:radial-gradient(circle var(--tl) at 0 var(--y,0px),#0000 97%,#000),radial-gradient(circle var(--tr) at 100% var(--y,0px),#0000 97%,#000),radial-gradient(circle var(--bl) at 0 100%,#0000 97%,#000),radial-gradient(circle var(--br) at 100% 100%,#0000 97%,#000);-webkit-mask:var(--m);mask:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
+.wb-h{grid-area:h;padding:40px 36px 28px 44px;border-radius:24px 0 0;background:#fff}
+.wb-k{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}.wb-k img{width:76px;height:auto}.wb-k i{width:1px;height:18px;background:#d9d0c6}
+.wb h2{margin-top:26px;font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-weight:600;font-size:42px;line-height:1.1;letter-spacing:-.032em}
+.wb h2 em{display:block;width:max-content;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.2em;line-height:.9;letter-spacing:-.012em;color:var(--r)}
+.wb-j{grid-area:j;position:relative;margin-top:-1px;padding:23px 36px 36px 44px;border-radius:0 0 0 24px;background:#fff}.wb-j::before{content:"";position:absolute;left:44px;right:36px;top:0;height:1px;background:#ece6df}
+.wb-j small{display:block;font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#D9202E}.wb-j p{margin-top:9px;font-size:18px;line-height:1.4;font-weight:500}.wb-j p span{display:inline-block}
+.wb-p{grid-area:p;position:relative;z-index:1}.wb-q{--tr:12px;--br:12px;position:absolute;inset:0 0 1px -1px;background:#FFD0D5;overflow:hidden}.wb-q svg{width:100%;height:100%}
+.wb-s{--tr:12px;--br:12px;--y:var(--pop);position:absolute;inset:calc(var(--pop)*-1) 0 0 -1px;overflow:hidden}
+.wb-s img{position:absolute;left:50%;top:-62px;height:572px;width:auto;max-width:none;transform:translateX(-49%)}
+.wb-s::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(rgba(20,20,20,0),rgba(20,20,20,.88) 62%,#141414)}
+.wb-w{position:absolute;z-index:1;left:26px;right:22px;bottom:24px;color:#fff}.wb-w small{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#FFC9CE}.wb-w b{display:block;margin-top:7px;font:600 21px/1.2 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:-.02em}.wb-w span{display:block;margin-top:5px;font-size:13.500px;line-height:1.4;color:#dcdcdc;text-wrap:balance}
+.wb-e{--tl:12px;--bl:12px;grid-area:e;border-radius:0 24px 24px 0;background:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:42px 38px 38px 40px;border-left:2px dashed #dcd5cd;margin-left:-1px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wb-d{display:flex;align-items:center;gap:18px}.wb-f{display:flex;gap:5px}
+.wb-f i{position:relative;display:grid;place-items:center;width:56px;height:76px;border-radius:9px;background:linear-gradient(#2b2b2b,#1f1f1f 49.500%,#0b0b0b 49.500%,#0b0b0b 51%,#262626 51%,#1a1a1a);color:#fff;font:600 48px/1 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:-.03em}
+.wb-f i::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:#0b0b0b}
+.wb-d b{display:block;font:600 21px/1.2 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:-.02em}.wb-d span,.wb-m dt{font-size:14px;line-height:1.35;color:var(--g6)}.wb-d div span{display:block;margin-top:4px}
+.wb-m{padding-top:22px;border-top:1px solid #ece6df}.wb-m dd{margin-top:3px;font:600 21px/1.2 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.wb-b{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:10px;background:var(--r);color:#fff;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s}.wb-b svg{width:19px;height:19px;transition:transform .25s}.wb-b:hover{background:#F15663}.wb-b:hover svg{transform:translateX(4px)}.wb-b:active{background:#BE2330}.wb-b:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+/* ---------------------------------------------------- */
+
+/* domains */
+.sc{display:grid;gap:24px;margin-top:48px}.dm{grid-template-columns:repeat(4,1fr)}.dm li{border-radius:12px;overflow:hidden;background:var(--mar);color:#fff;box-shadow:0 8px 20px rgba(20,20,20,.12)}.dm img{width:100%;height:144px;object-fit:cover;object-position:50% 0}.dm div{padding:24px 24px 50px;background:var(--mar)}.dm i{display:grid;place-items:center;width:60px;height:60px;border-radius:6px;background:#30090C}.dm i svg{width:26px;height:26px}.dm b{display:block;max-width:210px;min-height:77px;margin-top:16px;font-size:32px;line-height:1.2;font-weight:400;letter-spacing:-.02em}.dm span{display:block;margin-top:12px;font-size:14px;line-height:1.5}
+/* partners */
+.pt .w{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:52px;align-items:center}.lg{display:grid;grid-template-columns:repeat(4,1fr);gap:64px 28px}.lg img{width:100%;height:46px;object-fit:contain}.pt .b{margin-top:24px}
+/* programs */
+.pg{background:linear-gradient(270deg,#5F1218,#1A1A1A);color:#fff}.pg .d{color:#f7f7f7}.tb{display:flex;gap:16px;margin-top:44px;overflow:hidden;font-size:24px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}.tb span{padding:0 20px 16px;color:#d8d2d2;border-bottom:3px solid transparent}.tb .on{color:#fff;border-color:#fff}
+.pc{grid-template-columns:repeat(3,1fr);margin-top:32px}.pc li{display:flex;flex-direction:column;padding:12px 24px 24px;border-radius:12px;background:#fff;color:var(--navy)}.pc .in{align-self:flex-start;padding:6px 12px;border-radius:4px;background:#FFEACB;color:#8A5200;font-size:14px;line-height:21px;font-weight:500}.pc .lo{display:grid;place-items:center;height:163px;margin-top:29px;padding:10px 16px;border-radius:16px;background:#f7f7f7}.pc .lo img{max-height:120px}
+.pc .un{display:flex;align-items:center;gap:6px;margin-top:26px;font-size:16px}.pc .un img,.pc .un i{width:20px;height:15px;object-fit:cover}.hu{background:linear-gradient(#CE2939 33.300%,#fff 33.300% 66.600%,#477050 66.600%);box-shadow:0 0 0 .5px #ccc}.pc b{margin:12px 0 10px;font-size:30px;line-height:1.2;font-weight:400;letter-spacing:-.02em;color:#000}.pc p{margin:auto 0 24px;font-size:14px;line-height:1.5}
+footer{background:#191E27;color:#a9afb9;padding:36px 0;font-size:14px}footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px}footer img{width:96px;height:auto}
+
+@media(max-width:1300px){.w{padding:0 48px}header nav{gap:20px;font-size:15px}.xc{margin-left:24px;padding:0 16px}.wb-c{--sp:290px;--st:290px}.wb-h{padding:36px 28px 26px 36px}.wb-j{padding:21px 28px 32px 36px}.wb-j::before{left:36px;right:28px}.wb h2{font-size:38px}.wb-e{padding:38px 28px 34px 30px}.wb-f i{width:50px;height:68px;font-size:42px}.bl .w{gap:48px}.pt .w{grid-template-columns:minmax(0,1fr) 440px}.h{font-size:38px}.hero h1{font-size:56px}.dm b{font-size:27px;min-height:65px}.dm div{padding:20px 20px 36px}.pc b{font-size:26px}}
+@media(max-width:1099px){.w{padding:0 32px}header nav{display:none}header .rt{margin-left:auto}.hero .w,.bl .w,.mp,.pt .w{grid-template-columns:minmax(0,1fr)}.hero .w{padding-top:56px}.hero img{width:min(400px,100%);margin:0 auto}.st{margin:48px auto 56px}.bl{padding:72px 0}.us{width:min(386px,100%)}.s{padding:60px 0}
+.dm,.pc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:-32px;margin-right:-32px;padding:0 32px 20px;scroll-padding:0 32px;scrollbar-width:none}.dm::-webkit-scrollbar,.pc::-webkit-scrollbar{display:none}.dm li,.pc li{flex:0 0 286px;scroll-snap-align:start}.pc li{flex-basis:320px}
+/* card: stub drops to a row along the bottom */
+.wb-c{--sp:300px;--st:132px}.wb-t{grid-template:"h p" 1fr "j p" auto "e e" var(--st)/minmax(0,1fr) var(--sp)}.wb-q{--tr:.01px;border-radius:0 24px 0 0}.wb-s{--tr:.01px}.wb-j{--bl:12px;border-radius:0}.wb-e{--tr:12px;--bl:.01px;border-radius:0 0 24px 24px}
+.wb-e{flex-direction:row;align-items:center;gap:24px;padding:0 36px;border-left:0;border-top:2px dashed #dcd5cd;margin:-1px 0 0}.wb-m{padding:0 0 0 24px;border-top:0;border-left:1px solid #ece6df}.wb-b{padding:0 26px}}
+@media(max-width:767px){.w{padding:0 16px}.s{padding:52px 0}.h{font-size:28px;line-height:1.3}.d{font-size:14px;line-height:1.5;margin-top:8px}.b{height:48px;font-size:14px}
+header .w{height:52px}header img{width:68px}.bg{display:block;width:24px;margin-right:16px}.xc{height:32px;margin-left:auto;padding:0 12px}.lg-t{display:none}.sm-t{display:inline}header .rt{margin-left:8px}header .rt .wh{display:none}header .b.ph{width:32px;height:32px;padding:0;background:#fff;border:1px solid var(--r);color:var(--r);font-size:0;gap:0}header .b.ph svg{width:15px;height:15px}
+.hero .w{padding-top:40px;gap:32px;text-align:center}.hero h1{font-size:32px;line-height:1.2;letter-spacing:-.02em}.hero p{font-size:16px;line-height:1.3;margin-top:10px}.hero img{width:263px}
+.st{margin:36px 8px 44px;grid-template-columns:repeat(2,1fr);gap:22px 0}.st li:nth-child(3){border:0}.st b{font-size:24px}.st span{font-size:12px}
+.bl{padding:44px 0}.bl .w{gap:28px}.bl .ct{flex-wrap:wrap;gap:6px 12px;margin-top:24px}.bl .ct .b{padding:0 14px}.sm{grid-template-columns:1fr;gap:14px}.sm li{min-height:78px;grid-template-columns:38% 1fr}.sm b{font-size:20px;font-weight:400}.sm span{font-size:12.500px;line-height:1.35}
+.mp{gap:24px}.us .ct{margin-top:28px;gap:10px}.us .b{padding:0 16px}
+.ii{grid-template-columns:1fr;gap:24px;margin-top:24px}.ii img{height:180px}.ii p{font-size:16px;line-height:1.4}.fa{grid-template-columns:1fr 1fr;gap:26px 20px;margin-top:32px;text-align:left}.fa div+div{border:0}.fa dt{font-size:14px}.fa dd{margin-top:4px;font-size:13px;line-height:1.35}
+/* card on a phone: same order as the brief, one column */
+.wb{--pop:30px;padding:52px 0 56px}.wb-t{display:block;min-height:0}
+.wb-h{padding:26px 22px 44px;border-radius:22px 22px 0 0}.wb-k{gap:11px;font-size:11px}.wb-k img{width:66px}.wb h2{margin-top:18px;font-size:clamp(28px,8.400vw,34px)}
+.wb-p{height:272px}.wb-q{inset:0 0 1px;border-radius:0;--br:.01px}.wb-s{--br:.01px;left:0}.wb-s img{top:-48px;height:474px}.wb-w{left:22px;bottom:20px}
+.wb-j{--br:12px;padding:23px 22px 22px}.wb-j::before{display:none}.wb-j p{font-size:17px;margin-top:8px}
+.wb-e{border-radius:0 0 22px 22px;flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:space-between;gap:22px 12px;padding:24px 22px 26px}.wb-d{gap:13px}.wb-f{gap:4px}.wb-f i{width:42px;height:58px;border-radius:8px;font-size:36px}.wb-d b,.wb-m dd{font-size:clamp(15.500px,4.600vw,18px)}.wb-m{padding-left:clamp(10px,3.600vw,16px)}.wb-d span,.wb-m dt{font-size:13px}.wb-b{flex:1 0 100%;padding:0}
+.dm,.pc{margin-left:-16px;margin-right:-16px;padding:0 16px 20px;scroll-padding:0 16px;margin-top:24px;gap:12px}.dm li{flex-basis:248px}.pc li{flex-basis:300px}.lg{grid-template-columns:repeat(3,1fr);gap:28px 24px}.lg img:nth-child(n+7){display:none}.pt .w{gap:36px}.pt .b{width:100%}.tb{font-size:16px;margin-top:24px;gap:4px}.tb span{padding:0 16px 12px}.pc b{font-size:24px}footer .w{flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:64px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
+<script>(function(){
+function lock(){document.querySelectorAll('form').forEach(function(f){if(f.dataset.locked||'demo' in f.dataset)return;f.dataset.locked=1;
+f.querySelectorAll('input,select,textarea,button[type=submit],button:not([type])').forEach(function(e){e.disabled=true});
+f.querySelectorAll('button[type=submit],button:not([type])').forEach(function(b){b.textContent='Registration off in draft'});
+});}
+document.addEventListener('submit',function(e){e.preventDefault();if('demo' in e.target.dataset)return;e.stopImmediatePropagation();},true);
+function mb(){var g=document.getElementById('register');if(g)new MutationObserver(function(){parent.postMessage({popup:!g.hidden},'*')}).observe(g,{attributes:true,attributeFilter:['hidden']});var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
+function boot(){lock();mb();var r=document.querySelector('.rp-done');if(r)r.insertAdjacentHTML('beforeend','<p style="margin:0;font-size:12px;color:#6b7480">Preview only: no seat was booked and nothing was sent.</p>');}
+if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),m=a&&parent!==window&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&/^([a-z0-9-]+)[.]html$/.exec(a.getAttribute('href'));if(m){e.preventDefault();parent.postMessage({go:m[1]},'*')}});
+document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='['||e.key===']')parent.postMessage({dsw:e.key},'*');});
+})();</script></head>
+<body>
+<header><div class="w">
+<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.600" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+<img src="assets/img/upgrad-logo.png" width="784" height="201" alt="upGrad">
+<span class="xc cv"><span class="lg-t">Explore countries</span><span class="sm-t">Countries</span></span>
+<nav aria-label="Main"><span class="cv">Destinations</span><span class="cv">Exams</span><span class="cv">Resources</span><span class="cv">More</span></nav>
+<div class="rt"><a class="b m ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.500h3.500l1.800 4.700-2.300 1.500a12 12 0 0 0 6.300 6.300l1.500-2.300 4.700 1.800V19a1.800 1.800 0 0 1-2 1.800C10.800 20 4 13.200 3.200 5.500A1.800 1.800 0 0 1 5 3.500z"/></svg>1800 210 2030</a><a class="b m wh n">Sign In</a></div>
+</div></header>
+<main>
+<section class="hero"><div class="w"><div><h1>Study Abroad Programs: Our path, Your destination</h1><p>Trusted overseas education consultants guiding you to top study abroad programs &amp; opportunities.</p><a class="b">Book 1:1 Counseling</a></div>
+<img src="assets/img/study-abroad/hero.webp" width="860" height="636" alt="upGrad lettering filled with students and country flags"></div>
+<ul class="st"><li><b>300+</b><span>Universities</span></li><li><b>98%</b><span>Admit Rate</span></li><li><b>20,000+</b><span>Enrolled Learners</span></li><li><b>₹20 Lakhs</b><span>Avg Cost Savings</span></li></ul></section>
+
+<section class="bl"><div class="w"><div><h2 class="h">The <b>smartest</b> way to study abroad</h2><p class="d">Most students take a traditional path but what if you can earn the same degree, only faster &amp; more flexibly?</p><div class="ct"><a class="b">Talk to our counselor</a><a class="b o">Explore courses</a></div></div>
+<ul class="sm"><li style="--c:#007F4B"><b>1:18</b><span>Term 1 credits accepted at 18 global universities.</span></li><li style="--c:#A86500"><b>No</b><span>GRE/GMAT not required. EPT waivers are available.</span></li><li style="--c:#A86500"><b>12/12</b><span>Intakes every month. Start your journey anytime.</span></li><li style="--c:#DB3A3A"><b>₹50 Lac*</b><span>Savings on tuition and living expenses.</span></li></ul></div></section>
+
+<section class="s"><div class="w"><h2 class="h">One path, <b>multiple destinations</b></h2><p class="d">With upGrad Pathway, start online in India and flexibly choose your university or switch your country for on-campus graduation.</p>
+<div class="mp"><img src="assets/img/study-abroad/map.webp" width="1460" height="1026" alt="World map linking India to the countries you can study in">
+<div class="us"><img src="assets/img/study-abroad/usa.webp" width="590" height="442" alt="New York skyline"><span class="tc"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="m12 2 3 6.700 7.200.8-5.400 4.900 1.500 7.200L12 18l-6.300 3.600 1.500-7.200L1.800 9.500 9 8.700z"/></svg>Top Choice</span>
+<div class="x"><h3>USA <img src="assets/img/study-abroad/flag-usa.svg" width="34" height="27" alt=""></h3><ul><li>Engg, AI/ML, Data Science, MBA</li><li>#1 Economy with 3.5M STEM Jobs</li></ul><div class="ct"><a class="b m n">Country guide</a><a class="b m wh">Explore</a></div></div></div></div></div></section>
+
+<section class="s"><div class="w"><h2 class="h">A distinct <b>IIM alum</b> status — now yours</h2><p class="d">The IIM Udaipur advantage: Pathway to the world’s top universities.</p>
+<div class="ii"><img src="assets/img/study-abroad/iimu.webp" width="570" height="180" alt="IIM Udaipur campus"><p>A Global Pathway for upGrad Learners: Earn dual alumni status from IIM Udaipur and a top university abroad—all through one program. Begin your Master’s at IIM Udaipur and gain access to the influential IIM alumni network. This six-month, high-impact certification focuses on data-driven decision-making for complex, real-world business challenges.</p></div>
+<dl class="fa"><div><dt>Program</dt><dd>Certificate in Business Management</dd></div><div><dt>Duration</dt><dd>6 months</dd></div><div><dt>Credibility</dt><dd>Youngest AACSB-accredited IIM</dd></div><div><dt>Ranking</dt><dd>NIRF 21 (2025)</dd></div></dl></div></section>
+
+<!-- NEW: webinar card -->
+<section class="wb" aria-labelledby="wb-h"><div class="w"><div class="wb-c">
+<div class="wb-t">
+<div class="wb-h"><p class="wb-k"><img src="assets/img/upgrad-logo.png" width="784" height="201" alt="upGrad"><i></i>Free expert talk</p><h2 id="wb-h">Secure your seat at a <em>top public university</em> in Europe</h2></div>
+<div class="wb-p"><div class="wb-q nt"><svg viewBox="0 0 326 384" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><path d="M-40 330C40 330 26 40 172 40s120 250 220 210" stroke="#EE2C3C" stroke-width="58"/></svg></div><div class="wb-s nt"><img src="assets/img/speaker-cutout.webp" width="640" height="897" alt="Dr. Meera Krishnan"><div class="wb-w"><small>Meet your expert</small><b>Dr. Meera Krishnan</b><span>Head of Scholarships &amp; Admissions, upGrad Abroad</span></div></div></div>
+<div class="wb-j nt"><small>Join us live</small><p><span>Exclusive Scholarships to Study Abroad:</span> <span>How to Save 60% Abroad?</span></p></div>
+<div class="wb-e nt"><div class="wb-d"><span class="wb-f" aria-hidden="true"><i>0</i><i>7</i></span><div><b><span class="vh">7 </span>December</b><span>Monday</span></div></div><dl class="wb-m"><dt>Time</dt><dd>7:30 PM IST</dd></dl><a class="wb-b" href="current.html">Explore Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+</div></div></section>
+<!-- /NEW -->
+
+<section class="s"><div class="w"><h2 class="h"><b>Globally acclaimed</b> domains for a thriving career</h2><p class="d">Take charge of your future — find the study abroad course that brings you closer to your career goals.</p>
+<ul class="sc dm"><li><img src="assets/img/study-abroad/dom1.webp" width="606" height="348" alt="Student in a black blazer"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 3 2.500 5-6"/></svg></i><b>Management Courses</b><span>A-Z of Business, Hospitality, Fashion</span></div></li><li><img src="assets/img/study-abroad/dom2.webp" width="606" height="348" alt="Student holding books"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5z"/><path d="M7 11.500V16c2.500 2.500 7.500 2.500 10 0v-4.500"/></svg></i><b>STEM Courses</b><span>Science, Technology, Engg &amp; Math</span></div></li><li><img src="assets/img/study-abroad/dom3.webp" width="606" height="348" alt="Student with a laptop"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg></i><b>Undergraduate Courses</b><span>Bachelor’s in Arts, Business &amp; STEM</span></div></li><li><img src="assets/img/study-abroad/dom4.webp" width="606" height="348" alt="Graduate in cap and gown"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h6v10M10 20V4h10v16M3 20h18M14 8h2M14 12h2M14 16h2"/></svg></i><b>With Internships</b><span>Co-ops &amp; Curricular Internships</span></div></li></ul></div></section>
+
+<section class="s pt"><div class="w"><div class="lg"><img src="assets/img/study-abroad/kedge.svg" alt="KEDGE Business School"><img src="assets/img/study-abroad/excelia.svg" alt="Excelia"><img src="assets/img/study-abroad/psb.svg" alt="Paris School of Business"><img src="assets/img/study-abroad/macquarie.svg" alt="Macquarie University"><img src="assets/img/study-abroad/clark.svg" alt="Clark University"><img src="assets/img/study-abroad/nulondon.svg" alt="Northeastern University London"><img src="assets/img/study-abroad/rit.svg" alt="RIT Dubai"><img src="assets/img/study-abroad/newcastle.svg" alt="University of Newcastle"></div><div><h2 class="h"><b>1000+ global university</b> partners for your study abroad journey</h2><a class="b m">Explore courses</a></div></div></section>
+
+<section class="s pg"><div class="w"><h2 class="h"><b>Top Pathway Programs</b> designed for your success</h2><p class="d">Explore globally coveted programs designed to empower your success. Start online, complete your degree on-campus abroad.</p>
+<div class="tb"><span class="on">MBA</span><span>Management</span><span>Data Science</span><span>AI &amp; ML</span><span>Engineering</span><span>Healthcare</span></div>
+<ul class="sc pc"><li><span class="in">Study In Hungary</span><div class="lo"><img src="assets/img/study-abroad/prog-ibs.svg" alt="International Business School"></div><span class="un"><i class="hu"></i>International Business School</span><b>MBA in Strategic Data Driven Management at IBS Hungary</b><p>Accredited by British Accreditation Council (BAC) in 2023</p><a class="b m n">Download Brochure</a></li><li><span class="in">Study In United States</span><div class="lo"><img src="assets/img/study-abroad/prog-drexel.svg" alt="Drexel University"></div><span class="un"><img src="assets/img/study-abroad/flag-usa.svg" alt="">Drexel University</span><b>Master of Business Administration</b><p>AACSB-Accredited MBA with 5 Specializations</p><a class="b m n">Download Brochure</a></li><li><span class="in">Study In Germany</span><div class="lo"><img src="assets/img/study-abroad/prog-ism.svg" alt="International School of Management"></div><span class="un"><img src="assets/img/study-abroad/flag-germany.svg" alt="">International School of Management</span><b>Master of Business Administration 90 ECTS</b><p>AACSB-accredited University; Internship Included</p><a class="b m n">Download Brochure</a></li></ul></div></section>
+</main>
+<footer><div class="w"><img src="assets/img/upgrad-logo.png" width="784" height="201" alt="upGrad"><span>Study Abroad</span></div></footer>
+</body>
+</html>

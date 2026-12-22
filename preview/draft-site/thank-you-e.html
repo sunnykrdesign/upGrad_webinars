@@ -139,6 +139,7 @@ document.addEventListener('submit',function(e){e.preventDefault();if('demo' in e
 function mb(){var g=document.getElementById('register');if(g)new MutationObserver(function(){parent.postMessage({popup:!g.hidden},'*')}).observe(g,{attributes:true,attributeFilter:['hidden']});var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
 function boot(){lock();mb();var r=document.querySelector('.rp-done');if(r)r.insertAdjacentHTML('beforeend','<p style="margin:0;font-size:12px;color:#6b7480">Preview only: no seat was booked and nothing was sent.</p>');}
 if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),m=a&&parent!==window&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&/^([a-z0-9-]+)[.]html$/.exec(a.getAttribute('href'));if(m){e.preventDefault();parent.postMessage({go:m[1]},'*')}});
 document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='['||e.key===']')parent.postMessage({dsw:e.key},'*');});
 })();</script></head>
 <body class="bg-white ty">
