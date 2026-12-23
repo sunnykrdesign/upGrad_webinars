@@ -39,8 +39,6 @@ html{scroll-behavior:smooth}
 .hero h1 em{display:block;position:relative;width:max-content;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--r);white-space:nowrap}
 .hero h1 em svg{position:absolute;left:2%;bottom:-.06em;width:96%;height:.16em}
 .sub{margin-top:16px!important;font-size:17px;line-height:1.5;color:var(--g6);text-wrap:pretty}.sub b{font-weight:500;color:var(--ink)}
-.cal p{font-size:14px;color:var(--g6)}.cal ul{display:flex;gap:10px}
-.cal :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 16px;border:1px solid #e2dad1;border-radius:10px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;transition:border-color .15s}.cal :is(a,button):hover{border-color:var(--ink)}.cal img{width:18px;height:18px}
 .sp{display:block;position:absolute;left:50%;width:auto;max-width:none;transform:translateX(-49%);user-select:none}
 .who small{display:block;font-size:12px;line-height:1.3}.who b{display:block;margin-top:3px;font:600 20px/1.25 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:-.02em}.who span{display:block;margin-top:4px;font-size:13px;line-height:1.4;text-wrap:balance}
 /* ticket: the notches are cut out, so whatever is behind shows through. --s is where they sit */
@@ -50,18 +48,12 @@ html{scroll-behavior:smooth}
 .ny{-webkit-mask:radial-gradient(circle 11px at 0 var(--s),#0000 97%,#000),radial-gradient(circle 11px at 100% var(--s),#0000 97%,#000);mask:radial-gradient(circle 11px at 0 var(--s),#0000 97%,#000),radial-gradient(circle 11px at 100% var(--s),#0000 97%,#000)}
 .tk .eb{font-size:11px}.tk h2{margin-top:9px;line-height:1.25;letter-spacing:-.022em;font-weight:600}
 .fx dt{font-size:13px;line-height:1.3;color:var(--g6)}.fx dd{margin-top:3px;font-size:16px;line-height:1.3;font-weight:500;white-space:nowrap}.fx .y{color:#2F7A4E}
-.cd p{font-size:14px;line-height:1.35;color:var(--g6)}.cd-b{display:flex;gap:9px;margin-top:12px}.cd-u{display:flex;flex-direction:column;align-items:center;gap:7px}.cd-u small{font-size:11px;line-height:1;color:#6b6b6b}
-/* split-flap card */
-.cd-f{--h:46px;position:relative;display:block;width:54px;height:var(--h);border-radius:9px;perspective:260px;box-shadow:0 2px 0 #0c0c0d,0 12px 18px -10px rgba(40,20,15,.45);font-variant-numeric:tabular-nums}
-.cd-f i{position:absolute;left:0;right:0;height:50%;overflow:hidden;font-style:normal;backface-visibility:hidden}
-.cd-f b{position:absolute;left:0;right:0;height:var(--h);line-height:var(--h);text-align:center;font-size:28px;font-weight:600;letter-spacing:-.02em;color:#f4f4f4}
-.cd-f .t,.cd-f .lf{top:0;border-radius:9px 9px 0 0;background:linear-gradient(#2b2b2e,#1b1b1d)}.cd-f .t b,.cd-f .lf b{top:0}
-.cd-f .m,.cd-f .lb{bottom:0;border-radius:0 0 9px 9px;background:linear-gradient(#1b1b1d,#2b2b2e)}.cd-f .m b,.cd-f .lb b{bottom:0}
-.cd-f .lf,.cd-f .lb{z-index:2;visibility:hidden}.cd-f .lf{transform-origin:50% 100%;box-shadow:0 -1px 0 rgba(255,255,255,.12)}.cd-f .lb{transform-origin:50% 0}
-.cd-f.flip .lf{visibility:visible;animation:cdfold .26s ease-in forwards}.cd-f.flip .lb{visibility:visible;animation:cdland .3s .26s cubic-bezier(.3,1.3,.6,1) both}
-@keyframes cdfold{to{transform:rotateX(-90deg)}}@keyframes cdland{from{transform:rotateX(90deg)}}
-.cd-f u{position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
-.cd-f u::before,.cd-f u::after{content:"";position:absolute;top:-4px;width:3px;height:8px;border-radius:2px;background:#77777b}.cd-f u::before{left:-1px}.cd-f u::after{right:-1px}
+.cd p{font-size:14px;line-height:1.35;color:var(--g6)}
+/* countdown numbers */
+.cd-b{display:flex;margin-top:15px}.cd-u+.cd-u{margin-left:22px;padding-left:22px;border-left:1px solid #d8d0c8}
+.cd-u b{display:block;min-width:1.2em;font-size:34px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#141414}
+.cd-u small{display:block;margin-top:8px;font-size:13px;line-height:1;color:#5f5f5f}
+.cd-b{margin-top:14px}.cd-u{flex:1}.cd-u+.cd-u{margin-left:16px;padding-left:16px;border-color:#e6dfd7}.cd-u b{font-size:30px}
 .cd[data-s="live"] .cd-b,.cd[data-s="over"] .cd-b{display:none}.cd[data-s="live"] p{color:var(--ink);font-weight:500}
 /* WhatsApp community: the message, a phone showing what arrives, and the code to scan. The phone is decoration (the list says the same), so it is hidden from screen readers */
 .wa{background:var(--ink);color:#fff;overflow:hidden}.wa .g{display:grid;grid-template-columns:minmax(0,1fr) 336px 212px;gap:56px;align-items:center;min-height:608px}.wa .tx{padding:64px 0}.wa .eb{color:#FF8A95}
@@ -123,15 +115,14 @@ html{scroll-behavior:smooth}
 @media(max-width:1099px){.wa .g{grid-template-columns:minmax(0,1fr) 310px;gap:40px;min-height:604px}.wa h2{font-size:36px}.qr{display:none}}
 @media(max-width:767px){.ty .wrap{padding:0 16px}.ty h2{font-size:29px}.hd-ok{min-height:40px}
 .hero h1{font-size:clamp(62px,19vw,78px)}.sub{font-size:16px}.fx dd{font-size:15.5px}
-.cd-b{gap:8px}.cd-u{flex:1;min-width:0}.cd-f{width:100%}.cal ul{gap:8px;margin-top:12px}.cal li{flex:1}.cal :is(a,button){width:100%;height:48px;padding:0 8px;gap:8px}.cal .x{display:none}
 .wa .g{display:block;min-height:0}.wa .tx{padding:52px 0 40px}.wa h2{font-size:29px}.wa .lead{font-size:15px}.wa ul{margin-top:22px}.wa li{font-size:15px}.wa .btn{width:100%;margin-top:28px}.wp{width:min(310px,100%);height:408px;margin:0 auto}
 .pre{padding:52px 0 56px}.pre ul{grid-template-columns:1fr;gap:34px;margin-top:24px}.pre h3{font-size:19px}.pre li p{font-size:15px}.pre .btn{width:100%;height:48px}.sn{height:252px;margin-bottom:18px;border-radius:20px}.sn-m{top:70px;left:18px;right:18px;padding:0 16px}.sn-r{left:30px;right:30px}.sn-r.z{top:202px}.sn-b{left:20px;font-size:15px}.sn-b.a{top:28px}.sn-b.b{top:97px;right:20px}.sn-b.z{top:166px}.sn-p s{height:96px}.sn-t{left:20px;top:166px}}
 @media(min-width:768px) and (max-width:1099px){.pre ul{grid-template-columns:1fr;gap:24px}.pre li{display:grid;grid-template-columns:minmax(0,348px) minmax(0,1fr);gap:36px;align-items:center}.sn{margin:0}}
 footer{padding-bottom:32px!important}
 
 /* version E: the speaker as a conference badge in the middle, message and ticket either side */
-.hero .g{display:grid;grid-template-columns:minmax(0,1fr) 344px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". bad ." "txt bad tic" "cal bad tic" ". bad .";column-gap:40px;min-height:clamp(650px,calc(100svh - 69px),720px)}
-.txt{grid-area:txt;position:relative;z-index:1}.cal{grid-area:cal;position:relative;z-index:1;margin-top:28px}.cal ul{gap:8px;margin-top:12px}.cal .x{display:none}.hero h1{font-size:clamp(80px,6.1vw,88px)}.stage{display:contents}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) 344px minmax(0,1fr);grid-template-rows:1fr auto 1fr;grid-template-areas:". bad ." "txt bad tic" ". bad .";column-gap:40px;min-height:clamp(650px,calc(100svh - 69px),720px)}
+.txt{grid-area:txt;align-self:center;position:relative;z-index:1}.hero h1{font-size:clamp(80px,6.1vw,88px)}.stage{display:contents}
 .blk{position:absolute}.b1{left:calc(50% - 186px);width:372px;top:0;height:68%;background:var(--r)}.b2{left:calc(50% + 120px);width:300px;bottom:0;height:47%;background:#FFC9CE}.b3{left:calc(50% + 420px);right:-100vw;bottom:0;height:34%;background:var(--ink)}
 .dots{position:absolute;right:0;top:44px;width:128px;height:112px;background-image:radial-gradient(var(--r) 2px,transparent 2.5px);background-size:16px 16px}
 .lan{will-change:transform;grid-area:bad;position:relative;z-index:3;display:flow-root;align-self:start;width:344px;transform:rotate(-2deg);transform-origin:50% -60px}
@@ -160,22 +151,22 @@ footer{padding-bottom:32px!important}
 .pic{position:relative;height:350px;overflow:hidden;border-radius:18px 18px 0 0;background:linear-gradient(#FFD6DA,#FFBCC3)}.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.500px 3px rgba(110,30,34,.22);background:linear-gradient(118deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 26%,transparent 26.500%)}.pic .sp{top:-50px;height:610px}
 .who{padding:16px 16px 18px;border-radius:0 0 18px 18px;background:var(--ink);color:#fff;text-align:center}.who small{color:#FF8A95}.who span{color:#c4c4c4}
 .tkw{grid-area:tic;z-index:2;align-self:center;justify-self:end;width:100%;max-width:372px}.tk{--s:calc(100% - 136px)}.up{padding:26px 26px 24px}.tk h2{font-size:21px}.fx{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:18px!important}
-.lo{display:flex;flex-direction:column;justify-content:center;height:136px;padding:0 26px;border-top:2px dashed #dcd5cd}.lo .cd p{font-size:13px}.lo .cd-b{margin-top:9px}.lo .cd-u{flex:1}.lo .cd-f{width:100%}
-/* the ticket is as tall as the message (tick to calendar buttons), then drops by --d so its foot meets the foot of the name panel on the badge */
-@media(min-width:1050px){.tkw{align-self:stretch;top:var(--d,32px)}.tk{--s:calc(100% - 150px);display:flex;flex-direction:column;height:100%}.up{flex:1;display:flex;flex-direction:column;padding-top:30px;padding-bottom:26px}.fx{margin-top:auto!important}.lo{height:150px}
+.lo{display:flex;flex-direction:column;justify-content:center;height:136px;padding:0 26px;border-top:2px dashed #dcd5cd}.lo .cd p{font-size:13px}.lo .cd-b{margin-top:12px}
+/* the ticket sits level with the message, then drops by --d so its foot meets the foot of the name panel on the badge */
+@media(min-width:1050px){.tkw{align-self:stretch;top:var(--d,32px)}.tk{--s:calc(100% - 150px);display:flex;flex-direction:column;height:100%;min-height:420px}.up{flex:1;display:flex;flex-direction:column;padding-top:30px;padding-bottom:26px}.fx{margin-top:auto!important}.lo{height:150px}
 .lan{align-self:center;transform-origin:50% -164px}.badge{margin-top:0}.hw{top:-174px}}
 @media(min-width:1050px) and (max-height:800px){.dots{top:36px;height:96px}}
 @media(min-width:1050px) and (max-height:750px){.dots{top:36px;height:80px}}
 @media(min-width:1050px) and (max-width:1400px){.lan{margin-left:-18px}.tkw{--d:28px}}
 @media(min-width:1050px) and (max-width:1179px){.tkw{--d:22px}}
 @media(max-width:1300px){.hero .g{column-gap:28px;grid-template-columns:minmax(0,1fr) 330px minmax(0,1fr)}.lan{width:330px}.tkw{max-width:342px}.tk h2{font-size:20px}.up,.lo{padding-left:22px;padding-right:22px}.b3{left:calc(50% + 380px);height:31%}.b2{width:260px}}
-@media(max-width:1179px){.hero .g{column-gap:36px;grid-template-columns:minmax(0,1fr) 296px minmax(0,1fr)}.lan{width:296px}.pic{height:320px}.pic .sp{height:560px}.bk{padding:46px 20px 18px}.bk h3{margin-top:22px!important}.bk li{padding:13px 0;font-size:14px}.hero h1{font-size:74px}.sub{font-size:16px}.tk h2{font-size:clamp(17.5px,1.72vw,20px)}.up,.lo{padding-left:20px;padding-right:20px}.lo .cd-b{gap:7px}.fx{gap:14px}.fx dd{font-size:15px}.cal ul{gap:6px}.cal :is(a,button){padding:0 11px;gap:7px;font-size:13.5px}.b1{left:calc(50% - 170px);width:340px}.b2{width:220px}.b3{left:calc(50% + 340px)}}
-@media(max-width:1049px){.hero .g{display:block;min-height:0;padding:36px 0 40px}.txt{max-width:560px;margin:0 auto;text-align:center}.ok,.hero h1 em{margin-left:auto;margin-right:auto}.hero h1{font-size:88px}.sub{font-size:17px}.cal ul{gap:8px}.cal :is(a,button){padding:0 16px;gap:9px;font-size:14px}.tk h2{font-size:20px}
+@media(max-width:1179px){.hero .g{column-gap:36px;grid-template-columns:minmax(0,1fr) 296px minmax(0,1fr)}.lan{width:296px}.pic{height:320px}.pic .sp{height:560px}.bk{padding:46px 20px 18px}.bk h3{margin-top:22px!important}.bk li{padding:13px 0;font-size:14px}.hero h1{font-size:74px}.sub{font-size:16px}.tk h2{font-size:clamp(17.5px,1.72vw,20px)}.up,.lo{padding-left:20px;padding-right:20px}.fx{gap:14px}.fx dd{font-size:15px}.b1{left:calc(50% - 170px);width:340px}.b2{width:220px}.b3{left:calc(50% + 340px)}}
+@media(max-width:1049px){.hero .g{display:block;min-height:0;padding:36px 0 40px}.txt{max-width:560px;margin:0 auto;text-align:center}.ok,.hero h1 em{margin-left:auto;margin-right:auto}.hero h1{font-size:88px}.sub{font-size:17px}.tk h2{font-size:20px}
 .stage{position:relative;display:flex;align-items:center;justify-content:center;gap:40px;overflow:hidden;margin:32px -40px 0;padding:0 40px 44px}.lan{flex:none;width:310px}.pic{height:300px}.pic .sp{height:530px;top:-44px}.tkw{flex:0 1 372px;max-width:372px;margin-top:104px;top:20px}.dots{display:none}
-.b1{left:calc(50% - 380px);width:372px;height:70%}.b2{left:calc(50% - 40px);width:300px;height:44%}.b3{left:calc(50% + 260px);height:28%}.cal{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}.cal ul{margin:0}}
-@media(max-width:767px){.hero .g{padding:24px 0 28px}.ok{width:62px;height:62px}.hero h1{font-size:clamp(62px,19vw,78px)}.sub{font-size:16px}.cal :is(a,button){padding:0 8px;gap:8px}
+.b1{left:calc(50% - 380px);width:372px;height:70%}.b2{left:calc(50% - 40px);width:300px;height:44%}.b3{left:calc(50% + 260px);height:28%}}
+@media(max-width:767px){.hero .g{padding:24px 0 28px}.ok{width:62px;height:62px}.hero h1{font-size:clamp(62px,19vw,78px)}.sub{font-size:16px}
 .stage{display:block;margin:22px -16px 0;padding:0 16px 26px}.lan{width:264px;margin:0 auto}.hw{top:-77px;width:57.600px;height:164.800px;margin-left:-28.800px}.badge{margin-top:62px}.ft{padding:36px 12px 12px}.badge{--t:5px;--cr:28px}.pic{border-radius:16px 16px 0 0}.who{border-radius:0 0 16px 16px}.face::before{top:13px;width:46px;height:10px;margin-left:-23px}.ti{right:20px;top:44px;width:32px;height:32px}.bk{padding:36px 18px 14px}.av{width:42px;height:42px}.av img{height:112px;top:-8px}.by{gap:10px}.by b{font-size:15.5px}.by span{font-size:11.5px}.bk h3{margin-top:14px!important;font-size:15.5px}.bk ul{margin-top:4px!important}.bk li{padding:10px 0;font-size:13.5px;line-height:1.3}.bt img{height:16px}.pic{height:232px}.pic .sp{top:-34px;height:390px}.who{padding:13px 14px 15px}.who b{font-size:18px}
-.tkw{max-width:none;margin-top:22px;top:0}.tk{border-radius:20px}.up{padding:22px 20px 20px}.lo{padding:0 20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.b1{left:19%;width:62%;height:62%}.b2{left:0;width:50%;height:36%}.b3{left:62%;right:0;height:38%}.cal{display:block;margin-top:24px}.cal ul{margin-top:12px}}
+.tkw{max-width:none;margin-top:22px;top:0}.tk{border-radius:20px}.up{padding:22px 20px 20px}.lo{padding:0 20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.b1{left:19%;width:62%;height:62%}.b2{left:0;width:50%;height:36%}.b3{left:62%;right:0;height:38%}}
 </style>
 </head>
 <body class="bg-white ty">
@@ -201,8 +192,7 @@ footer{padding-bottom:32px!important}
 <div class="face bk" id="badge-back" aria-hidden="true"><i class="foil"></i><i class="glare"></i><div class="by"><span class="av"><img src="assets/img/speaker-cutout.webp" width="640" height="897" alt=""></span><div><b>Dr. Meera Krishnan</b><span>Head of Scholarships &amp; Admissions, upGrad Abroad</span></div></div>
 <h3>What you'll walk away with</h3><ul><li>Spot the scholarships you qualify for</li><li>Write an application that wins funding</li><li>Never miss a deadline</li><li>Stack your funding smartly</li></ul>
 <div class="bt"><img src="assets/img/upgrad-logo.png" width="784" height="201" alt=""><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4L4 9"/><path d="M4 4.500V9h4.500"/><path d="M4 13a8 8 0 0 0 14.300 4L20 15"/><path d="M20 19.500V15h-4.500"/></svg></span></div></div></div></div></div>
-<div class="tkw"><div class="tk ny"><div class="up"><p class="eb">Free expert talk · Live on Zoom</p><h2>Exclusive Scholarship Opportunities to Study Abroad</h2><dl class="fx"><div><dt>Date</dt><dd>Mon, 7 Dec</dd></div><div><dt>Time</dt><dd>7:30 PM IST</dd></div><div><dt>Seat</dt><dd class="y">Confirmed</dd></div><div><dt>Ticket</dt><dd>Free pass</dd></div></dl></div><div class="lo"><div class="cd" data-s="on"><p>Event starts in</p><span class="sr" id="cd-sr"></span><div class="cd-b" aria-hidden="true"><span class="cd-u" data-u="d"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>Days</small></span><span class="cd-u" data-u="h"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>Hours</small></span><span class="cd-u" data-u="m"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>Mins</small></span><span class="cd-u" data-u="s"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>Secs</small></span></div></div></div></div></div></div>
-<div class="cal"><p id="cal-l">Add to calendar</p><ul aria-labelledby="cal-l"><li><a id="c-g" href="#" target="_blank" rel="noopener"><img src="assets/img/brand/google-calendar.svg" width="18" height="18" alt=""><span>Google<span class="x"> Calendar</span></span></a></li><li><a id="c-o" href="#" target="_blank" rel="noopener"><img src="assets/img/brand/outlook.svg" width="18" height="18" alt="">Outlook</a></li><li><button type="button" id="c-a"><img src="assets/img/brand/apple.svg" width="18" height="18" alt=""><span>Apple<span class="x"> / .ics</span></span></button></li></ul></div>
+<div class="tkw"><div class="tk ny"><div class="up"><p class="eb">Free expert talk · Live on Zoom</p><h2>Exclusive Scholarship Opportunities to Study Abroad</h2><dl class="fx"><div><dt>Date</dt><dd>Mon, 7 Dec</dd></div><div><dt>Time</dt><dd>7:30 PM IST</dd></div><div><dt>Seat</dt><dd class="y">Confirmed</dd></div><div><dt>Ticket</dt><dd>Free pass</dd></div></dl></div><div class="lo"><div class="cd" data-s="on"><p>Event starts in</p><span class="sr" id="cd-sr"></span><div class="cd-b" aria-hidden="true"><span class="cd-u" data-u="d"><b>00</b><small>Days</small></span><span class="cd-u" data-u="h"><b>00</b><small>Hours</small></span><span class="cd-u" data-u="m"><b>00</b><small>Mins</small></span><span class="cd-u" data-u="s"><b>00</b><small>Secs</small></span></div></div></div></div></div></div>
 </div></div></section>
 <section class="wa"><div class="wrap g"><div class="tx"><p class="eb">Next step · Don't skip this</p><h2>Join our WhatsApp community</h2><p class="lead">Get session reminders, the joining link and <span style="white-space:nowrap">post-webinar</span> resources, straight on WhatsApp.</p>
 <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Reminder before the session goes live</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Session slides and resources after the talk</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>First to hear about upcoming expert talks</li></ul>
@@ -238,20 +228,14 @@ footer{padding-bottom:32px!important}
 var ist=function(t){return Math.floor((t+5.5*H)/864e5)},demo=/[?&]view=countdown/.test(location.search);
 /* review only: once the event has passed, ?view=countdown runs the timer to 7:30 PM IST three days from now */
 function target(){var n=Date.now();return demo&&EV-n<=0?(ist(n)+3)*864e5+14*H:EV}
-var calm=matchMedia('(prefers-reduced-motion:reduce)'),F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){var f=x.querySelector('.cd-f'),q=function(s){return f.querySelector(s+' b')};F[x.dataset.u]={f:f,t:q('.t'),m:q('.m'),lf:q('.lf'),lb:q('.lb'),v:null}});
-function put(u,v){var s=(v<10?'0':'')+v,o=F[u];if(o.v===s)return;var old=o.v;o.v=s;clearTimeout(o.k);o.f.classList.remove('flip');o.t.textContent=s;
- if(old===null||calm.matches){o.m.textContent=s;return}o.m.textContent=o.lf.textContent=old;o.lb.textContent=s;void o.f.offsetWidth;o.f.classList.add('flip');o.k=setTimeout(function(){o.m.textContent=s;o.f.classList.remove('flip')},600)}
+var F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){F[x.dataset.u]=x.querySelector('b')});
+function put(u,v){var s=(v<10?'0':'')+v;if(F[u].textContent!==s)F[u].textContent=s}
 function say(el,t){if(el.textContent!==t)el.textContent=t}
 function tick(){var left=target()-Date.now(),l=Math.max(0,Math.floor(left/1000)),d=Math.floor(l/86400),h=Math.floor(l/3600)%24,s=left>0?'on':left>-H?'live':'over';c.dataset.s=s;
  if(s==='live'){say(lab,"We're live now. Open the Zoom link in your email to join.");say(sr,'');return}
  if(s==='over'){say(lab,'This session has ended.');say(sr,'');clearInterval(tm);return}
  put('d',d);put('h',h);put('m',Math.floor(l/60)%60);put('s',l%60);say(sr,d+' days '+h+' hours')}
 tick();tm=setInterval(tick,1000);
-/* calendar */
-var T='Free Expert Talk: Exclusive Scholarship Opportunities to Study Abroad',B='Live session with Q&A. The Zoom link will be sent to your registered email.',L='Zoom (link in your email)',Z=function(ms){return new Date(ms).toISOString().replace(/[-:]|\.\d+/g,'')},e=encodeURIComponent;
-document.getElementById('c-g').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+e(T)+'&dates='+Z(EV)+'/'+Z(EV+H)+'&details='+e(B)+'&location='+e(L);
-document.getElementById('c-o').href='https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject='+e(T)+'&startdt='+e(new Date(EV).toISOString())+'&enddt='+e(new Date(EV+H).toISOString())+'&body='+e(B)+'&location='+e(L);
-document.getElementById('c-a').addEventListener('click',function(){var esc=function(s){return s.replace(/([,;\\])/g,'\\$1')},ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//upGrad//Webinar//EN','BEGIN:VEVENT','UID:scholarships-'+Date.now()+'@upgrad','DTSTAMP:'+Z(Date.now()),'DTSTART:'+Z(EV),'DTEND:'+Z(EV+H),'SUMMARY:'+esc(T),'DESCRIPTION:'+esc(B),'LOCATION:'+esc(L),'END:VEVENT','END:VCALENDAR'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='upgrad-scholarship-webinar.ics';document.body.appendChild(a);a.click();a.remove()});
 /* the phone and the pictures under "Before the session": each plays when it is first half in view. Then they take turns, so only one moves at a time, a few more times each (M), and rest. Coming back to them starts the turns again.
    D = how long each needs; the phone's includes time to read the messages */
 (function(){if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;

@@ -20,7 +20,7 @@ HTML=f'''<!-- register-popup --><div id="register" class="rp" hidden role="dialo
 <div class="rp-fields"><div class="rp-two">{field('name','Full Name',IN('name','text','name','e.g. Sunny Sharma'),'Full Name is required')}{field('phone','Mobile Number',IN('phone','tel','tel-national','10 digits','inputmode="numeric"'),'Enter a valid number','',FLAG)}</div>
 {field('email','Email Address',IN('email','email','email','you@example.com'),'Enter a valid email')}
 <label class="rp-wa"><input type="checkbox" name="whatsapp" checked><span>{im("check",18)}</span>Send me updates on WhatsApp</label></div><button type="submit" class="rp-btn">Get Started</button></form>
-<div class="rp-step rp-done" data-s="done" hidden><span class="rp-ok">{im("success",28)}</span><div class="rp-h"><h3 id="rp-t2" tabindex="-1">You're all set!</h3><p>Your seat is saved. We'll send the joining link to <b class="rp-to"></b> before the session.</p></div><button type="button" class="rp-btn" id="add-cal">Add to Calendar</button></div>
+<div class="rp-step rp-done" data-s="done" hidden><span class="rp-ok">{im("success",28)}</span><div class="rp-h"><h3 id="rp-t2" tabindex="-1">You're all set!</h3><p>Your seat is saved. We'll send the joining link to <b class="rp-to"></b> before the session.</p></div></div>
 </div></div></div><!-- /register-popup -->'''
 CSS='''<style id="register-popup">
 .rp{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,12,18,.58);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);font-family:"CircularXX TT",Figtree,"Noto Sans",sans-serif;font-weight:400;letter-spacing:-.01em;color:#0f1720}
@@ -41,14 +41,14 @@ CSS='''<style id="register-popup">
 .rp :is(.rp-btn,.rp-ib):focus-visible{outline:2px solid #EE2C3C;outline-offset:2px}
 .rp-fields{display:flex;flex-direction:column;gap:19px}.rp-two{display:grid;grid-template-columns:156px 1fr;gap:12px}
 .rp h3 em{font-style:normal;color:#EE2C3C}.rp-wa{position:relative;align-self:flex-start;display:flex;align-items:center;gap:10px;font-size:14px;line-height:18px;font-weight:500;color:#6b6b6b;cursor:pointer}.rp-wa input{position:absolute;opacity:0;width:18px;height:18px;margin:0}.rp-wa span{width:18px;height:18px;flex:none;border-radius:6px;box-shadow:inset 0 0 0 1.5px #b5b5b5}.rp-wa span img{display:none}.rp-wa input:checked+span{background:#0a0a0a;box-shadow:none}.rp-wa input:checked+span img{display:block}.rp-wa input:focus-visible+span{outline:2px solid #EE2C3C;outline-offset:2px}
-.rp-done{justify-content:center;gap:20px}.rp-ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e8f6ee}.rp-done .rp-btn{width:280px;max-width:100%}
+.rp-done{justify-content:center;gap:20px}.rp-ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e8f6ee}
 @media(prefers-reduced-motion:no-preference){.rp:not([hidden]) .rp-card{animation:rpin .28s cubic-bezier(.2,.8,.3,1)}@keyframes rpin{from{opacity:0;transform:translateY(14px)}}}
 /* phones and small tablets: full screen, as in the mobile frames; the photo becomes a strip */
 @media(max-width:819px){.rp{padding:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}.rp-card{flex-direction:column;width:100%;height:100svh;max-height:none;padding:0;border-radius:0;box-shadow:none;overflow-y:auto}
 .rp-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;flex:none;height:56px;padding:0 16px 0 8px;background:#fff;border-bottom:1px solid #ededed}.rp-ib{position:relative;inset:auto;width:40px;height:40px}.rp .dk{display:none}.rp .mb,.rp-logo{display:block}.rp-logo{height:22px;width:auto}
 .rp-photo{flex:none;height:132px;margin:16px 16px 0;border-radius:20px;background:linear-gradient(rgba(20,8,8,0) 20%,rgba(20,8,8,.8)),url(assets/img/hero.jpg) 50% 22%/cover}.rp-photo>div{left:18px;right:18px;bottom:16px}.rp-photo h2{font-size:20px;margin:0 0 6px;max-width:250px}.rp-photo li:not(:last-child){display:none}.rp-photo li{font-size:13px;gap:8px}.rp-photo svg{width:16px;height:16px}
 .rp-panel{flex:none;padding:20px 16px 32px;overflow:visible}.rp-step{min-height:0;gap:24px;justify-content:flex-start}.rp-h{gap:8px}.rp h3{font-size:28px;line-height:34px}.rp-h p{line-height:20px}.rp-box{height:48px;font-size:16px}.rp-box .rp-cc{font-size:14px}.rp-f .rp-err{top:74px}
-.rp-fields{gap:24px}.rp-two{grid-template-columns:1fr;gap:24px}.rp-done{padding-top:8px}.rp-done .rp-btn{width:100%}}
+.rp-fields{gap:24px}.rp-two{grid-template-columns:1fr;gap:24px}.rp-done{padding-top:8px}}
 @media(min-width:820px){.rp-top{display:contents}}
 </style>'''
 JS=r'''<script id="register-popup-js">(function(){
@@ -72,28 +72,25 @@ form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var
  busy=true;var d={name:inp('name').value.trim(),phone:inp('phone').value,email:inp('email').value.trim(),whatsapp:inp('whatsapp').checked};
  register(d).then(function(){busy=false;$('h3',done).textContent="You're all set, "+d.name.split(/\s+/)[0]+'!';$('.rp-to').textContent=d.email;form.hidden=true;done.hidden=false;card.dataset.step='done';card.scrollTop=0;M.setAttribute('aria-labelledby','rp-t2');$('h3',done).focus({preventScroll:true})})});
 if(location.hash==='#register')open();
-/*CAL*/
 })();</script>'''
 for p in PAGES:
     t=open(p).read()
     if '<!-- register-popup -->' in t:
         t=re.sub(r'<!-- register-popup -->.*?<!-- /register-popup -->',lambda m:HTML,t,flags=re.S)
-        cal=re.search(r"/\*CAL\*/(.*?)\n\}\)\(\);</script>",t,re.S).group(1)
         t=re.sub(r'<style id="register-popup">.*?</style>\n?','',t,flags=re.S); t=re.sub(r'<script id="register-popup-js">.*?</script>\n?','',t,flags=re.S)
-    else:   # first run: swap out the old popup and its script, keep the calendar file code
+    else:   # first run: swap out the old popup and its script
         i=t.index('<div id="register"'); d=0
         for m in re.finditer(r'<div\b|</div>',t[i:]):
             d+=1 if m.group(0)!='</div>' else -1
             if d==0: j=i+m.end(); break
         t=t[:i]+HTML+t[j:]
-        a=t.index("var modal=document.getElementById('register')"); c=t.index("document.getElementById('add-cal')"); e=t.index('var dets=')
-        cal=t[c:e].rstrip(); t=t[:a]+t[e:]
+        a=t.index("var modal=document.getElementById('register')"); e=t.index('var dets='); t=t[:a]+t[e:]
     # drop the old popup's own styles (they would squeeze the new card)
     def tidy(m):
         s=re.sub(r'\n?/\* compact sign-up form \*/','',m.group(0)); s=re.sub(r'\n?(?:#register|#reg-form)[^{}]*\{[^{}]*\}','',s)
         return re.sub(r'\n?@media[^{}]*\{\s*\}','',s)
     t=re.sub(r'<style[^>]*>.*?</style>',tidy,t,flags=re.S)
     t=t.replace('</head>',CSS+'\n</head>',1)
-    k=t.rindex('</body>'); t=t[:k]+JS.replace('/*CAL*/','/*CAL*/'+cal)+'\n'+t[k:]
+    k=t.rindex('</body>'); t=t[:k]+JS+'\n'+t[k:]
     open(p,'w').write(t)
 print('popup added to',len(PAGES),'pages')

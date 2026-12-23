@@ -8,9 +8,8 @@ How it shows:
 import re
 PAGES=['index','option-1d','option-1e','option-1g']
 EVENT='2026-12-07T19:30:00+05:30'
-# One split-flap card: top half and bottom half, plus the two leaves that fold during a flip.
-cell=lambda u,l:(f'<span class="cd-u" data-u="{u}"><small>{l}</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i>'
- '<i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span>')
+# One unit: a plain number with its label underneath.
+cell=lambda u,l:f'<span class="cd-u" data-u="{u}"><b>00</b><small>{l}</small></span>'
 HTML=('<!-- hero-countdown --><div class="cd" role="group" aria-labelledby="cd-t"><p class="cd-h"><span class="cd-dot" aria-hidden="true"></span><span id="cd-t" class="cd-t">Starts tomorrow</span><span class="cd-w">7:30 PM IST</span></p>'
  '<div class="cd-b" aria-hidden="true">'+cell('d','Days')+cell('h','Hours')+cell('m','Minutes')+cell('s','Seconds')+'</div></div><!-- /hero-countdown -->')
 CSS='''<style id="hero-countdown">
@@ -21,26 +20,15 @@ html[data-hero="countdown"] .o1 .when,html[data-hero="countdown"] #hero-facts{di
 .cd-t{font-weight:500;color:#141414}.cd-w{padding-left:10px;border-left:1px solid #d3cac1}
 .cd-dot{width:8px;height:8px;border-radius:50%;background:#EE2C3C;animation:cdp 2s infinite}
 @keyframes cdp{0%{box-shadow:0 0 0 0 rgba(238,44,60,.45)}70%,100%{box-shadow:0 0 0 9px rgba(238,44,60,0)}}
-.cd-b{display:flex;gap:10px;margin-top:11px}
-.cd-u{display:flex;flex-direction:column;align-items:center;gap:6px}
-.cd-u small{font-size:11px;line-height:1;color:#6b6b6b}
-/* split-flap card */
-.cd-f{--h:46px;position:relative;display:block;width:54px;height:var(--h);border-radius:9px;perspective:260px;box-shadow:0 2px 0 #0c0c0d,0 12px 18px -10px rgba(40,20,15,.45);font-variant-numeric:tabular-nums}
-.cd-f i{position:absolute;left:0;right:0;height:50%;overflow:hidden;font-style:normal;backface-visibility:hidden}
-.cd-f b{position:absolute;left:0;right:0;height:var(--h);line-height:var(--h);text-align:center;font-size:28px;font-weight:600;letter-spacing:-.02em;color:#f4f4f4}
-.cd-f .t,.cd-f .lf{top:0;border-radius:9px 9px 0 0;background:linear-gradient(#2b2b2e,#1b1b1d)}.cd-f .t b,.cd-f .lf b{top:0}
-.cd-f .m,.cd-f .lb{bottom:0;border-radius:0 0 9px 9px;background:linear-gradient(#1b1b1d,#2b2b2e)}.cd-f .m b,.cd-f .lb b{bottom:0}
-.cd-f .lf,.cd-f .lb{z-index:2;visibility:hidden}.cd-f .lf{transform-origin:50% 100%;box-shadow:0 -1px 0 rgba(255,255,255,.12)}.cd-f .lb{transform-origin:50% 0}
-.cd-f.flip .lf{visibility:visible;animation:cdfold .26s ease-in forwards}.cd-f.flip .lb{visibility:visible;animation:cdland .3s .26s cubic-bezier(.3,1.3,.6,1) both}
-@keyframes cdfold{to{transform:rotateX(-90deg)}}@keyframes cdland{from{transform:rotateX(90deg)}}
-.cd-f u{position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
-.cd-f u::before,.cd-f u::after{content:"";position:absolute;top:-4px;width:3px;height:8px;border-radius:2px;background:#77777b}.cd-f u::before{left:-1px}.cd-f u::after{right:-1px}
-.cd.nod [data-u="d"],.cd.live .cd-b{display:none}
-@media(max-width:767px){.cd{width:100%;margin-top:18px}.cd-b{gap:8px}.cd-u{flex:1;min-width:0}.cd-f{width:100%}}
+/* countdown numbers */
+.cd-b{display:flex;margin-top:15px}.cd-u+.cd-u{margin-left:22px;padding-left:22px;border-left:1px solid #d8d0c8}
+.cd-u b{display:block;min-width:1.2em;font-size:34px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#141414}
+.cd-u small{display:block;margin-top:8px;font-size:13px;line-height:1;color:#5f5f5f}
+.cd.nod [data-u="d"],.cd.live .cd-b{display:none}.cd.nod [data-u="d"]+.cd-u{margin-left:0;padding-left:0;border-left:0}
+@media(max-width:767px){.cd{width:100%;margin-top:18px}.cd-u+.cd-u{margin-left:clamp(14px,5.4vw,22px);padding-left:clamp(14px,5.4vw,22px)}}
 @media(prefers-reduced-motion:reduce){.cd-dot{animation:none}}
 /* breathing room: the intro fits two lines on desktop and never leaves one word alone; the line saved goes into the gaps */
 .ov.o1 .sub{max-width:30rem;text-wrap:balance}#about h1+p{text-wrap:balance}
-.cd-b{margin-top:15px}.cd-u{gap:8px}
 /* extra space between the timer and the button (padding, so it never collapses into the button margin) */
 .cd{padding-bottom:clamp(10px,1.8vh,16px)}
 @media(min-width:768px){.ov.o1 .sub{margin-top:clamp(12px,2.4vh,22px)}.ov.o1 .when,.ov.o1 .cd{margin-top:clamp(18px,3.9vh,36px)}.ov.o1 .cta{margin-top:clamp(18px,3.9vh,36px)}}
@@ -52,9 +40,8 @@ html[data-hero="countdown"] .o1 .when,html[data-hero="countdown"] #hero-facts{di
 JS='''<script id="hero-countdown-js">(function(){var EV=Date.parse("'''+EVENT+'''"),H=36e5,R=document.documentElement,c=document.querySelector('.cd');if(!c)return;
 var ist=function(t){return Math.floor((t+5.5*H)/864e5)},mode=/[?&]view=countdown/.test(location.search)?'countdown':'auto',tm;
 function target(){var n=Date.now(),left=EV-n;return left>-H&&left<48*H?EV:(ist(n)+1)*864e5+14*H}
-var calm=matchMedia('(prefers-reduced-motion:reduce)'),F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){var f=x.querySelector('.cd-f'),q=function(s){return f.querySelector(s+' b')};F[x.dataset.u]={f:f,t:q('.t'),m:q('.m'),lf:q('.lf'),lb:q('.lb'),v:null}});
-function put(u,v){var s=(v<10?'0':'')+v,o=F[u];if(o.v===s)return;var old=o.v;o.v=s;clearTimeout(o.k);o.f.classList.remove('flip');o.t.textContent=s;
- if(old===null||calm.matches){o.m.textContent=s;return}o.m.textContent=o.lf.textContent=old;o.lb.textContent=s;void o.f.offsetWidth;o.f.classList.add('flip');o.k=setTimeout(function(){o.m.textContent=s;o.f.classList.remove('flip')},600);}
+var F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){F[x.dataset.u]=x.querySelector('b')});
+function put(u,v){var s=(v<10?'0':'')+v;if(F[u].textContent!==s)F[u].textContent=s}
 function tick(){var n=Date.now(),t=target(),l=Math.max(0,Math.floor((t-n)/1000)),dd=ist(t)-ist(n);
  c.classList.toggle('live',l===0);c.classList.toggle('nod',l<86400);
  c.querySelector('.cd-t').textContent=l===0?"We're live now":dd===0?'Starts today':dd===1?'Starts tomorrow':'Starts in '+dd+' days';

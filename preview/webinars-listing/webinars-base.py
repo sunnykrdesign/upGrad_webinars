@@ -32,7 +32,7 @@ PHOTO={0:'assets/img/speaker-cutout.webp'}
 I='assets/img/';SA=I+'study-abroad/'
 PIC={1:[(I+'hero.jpg','0% 36%','max(753px,calc(192cqi + 70px)) auto')],2:[(SA+'italy.webp','34% 50%','cover')],3:[(I+'campus.jpg','100% 78%','auto 122%')],4:[(SA+'usa.webp','62% 60%','cover'),(SA+'germany.webp','42% 40%','cover')],
  5:[(SA+'uk.webp','96% 40%','cover')],6:[(I+'teen.jpg','88% 88%','auto 150%')],7:[(I+'campus.jpg','3% 62%','auto 128%')],8:[(I+'town.jpg','16% 60%','cover')]}
-# Sessions that have their own page say "Explore Now" and open it. The rest say "Register Now" and pick the session in the form.
+# Every card says "Register Now". A session with its own page opens it; the rest pick the session in the form.
 PAGE={0:'index.html'}
 sv=lambda p,c='',w=2.2:f'<svg class="{c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 ARR=sv('<path d="M5 12h14M13 6l6 6-6 6"/>','ar')
@@ -50,7 +50,7 @@ def card(i,w):
 <div class="sp">{LOGO}<p><b>{n}</b><span>{r}</span></p><p class="d"><b>{pd}</b><span>7:30 PM</span></p></div></div>
 <div class="bd"><p class="ct">{FIRE}{COUNT[i]} registered</p><h3>{title}</h3><p class="vh">Speaker: {n}, {r}.</p>
 <div class="st"><span>Starts on</span><p><b>{st}</b><i></i><b>7:30 PM IST</b></p></div>
-<a class="ob" href="{PAGE[i] if pg else '#register'}">{"Explore" if pg else "Register"} Now<span class="vh">: {title}</span></a></div></li>'''
+<a class="ob" href="{PAGE[i] if pg else '#register'}">Register Now<span class="vh">: {title}</span></a></div></li>'''
 cards='\n'.join(card(i,w) for i,w in enumerate(W))
 FLT=''.join(f'<button type="button" aria-pressed="false" data-t="{x}">{x} <span>{TOPIC.count(x)}</span></button>' for x in ['Scholarships','Admissions','Funding','Careers &amp; work'])
 OPTS=''.join(f'<option value="{i+1}">{w[4]} · {w[2]}</option>' for i,w in enumerate(W))
@@ -148,7 +148,7 @@ html=head+f'''<style>{css}</style>
 <section class="hb" aria-labelledby="wv-t"><svg class="wa" viewBox="0 0 1240 604" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M470 632C620 571 690 449 800 306S1010 61 1270 41S1500 70 1660 190" fill="none" stroke="#FF5A5E" stroke-width="120" opacity=".55"/></svg><div class="tx"><span class="tg">{SPARK}Upcoming webinars</span>
 <h1 id="wv-t"><span>Your study abroad questions,</span> <em>answered live by experts</em></h1>
 <p class="su">Free sessions on scholarships, admissions, visas and funding. Join the 20K+ learners who started their journey here.</p>
-<div class="ac"><a class="cta" href="#webinars">Explore Now {ARR}</a><span>Free · Live on Zoom · Expert Q&amp;A</span></div></div>
+<div class="ac"><a class="cta" href="#register">Register Now {ARR}</a><span>Free · Live on Zoom · Expert Q&amp;A</span></div></div>
 <div class="lp"><img src="assets/img/hero-learners.webp" width="1312" height="856" alt="" fetchpriority="high"></div>
 <dl class="nb">{LOGO}<div><dt>20K+</dt><dd>Learners enrolled</dd></div><div><dt>12+</dt><dd>Destination options</dd></div><div><dt>300+</dt><dd>Partner universities</dd></div><div><dt>₹100 Cr+</dt><dd>Awarded in scholarships</dd></div></dl></section>
 

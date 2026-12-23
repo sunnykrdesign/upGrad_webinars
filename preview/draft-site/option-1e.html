@@ -91,26 +91,15 @@ html[data-hero="countdown"] .o1 .when,html[data-hero="countdown"] #hero-facts{di
 .cd-t{font-weight:500;color:#141414}.cd-w{padding-left:10px;border-left:1px solid #d3cac1}
 .cd-dot{width:8px;height:8px;border-radius:50%;background:#EE2C3C;animation:cdp 2s infinite}
 @keyframes cdp{0%{box-shadow:0 0 0 0 rgba(238,44,60,.45)}70%,100%{box-shadow:0 0 0 9px rgba(238,44,60,0)}}
-.cd-b{display:flex;gap:10px;margin-top:11px}
-.cd-u{display:flex;flex-direction:column;align-items:center;gap:6px}
-.cd-u small{font-size:11px;line-height:1;color:#6b6b6b}
-/* split-flap card */
-.cd-f{--h:46px;position:relative;display:block;width:54px;height:var(--h);border-radius:9px;perspective:260px;box-shadow:0 2px 0 #0c0c0d,0 12px 18px -10px rgba(40,20,15,.45);font-variant-numeric:tabular-nums}
-.cd-f i{position:absolute;left:0;right:0;height:50%;overflow:hidden;font-style:normal;backface-visibility:hidden}
-.cd-f b{position:absolute;left:0;right:0;height:var(--h);line-height:var(--h);text-align:center;font-size:28px;font-weight:600;letter-spacing:-.02em;color:#f4f4f4}
-.cd-f .t,.cd-f .lf{top:0;border-radius:9px 9px 0 0;background:linear-gradient(#2b2b2e,#1b1b1d)}.cd-f .t b,.cd-f .lf b{top:0}
-.cd-f .m,.cd-f .lb{bottom:0;border-radius:0 0 9px 9px;background:linear-gradient(#1b1b1d,#2b2b2e)}.cd-f .m b,.cd-f .lb b{bottom:0}
-.cd-f .lf,.cd-f .lb{z-index:2;visibility:hidden}.cd-f .lf{transform-origin:50% 100%;box-shadow:0 -1px 0 rgba(255,255,255,.12)}.cd-f .lb{transform-origin:50% 0}
-.cd-f.flip .lf{visibility:visible;animation:cdfold .26s ease-in forwards}.cd-f.flip .lb{visibility:visible;animation:cdland .3s .26s cubic-bezier(.3,1.3,.6,1) both}
-@keyframes cdfold{to{transform:rotateX(-90deg)}}@keyframes cdland{from{transform:rotateX(90deg)}}
-.cd-f u{position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
-.cd-f u::before,.cd-f u::after{content:"";position:absolute;top:-4px;width:3px;height:8px;border-radius:2px;background:#77777b}.cd-f u::before{left:-1px}.cd-f u::after{right:-1px}
-.cd.nod [data-u="d"],.cd.live .cd-b{display:none}
-@media(max-width:767px){.cd{width:100%;margin-top:18px}.cd-b{gap:8px}.cd-u{flex:1;min-width:0}.cd-f{width:100%}}
+/* countdown numbers */
+.cd-b{display:flex;margin-top:15px}.cd-u+.cd-u{margin-left:22px;padding-left:22px;border-left:1px solid #d8d0c8}
+.cd-u b{display:block;min-width:1.2em;font-size:34px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#141414}
+.cd-u small{display:block;margin-top:8px;font-size:13px;line-height:1;color:#5f5f5f}
+.cd.nod [data-u="d"],.cd.live .cd-b{display:none}.cd.nod [data-u="d"]+.cd-u{margin-left:0;padding-left:0;border-left:0}
+@media(max-width:767px){.cd{width:100%;margin-top:18px}.cd-u+.cd-u{margin-left:clamp(14px,5.4vw,22px);padding-left:clamp(14px,5.4vw,22px)}}
 @media(prefers-reduced-motion:reduce){.cd-dot{animation:none}}
 /* breathing room: the intro fits two lines on desktop and never leaves one word alone; the line saved goes into the gaps */
 .ov.o1 .sub{max-width:30rem;text-wrap:balance}#about h1+p{text-wrap:balance}
-.cd-b{margin-top:15px}.cd-u{gap:8px}
 /* extra space between the timer and the button (padding, so it never collapses into the button margin) */
 .cd{padding-bottom:clamp(10px,1.8vh,16px)}
 @media(min-width:768px){.ov.o1 .sub{margin-top:clamp(12px,2.4vh,22px)}.ov.o1 .when,.ov.o1 .cd{margin-top:clamp(18px,3.9vh,36px)}.ov.o1 .cta{margin-top:clamp(18px,3.9vh,36px)}}
@@ -137,14 +126,14 @@ html[data-hero="countdown"] .o1 .when,html[data-hero="countdown"] #hero-facts{di
 .rp :is(.rp-btn,.rp-ib):focus-visible{outline:2px solid #EE2C3C;outline-offset:2px}
 .rp-fields{display:flex;flex-direction:column;gap:19px}.rp-two{display:grid;grid-template-columns:156px 1fr;gap:12px}
 .rp h3 em{font-style:normal;color:#EE2C3C}.rp-wa{position:relative;align-self:flex-start;display:flex;align-items:center;gap:10px;font-size:14px;line-height:18px;font-weight:500;color:#6b6b6b;cursor:pointer}.rp-wa input{position:absolute;opacity:0;width:18px;height:18px;margin:0}.rp-wa span{width:18px;height:18px;flex:none;border-radius:6px;box-shadow:inset 0 0 0 1.5px #b5b5b5}.rp-wa span img{display:none}.rp-wa input:checked+span{background:#0a0a0a;box-shadow:none}.rp-wa input:checked+span img{display:block}.rp-wa input:focus-visible+span{outline:2px solid #EE2C3C;outline-offset:2px}
-.rp-done{justify-content:center;gap:20px}.rp-ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e8f6ee}.rp-done .rp-btn{width:280px;max-width:100%}
+.rp-done{justify-content:center;gap:20px}.rp-ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e8f6ee}
 @media(prefers-reduced-motion:no-preference){.rp:not([hidden]) .rp-card{animation:rpin .28s cubic-bezier(.2,.8,.3,1)}@keyframes rpin{from{opacity:0;transform:translateY(14px)}}}
 /* phones and small tablets: full screen, as in the mobile frames; the photo becomes a strip */
 @media(max-width:819px){.rp{padding:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}.rp-card{flex-direction:column;width:100%;height:100svh;max-height:none;padding:0;border-radius:0;box-shadow:none;overflow-y:auto}
 .rp-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;flex:none;height:56px;padding:0 16px 0 8px;background:#fff;border-bottom:1px solid #ededed}.rp-ib{position:relative;inset:auto;width:40px;height:40px}.rp .dk{display:none}.rp .mb,.rp-logo{display:block}.rp-logo{height:22px;width:auto}
 .rp-photo{flex:none;height:132px;margin:16px 16px 0;border-radius:20px;background:linear-gradient(rgba(20,8,8,0) 20%,rgba(20,8,8,.8)),url(assets/img/hero.jpg) 50% 22%/cover}.rp-photo>div{left:18px;right:18px;bottom:16px}.rp-photo h2{font-size:20px;margin:0 0 6px;max-width:250px}.rp-photo li:not(:last-child){display:none}.rp-photo li{font-size:13px;gap:8px}.rp-photo svg{width:16px;height:16px}
 .rp-panel{flex:none;padding:20px 16px 32px;overflow:visible}.rp-step{min-height:0;gap:24px;justify-content:flex-start}.rp-h{gap:8px}.rp h3{font-size:28px;line-height:34px}.rp-h p{line-height:20px}.rp-box{height:48px;font-size:16px}.rp-box .rp-cc{font-size:14px}.rp-f .rp-err{top:74px}
-.rp-fields{gap:24px}.rp-two{grid-template-columns:1fr;gap:24px}.rp-done{padding-top:8px}.rp-done .rp-btn{width:100%}}
+.rp-fields{gap:24px}.rp-two{grid-template-columns:1fr;gap:24px}.rp-done{padding-top:8px}}
 @media(min-width:820px){.rp-top{display:contents}}
 </style>
 <style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
@@ -272,7 +261,7 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
 </style>
 <div class="ov o1"><section id="about" class="hero"><div class="wrap"><div class="g"><div class="txt"><span class="tag"><b>LIVE</b><span>Free expert talk</span></span><h1><span class="k"><span>Exclusive Scholarship</span> <span>Opportunities to</span></span> <em>Study Abroad<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C70 5 180 3 297 10" fill="none" stroke="#EE2C3C" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/></svg></em></h1><p class="sub">Find out which scholarships you qualify for and how to fund your global degree — live, from an expert.</p>
 <div class="spm" aria-hidden="true"><span class="av"><img src="assets/img/speaker-cutout.webp" alt=""></span><div><small>Know your speaker</small><b>Dr. Meera Krishnan</b><span>Head of Scholarships &amp; Admissions, upGrad Abroad</span></div></div>
-<div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div><!-- hero-countdown --><div class="cd" role="group" aria-labelledby="cd-t"><p class="cd-h"><span class="cd-dot" aria-hidden="true"></span><span id="cd-t" class="cd-t">Starts tomorrow</span><span class="cd-w">7:30 PM IST</span></p><div class="cd-b" aria-hidden="true"><span class="cd-u" data-u="d"><small>Days</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="h"><small>Hours</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="m"><small>Minutes</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="s"><small>Seconds</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span></div></div><!-- /hero-countdown -->
+<div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div><!-- hero-countdown --><div class="cd" role="group" aria-labelledby="cd-t"><p class="cd-h"><span class="cd-dot" aria-hidden="true"></span><span id="cd-t" class="cd-t">Starts tomorrow</span><span class="cd-w">7:30 PM IST</span></p><div class="cd-b" aria-hidden="true"><span class="cd-u" data-u="d"><b>00</b><small>Days</small></span><span class="cd-u" data-u="h"><b>00</b><small>Hours</small></span><span class="cd-u" data-u="m"><b>00</b><small>Minutes</small></span><span class="cd-u" data-u="s"><b>00</b><small>Seconds</small></span></div></div><!-- /hero-countdown -->
 <div class="cta"><a href="#register" data-register class="btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
 <aside id="speaker" class="art" aria-label="Know your speaker"><i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i><i class="dots"></i><img src="assets/img/speaker-cutout.webp" alt="Portrait of the speaker"><div class="nm"><small>Know your speaker</small><b>Dr. Meera Krishnan</b><span>Head of Scholarships &amp; Admissions, upGrad Abroad</span></div></aside></div></div></section>
 <style>
@@ -565,7 +554,7 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
 <div class="rp-fields"><div class="rp-two"><div class="rp-f " data-f="name"><label for="rp-name">Full Name</label><div class="rp-box"><input id="rp-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunny Sharma" aria-describedby="rp-name-err" ></div><span class="rp-err" id="rp-name-err" hidden><img src="assets/img/popup/error.svg" width="14" height="14" alt=""><span>Full Name is required</span></span></div><div class="rp-f " data-f="phone"><label for="rp-phone">Mobile Number</label><div class="rp-box"><span class="rp-cc"><img src="assets/img/popup/flag-in.svg" width="23" height="16" alt="India"><b>+91</b></span><input id="rp-phone" name="phone" type="tel" autocomplete="tel-national" placeholder="10 digits" aria-describedby="rp-phone-err" inputmode="numeric"></div><span class="rp-err" id="rp-phone-err" hidden><img src="assets/img/popup/error.svg" width="14" height="14" alt=""><span>Enter a valid number</span></span></div></div>
 <div class="rp-f " data-f="email"><label for="rp-email">Email Address</label><div class="rp-box"><input id="rp-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="rp-email-err" ></div><span class="rp-err" id="rp-email-err" hidden><img src="assets/img/popup/error.svg" width="14" height="14" alt=""><span>Enter a valid email</span></span></div>
 <label class="rp-wa"><input type="checkbox" name="whatsapp" checked><span><img src="assets/img/popup/check.svg" width="18" height="18" alt=""></span>Send me updates on WhatsApp</label></div><button type="submit" class="rp-btn">Get Started</button></form>
-<div class="rp-step rp-done" data-s="done" hidden><span class="rp-ok"><img src="assets/img/popup/success.svg" width="28" height="28" alt=""></span><div class="rp-h"><h3 id="rp-t2" tabindex="-1">You're all set!</h3><p>Your seat is saved. We'll send the joining link to <b class="rp-to"></b> before the session.</p></div><button type="button" class="rp-btn" id="add-cal">Add to Calendar</button></div>
+<div class="rp-step rp-done" data-s="done" hidden><span class="rp-ok"><img src="assets/img/popup/success.svg" width="28" height="28" alt=""></span><div class="rp-h"><h3 id="rp-t2" tabindex="-1">You're all set!</h3><p>Your seat is saved. We'll send the joining link to <b class="rp-to"></b> before the session.</p></div></div>
 </div></div></div><!-- /register-popup -->
 
 <script>
@@ -611,9 +600,8 @@ t.addEventListener('dragstart',function(e){e.preventDefault();});})();
 <script id="hero-countdown-js">(function(){var EV=Date.parse("2026-12-07T19:30:00+05:30"),H=36e5,R=document.documentElement,c=document.querySelector('.cd');if(!c)return;
 var ist=function(t){return Math.floor((t+5.5*H)/864e5)},mode=/[?&]view=countdown/.test(location.search)?'countdown':'auto',tm;
 function target(){var n=Date.now(),left=EV-n;return left>-H&&left<48*H?EV:(ist(n)+1)*864e5+14*H}
-var calm=matchMedia('(prefers-reduced-motion:reduce)'),F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){var f=x.querySelector('.cd-f'),q=function(s){return f.querySelector(s+' b')};F[x.dataset.u]={f:f,t:q('.t'),m:q('.m'),lf:q('.lf'),lb:q('.lb'),v:null}});
-function put(u,v){var s=(v<10?'0':'')+v,o=F[u];if(o.v===s)return;var old=o.v;o.v=s;clearTimeout(o.k);o.f.classList.remove('flip');o.t.textContent=s;
- if(old===null||calm.matches){o.m.textContent=s;return}o.m.textContent=o.lf.textContent=old;o.lb.textContent=s;void o.f.offsetWidth;o.f.classList.add('flip');o.k=setTimeout(function(){o.m.textContent=s;o.f.classList.remove('flip')},600);}
+var F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){F[x.dataset.u]=x.querySelector('b')});
+function put(u,v){var s=(v<10?'0':'')+v;if(F[u].textContent!==s)F[u].textContent=s}
 function tick(){var n=Date.now(),t=target(),l=Math.max(0,Math.floor((t-n)/1000)),dd=ist(t)-ist(n);
  c.classList.toggle('live',l===0);c.classList.toggle('nod',l<86400);
  c.querySelector('.cd-t').textContent=l===0?"We're live now":dd===0?'Starts today':dd===1?'Starts tomorrow':'Starts in '+dd+' days';
@@ -642,13 +630,6 @@ form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var
  busy=true;var d={name:inp('name').value.trim(),phone:inp('phone').value,email:inp('email').value.trim(),whatsapp:inp('whatsapp').checked};
  register(d).then(function(){busy=false;$('h3',done).textContent="You're all set, "+d.name.split(/\s+/)[0]+'!';$('.rp-to').textContent=d.email;form.hidden=true;done.hidden=false;card.dataset.step='done';card.scrollTop=0;M.setAttribute('aria-labelledby','rp-t2');$('h3',done).focus({preventScroll:true})})});
 if(location.hash==='#register')open();
-/*CAL*/document.getElementById('add-cal').addEventListener('click',function(){
-    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//upGrad//Webinar//EN','BEGIN:VEVENT','UID:scholarships-'+Date.now()+'@upgrad',
-      'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:20261207T140000Z','DTEND:20261207T150000Z',
-      'SUMMARY:Free Expert Talk: Exclusive Scholarship Opportunities to Study Abroad',
-      'DESCRIPTION:Live session with Q&A. The Zoom link will be sent to your registered email.','END:VEVENT','END:VCALENDAR'].join('\r\n');
-    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
-    a.download='upgrad-scholarship-webinar.ics'; document.body.appendChild(a); a.click(); a.remove(); });
 })();</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 """Build the page people see after registering, in two versions to compare: thank-you-c.html (centred headline on a
 red band, one wide ticket) and thank-you-e.html (the speaker as a conference badge in the middle). Everything below the
-hero is shared. Fonts, the split-flap timer and the footer are taken from option-1g.html so the pages stay the same.
+hero is shared. Fonts, the countdown numbers and the footer are taken from option-1g.html so the pages stay the same.
 Run from the repo root: python3 preview/thank-you/build-thank-you.py"""
 import re
 SRC=open('option-1g.html').read()
@@ -8,7 +8,7 @@ EVENT='2026-12-07T19:30:00+05:30'
 WA='https://chat.whatsapp.com/YOUR-INVITE-CODE'   # TODO before launch: the real community invite (and rerun make-qr.py)
 SHARE='index.html'                                # TODO before launch: the public webinar page address
 fonts=re.search(r'<link rel="preconnect".*?<link rel="stylesheet" href="assets/css/v3.css">\s*<style>.*?</style>',SRC,re.S).group(0)
-flap=re.search(r'/\* split-flap card \*/.*?(?=\n\.cd\.nod)',SRC,re.S).group(0)
+nums=re.search(r'/\* countdown numbers \*/.*?(?=\n\.cd\.nod)',SRC,re.S).group(0)
 i=SRC.index('<footer'); foot=SRC[i:SRC.index('</footer>')+9]
 im=lambda n,s:f'<img src="assets/img/brand/{n}.svg" width="{s}" height="{s}" alt="">'
 sv=lambda p,w=1.8:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
@@ -17,7 +17,7 @@ SHR='<circle cx="6" cy="12" r="2.600"/><circle cx="17.500" cy="5.500" r="2.600"/
 # the confirmation tick: a twelve-point seal, red on the light page and white on the red band
 DOC='<svg viewBox="0 0 34 42"><path d="M4 0h18l12 12v26a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z" fill="#EE2C3C"/><path d="M22 0v8a4 4 0 0 0 4 4h8Z" fill="#FF9AA3"/><path d="M8 22h18M8 28h18M8 34h11" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/></svg>'
 SEAL='<svg viewBox="0 0 100 100" aria-hidden="true"><path class="sl" d="M44.94 4.12Q50 0 55.06 4.12L57.92 6.44Q61 8.95 64.92 8.32L68.56 7.73Q75 6.7 77.32 12.79L78.64 16.24Q80.05 19.95 83.76 21.36L87.21 22.68Q93.3 25 92.27 31.44L91.68 35.08Q91.05 39 93.56 42.08L95.88 44.94Q100 50 95.88 55.06L93.56 57.92Q91.05 61 91.68 64.92L92.27 68.56Q93.3 75 87.21 77.32L83.76 78.64Q80.05 80.05 78.64 83.76L77.32 87.21Q75 93.3 68.56 92.27L64.92 91.68Q61 91.05 57.92 93.56L55.06 95.88Q50 100 44.94 95.88L42.08 93.56Q39 91.05 35.08 91.68L31.44 92.27Q25 93.3 22.68 87.21L21.36 83.76Q19.95 80.05 16.24 78.64L12.79 77.32Q6.7 75 7.73 68.56L8.32 64.92Q8.95 61 6.44 57.92L4.12 55.06Q0 50 4.12 44.94L6.44 42.08Q8.95 39 8.32 35.08L7.73 31.44Q6.7 25 12.79 22.68L16.24 21.36Q19.95 19.95 21.36 16.24L22.68 12.79Q25 6.7 31.44 7.73L35.08 8.32Q39 8.95 42.08 6.44Z"/><path class="ck" pathLength="1" d="m32.500 51.500 12 11.800L68 39.300"/></svg>'
-cell=lambda u,l:(f'<span class="cd-u" data-u="{u}"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>{l}</small></span>')
+cell=lambda u,l:f'<span class="cd-u" data-u="{u}"><b>00</b><small>{l}</small></span>'
 CSS='''
 .ty{--r:#EE2C3C;--ink:#141414;--g6:#5f5f5f;color:var(--ink)}.ty *{box-sizing:border-box}:where(.ty main) :where(ul,dl,dd,p){margin:0;padding:0;list-style:none}
 .ty .wrap{max-width:1440px;margin:0 auto;padding:0 100px}
@@ -35,8 +35,6 @@ CSS='''
 .hero h1 em{display:block;position:relative;width:max-content;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--r);white-space:nowrap}
 .hero h1 em svg{position:absolute;left:2%;bottom:-.06em;width:96%;height:.16em}
 .sub{margin-top:16px!important;font-size:17px;line-height:1.5;color:var(--g6);text-wrap:pretty}.sub b{font-weight:500;color:var(--ink)}
-.cal p{font-size:14px;color:var(--g6)}.cal ul{display:flex;gap:10px}
-.cal :is(a,button){display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 16px;border:1px solid #e2dad1;border-radius:10px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;transition:border-color .15s}.cal :is(a,button):hover{border-color:var(--ink)}.cal img{width:18px;height:18px}
 .sp{display:block;position:absolute;left:50%;width:auto;max-width:none;transform:translateX(-49%);user-select:none}
 .who small{display:block;font-size:12px;line-height:1.3}.who b{display:block;margin-top:3px;font:600 20px/1.25 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:-.02em}.who span{display:block;margin-top:4px;font-size:13px;line-height:1.4;text-wrap:balance}
 /* ticket: the notches are cut out, so whatever is behind shows through. --s is where they sit */
@@ -46,8 +44,9 @@ CSS='''
 .ny{-webkit-mask:radial-gradient(circle 11px at 0 var(--s),#0000 97%,#000),radial-gradient(circle 11px at 100% var(--s),#0000 97%,#000);mask:radial-gradient(circle 11px at 0 var(--s),#0000 97%,#000),radial-gradient(circle 11px at 100% var(--s),#0000 97%,#000)}
 .tk .eb{font-size:11px}.tk h2{margin-top:9px;line-height:1.25;letter-spacing:-.022em;font-weight:600}
 .fx dt{font-size:13px;line-height:1.3;color:var(--g6)}.fx dd{margin-top:3px;font-size:16px;line-height:1.3;font-weight:500;white-space:nowrap}.fx .y{color:#2F7A4E}
-.cd p{font-size:14px;line-height:1.35;color:var(--g6)}.cd-b{display:flex;gap:9px;margin-top:12px}.cd-u{display:flex;flex-direction:column;align-items:center;gap:7px}.cd-u small{font-size:11px;line-height:1;color:#6b6b6b}
-FLAP
+.cd p{font-size:14px;line-height:1.35;color:var(--g6)}
+NUMS
+.cd-b{margin-top:14px}.cd-u{flex:1}.cd-u+.cd-u{margin-left:16px;padding-left:16px;border-color:#e6dfd7}.cd-u b{font-size:30px}
 .cd[data-s="live"] .cd-b,.cd[data-s="over"] .cd-b{display:none}.cd[data-s="live"] p{color:var(--ink);font-weight:500}
 /* WhatsApp community: the message, a phone showing what arrives, and the code to scan. The phone is decoration (the list says the same), so it is hidden from screen readers */
 .wa{background:var(--ink);color:#fff;overflow:hidden}.wa .g{display:grid;grid-template-columns:minmax(0,1fr) 336px 212px;gap:56px;align-items:center;min-height:608px}.wa .tx{padding:64px 0}.wa .eb{color:#FF8A95}
@@ -109,30 +108,23 @@ FLAP
 @media(max-width:1099px){.wa .g{grid-template-columns:minmax(0,1fr) 310px;gap:40px;min-height:604px}.wa h2{font-size:36px}.qr{display:none}}
 @media(max-width:767px){.ty .wrap{padding:0 16px}.ty h2{font-size:29px}.hd-ok{min-height:40px}
 .hero h1{font-size:clamp(62px,19vw,78px)}.sub{font-size:16px}.fx dd{font-size:15.5px}
-.cd-b{gap:8px}.cd-u{flex:1;min-width:0}.cd-f{width:100%}.cal ul{gap:8px;margin-top:12px}.cal li{flex:1}.cal :is(a,button){width:100%;height:48px;padding:0 8px;gap:8px}.cal .x{display:none}
 .wa .g{display:block;min-height:0}.wa .tx{padding:52px 0 40px}.wa h2{font-size:29px}.wa .lead{font-size:15px}.wa ul{margin-top:22px}.wa li{font-size:15px}.wa .btn{width:100%;margin-top:28px}.wp{width:min(310px,100%);height:408px;margin:0 auto}
 .pre{padding:52px 0 56px}.pre ul{grid-template-columns:1fr;gap:34px;margin-top:24px}.pre h3{font-size:19px}.pre li p{font-size:15px}.pre .btn{width:100%;height:48px}.sn{height:252px;margin-bottom:18px;border-radius:20px}.sn-m{top:70px;left:18px;right:18px;padding:0 16px}.sn-r{left:30px;right:30px}.sn-r.z{top:202px}.sn-b{left:20px;font-size:15px}.sn-b.a{top:28px}.sn-b.b{top:97px;right:20px}.sn-b.z{top:166px}.sn-p s{height:96px}.sn-t{left:20px;top:166px}}
 @media(min-width:768px) and (max-width:1099px){.pre ul{grid-template-columns:1fr;gap:24px}.pre li{display:grid;grid-template-columns:minmax(0,348px) minmax(0,1fr);gap:36px;align-items:center}.sn{margin:0}}
 footer{padding-bottom:32px!important}
-'''.replace('FLAP',flap)
+'''.replace('NUMS',nums)
 JS=r'''(function(){var EV=Date.parse("'''+EVENT+r'''"),H=36e5,c=document.querySelector('.cd'),lab=c.querySelector('p'),sr=document.getElementById('cd-sr'),tm;
 var ist=function(t){return Math.floor((t+5.5*H)/864e5)},demo=/[?&]view=countdown/.test(location.search);
 /* review only: once the event has passed, ?view=countdown runs the timer to 7:30 PM IST three days from now */
 function target(){var n=Date.now();return demo&&EV-n<=0?(ist(n)+3)*864e5+14*H:EV}
-var calm=matchMedia('(prefers-reduced-motion:reduce)'),F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){var f=x.querySelector('.cd-f'),q=function(s){return f.querySelector(s+' b')};F[x.dataset.u]={f:f,t:q('.t'),m:q('.m'),lf:q('.lf'),lb:q('.lb'),v:null}});
-function put(u,v){var s=(v<10?'0':'')+v,o=F[u];if(o.v===s)return;var old=o.v;o.v=s;clearTimeout(o.k);o.f.classList.remove('flip');o.t.textContent=s;
- if(old===null||calm.matches){o.m.textContent=s;return}o.m.textContent=o.lf.textContent=old;o.lb.textContent=s;void o.f.offsetWidth;o.f.classList.add('flip');o.k=setTimeout(function(){o.m.textContent=s;o.f.classList.remove('flip')},600)}
+var F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){F[x.dataset.u]=x.querySelector('b')});
+function put(u,v){var s=(v<10?'0':'')+v;if(F[u].textContent!==s)F[u].textContent=s}
 function say(el,t){if(el.textContent!==t)el.textContent=t}
 function tick(){var left=target()-Date.now(),l=Math.max(0,Math.floor(left/1000)),d=Math.floor(l/86400),h=Math.floor(l/3600)%24,s=left>0?'on':left>-H?'live':'over';c.dataset.s=s;
  if(s==='live'){say(lab,"We're live now. Open the Zoom link in your email to join.");say(sr,'');return}
  if(s==='over'){say(lab,'This session has ended.');say(sr,'');clearInterval(tm);return}
  put('d',d);put('h',h);put('m',Math.floor(l/60)%60);put('s',l%60);say(sr,d+' days '+h+' hours')}
 tick();tm=setInterval(tick,1000);
-/* calendar */
-var T='Free Expert Talk: Exclusive Scholarship Opportunities to Study Abroad',B='Live session with Q&A. The Zoom link will be sent to your registered email.',L='Zoom (link in your email)',Z=function(ms){return new Date(ms).toISOString().replace(/[-:]|\.\d+/g,'')},e=encodeURIComponent;
-document.getElementById('c-g').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+e(T)+'&dates='+Z(EV)+'/'+Z(EV+H)+'&details='+e(B)+'&location='+e(L);
-document.getElementById('c-o').href='https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject='+e(T)+'&startdt='+e(new Date(EV).toISOString())+'&enddt='+e(new Date(EV+H).toISOString())+'&body='+e(B)+'&location='+e(L);
-document.getElementById('c-a').addEventListener('click',function(){var esc=function(s){return s.replace(/([,;\\])/g,'\\$1')},ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//upGrad//Webinar//EN','BEGIN:VEVENT','UID:scholarships-'+Date.now()+'@upgrad','DTSTAMP:'+Z(Date.now()),'DTSTART:'+Z(EV),'DTEND:'+Z(EV+H),'SUMMARY:'+esc(T),'DESCRIPTION:'+esc(B),'LOCATION:'+esc(L),'END:VEVENT','END:VCALENDAR'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='upgrad-scholarship-webinar.ics';document.body.appendChild(a);a.click();a.remove()});
 /* the phone and the pictures under "Before the session": each plays when it is first half in view. Then they take turns, so only one moves at a time, a few more times each (M), and rest. Coming back to them starts the turns again.
    D = how long each needs; the phone's includes time to read the messages */
 (function(){if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -161,10 +153,9 @@ TXT=lambda s:f'<div class="txt"><span class="ok">{SEAL}</span><h1><span class="k
 HEAD='<p class="eb">Free expert talk · Live on Zoom</p><h2>Exclusive Scholarship Opportunities to Study Abroad</h2>'
 FX='<dl class="fx"><div><dt>Date</dt><dd>Mon, 7 Dec</dd></div><div><dt>Time</dt><dd>7:30 PM IST</dd></div><div><dt>Seat</dt><dd class="y">Confirmed</dd></div><div><dt>Ticket</dt><dd>Free pass</dd></div></dl>'
 CD=f'<div class="cd" data-s="on"><p>Event starts in</p><span class="sr" id="cd-sr"></span><div class="cd-b" aria-hidden="true">{cell("d","Days")}{cell("h","Hours")}{cell("m","Mins")}{cell("s","Secs")}</div></div>'
-CAL=f'<div class="cal"><p id="cal-l">Add to calendar</p><ul aria-labelledby="cal-l"><li><a id="c-g" href="#" target="_blank" rel="noopener">{im("google-calendar",18)}<span>Google<span class="x"> Calendar</span></span></a></li><li><a id="c-o" href="#" target="_blank" rel="noopener">{im("outlook",18)}Outlook</a></li><li><button type="button" id="c-a">{im("apple",18)}<span>Apple<span class="x"> / .ics</span></span></button></li></ul></div>'
 C_CSS='''
 /* version C: centred headline on a red band, one wide ticket across its edge */
-.hero .g{display:flex;flex-direction:column;align-items:center;padding:clamp(22px,4.2vh,34px) 0 clamp(30px,5vh,44px)}
+.hero .g{display:flex;flex-direction:column;align-items:center;padding:clamp(22px,4.2vh,34px) 0 clamp(48px,7.5vh,68px)}
 .txt{position:relative;z-index:1;text-align:center;color:#fff}.ok{margin:0 auto;--sl:#fff;--ck:#D9202E}
 .hero h1{margin-top:18px;font-size:clamp(80px,10.4vh,92px)}.hero h1 em{margin:0 auto;color:#fff}.sub{max-width:560px;margin-left:auto!important;margin-right:auto!important;color:#fff}.sub b{color:#fff}
 .wide{--x:79px;--w:290px;--e:0px;--up:92px;position:relative;z-index:0;width:100%;margin-top:52px}
@@ -176,22 +167,21 @@ C_CSS='''
 .who{position:absolute;left:24px;bottom:calc(var(--e) + 20px);width:calc(var(--w) - 40px);color:#fff}.who small,.who span{color:#dcdcdc}
 .mid{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:32px 32px 30px}.tk h2{font-size:26px}.fx{display:flex;justify-content:space-between;gap:12px;padding-top:22px!important;border-top:1px solid #ece6df}
 .end{display:flex;flex-direction:column;justify-content:center;padding:24px 30px 24px 40px;border-left:2px dashed #dcd5cd;margin-left:-1px}
-.cal{display:flex;align-items:center;gap:18px;margin-top:28px}
+@media(min-width:1040px) and (max-width:1240px){.cd-u+.cd-u{margin-left:11px;padding-left:11px}}
 @media(max-width:1240px){.wide{--w:262px}.tk{--s:calc(100% - 304px);grid-template-columns:var(--w) minmax(0,1fr) 304px}.end{padding:24px 26px 24px 32px}.mid{padding:30px 26px 28px}.tk h2{font-size:23px}.fx dd{font-size:15px}}
 @media(max-width:1130px){.wide{--w:244px}.tk{--s:calc(100% - 290px);grid-template-columns:var(--w) minmax(0,1fr) 290px}.end{padding:24px 22px 24px 24px}.mid{padding:28px 22px 26px}.fx dd{font-size:14.5px}.tk h2{font-size:22px}}
 @media(max-width:1039px){.hd{display:none}.wide{--e:120px;margin-top:88px}.tk{--s:calc(100% - 120px);grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:auto 120px;-webkit-mask-image:radial-gradient(circle 11px at 0 var(--s),#0000 97%,#000),radial-gradient(circle 11px at 100% var(--s),#0000 97%,#000);mask-image:radial-gradient(circle 11px at 0 var(--s),#0000 97%,#000),radial-gradient(circle 11px at 100% var(--s),#0000 97%,#000)}.ph,.mid{min-height:250px}.pop{border-radius:0}
 .end{grid-column:1/-1;padding:0 30px;border-left:0;border-top:2px dashed #dcd5cd;margin:-1px 0 0}.end .cd{display:flex;align-items:center;justify-content:space-between}.end .cd-b{margin:0}}
 @media(max-width:767px){.hero .g{padding:24px 0 28px}.ok{width:62px;height:62px}.hero h1{font-size:clamp(62px,19vw,78px)}
 .wide{--x:139px;--w:100%;--e:0px;margin-top:62px}.tk{--s:calc(100% - 136px);display:block;border-radius:20px}.ph{height:226px;min-height:0}.pop{top:-44px;bottom:auto;height:270px}.pop .sp{top:-50px;height:440px}.who{left:20px;right:20px;bottom:auto;top:146px;width:auto}.who span{font-size:clamp(11.5px,3.4vw,13px)}
-.mid{display:block;min-height:0;padding:20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.fx{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px!important;padding-top:16px!important}.end{height:136px;padding:0 20px}.end .cd{display:block}.end .cd-b{margin-top:10px}.cal{display:block;width:100%;margin-top:24px}}
+.mid{display:block;min-height:0;padding:20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.fx{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px!important;padding-top:16px!important}.end{height:136px;padding:0 20px}.end .cd{display:block}.end .cd-b{margin-top:12px}}
 '''
 C=f'''{TXT(STROKE("#fff",".45"))}<i class="hd l"></i><i class="hd r"></i>
-<div class="wide"><i class="band"></i><div class="tkw"><div class="tk nx"><div class="ph"></div><div class="mid"><div>{HEAD}</div>{FX}</div><div class="end">{CD}</div></div><div class="pop">{IMG}</div>{WHO}</div></div>
-{CAL}'''
+<div class="wide"><i class="band"></i><div class="tkw"><div class="tk nx"><div class="ph"></div><div class="mid"><div>{HEAD}</div>{FX}</div><div class="end">{CD}</div></div><div class="pop">{IMG}</div>{WHO}</div></div>'''
 E_CSS='''
 /* version E: the speaker as a conference badge in the middle, message and ticket either side */
-.hero .g{display:grid;grid-template-columns:minmax(0,1fr) 344px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". bad ." "txt bad tic" "cal bad tic" ". bad .";column-gap:40px;min-height:clamp(650px,calc(100svh - 69px),720px)}
-.txt{grid-area:txt;position:relative;z-index:1}.cal{grid-area:cal;position:relative;z-index:1;margin-top:28px}.cal ul{gap:8px;margin-top:12px}.cal .x{display:none}.hero h1{font-size:clamp(80px,6.1vw,88px)}.stage{display:contents}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) 344px minmax(0,1fr);grid-template-rows:1fr auto 1fr;grid-template-areas:". bad ." "txt bad tic" ". bad .";column-gap:40px;min-height:clamp(650px,calc(100svh - 69px),720px)}
+.txt{grid-area:txt;align-self:center;position:relative;z-index:1}.hero h1{font-size:clamp(80px,6.1vw,88px)}.stage{display:contents}
 .blk{position:absolute}.b1{left:calc(50% - 186px);width:372px;top:0;height:68%;background:var(--r)}.b2{left:calc(50% + 120px);width:300px;bottom:0;height:47%;background:#FFC9CE}.b3{left:calc(50% + 420px);right:-100vw;bottom:0;height:34%;background:var(--ink)}
 .dots{position:absolute;right:0;top:44px;width:128px;height:112px;background-image:radial-gradient(var(--r) 2px,transparent 2.5px);background-size:16px 16px}
 .lan{will-change:transform;grid-area:bad;position:relative;z-index:3;display:flow-root;align-self:start;width:344px;transform:rotate(-2deg);transform-origin:50% -60px}
@@ -220,22 +210,22 @@ E_CSS='''
 .pic{position:relative;height:350px;overflow:hidden;border-radius:18px 18px 0 0;background:linear-gradient(#FFD6DA,#FFBCC3)}.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.500px 3px rgba(110,30,34,.22);background:linear-gradient(118deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 26%,transparent 26.500%)}.pic .sp{top:-50px;height:610px}
 .who{padding:16px 16px 18px;border-radius:0 0 18px 18px;background:var(--ink);color:#fff;text-align:center}.who small{color:#FF8A95}.who span{color:#c4c4c4}
 .tkw{grid-area:tic;z-index:2;align-self:center;justify-self:end;width:100%;max-width:372px}.tk{--s:calc(100% - 136px)}.up{padding:26px 26px 24px}.tk h2{font-size:21px}.fx{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:18px!important}
-.lo{display:flex;flex-direction:column;justify-content:center;height:136px;padding:0 26px;border-top:2px dashed #dcd5cd}.lo .cd p{font-size:13px}.lo .cd-b{margin-top:9px}.lo .cd-u{flex:1}.lo .cd-f{width:100%}
-/* the ticket is as tall as the message (tick to calendar buttons), then drops by --d so its foot meets the foot of the name panel on the badge */
-@media(min-width:1050px){.tkw{align-self:stretch;top:var(--d,32px)}.tk{--s:calc(100% - 150px);display:flex;flex-direction:column;height:100%}.up{flex:1;display:flex;flex-direction:column;padding-top:30px;padding-bottom:26px}.fx{margin-top:auto!important}.lo{height:150px}
+.lo{display:flex;flex-direction:column;justify-content:center;height:136px;padding:0 26px;border-top:2px dashed #dcd5cd}.lo .cd p{font-size:13px}.lo .cd-b{margin-top:12px}
+/* the ticket sits level with the message, then drops by --d so its foot meets the foot of the name panel on the badge */
+@media(min-width:1050px){.tkw{align-self:stretch;top:var(--d,32px)}.tk{--s:calc(100% - 150px);display:flex;flex-direction:column;height:100%;min-height:420px}.up{flex:1;display:flex;flex-direction:column;padding-top:30px;padding-bottom:26px}.fx{margin-top:auto!important}.lo{height:150px}
 .lan{align-self:center;transform-origin:50% -164px}.badge{margin-top:0}.hw{top:-174px}}
 @media(min-width:1050px) and (max-height:800px){.dots{top:36px;height:96px}}
 @media(min-width:1050px) and (max-height:750px){.dots{top:36px;height:80px}}
 @media(min-width:1050px) and (max-width:1400px){.lan{margin-left:-18px}.tkw{--d:28px}}
 @media(min-width:1050px) and (max-width:1179px){.tkw{--d:22px}}
 @media(max-width:1300px){.hero .g{column-gap:28px;grid-template-columns:minmax(0,1fr) 330px minmax(0,1fr)}.lan{width:330px}.tkw{max-width:342px}.tk h2{font-size:20px}.up,.lo{padding-left:22px;padding-right:22px}.b3{left:calc(50% + 380px);height:31%}.b2{width:260px}}
-@media(max-width:1179px){.hero .g{column-gap:36px;grid-template-columns:minmax(0,1fr) 296px minmax(0,1fr)}.lan{width:296px}.pic{height:320px}.pic .sp{height:560px}.bk{padding:46px 20px 18px}.bk h3{margin-top:22px!important}.bk li{padding:13px 0;font-size:14px}.hero h1{font-size:74px}.sub{font-size:16px}.tk h2{font-size:clamp(17.5px,1.72vw,20px)}.up,.lo{padding-left:20px;padding-right:20px}.lo .cd-b{gap:7px}.fx{gap:14px}.fx dd{font-size:15px}.cal ul{gap:6px}.cal :is(a,button){padding:0 11px;gap:7px;font-size:13.5px}.b1{left:calc(50% - 170px);width:340px}.b2{width:220px}.b3{left:calc(50% + 340px)}}
-@media(max-width:1049px){.hero .g{display:block;min-height:0;padding:36px 0 40px}.txt{max-width:560px;margin:0 auto;text-align:center}.ok,.hero h1 em{margin-left:auto;margin-right:auto}.hero h1{font-size:88px}.sub{font-size:17px}.cal ul{gap:8px}.cal :is(a,button){padding:0 16px;gap:9px;font-size:14px}.tk h2{font-size:20px}
+@media(max-width:1179px){.hero .g{column-gap:36px;grid-template-columns:minmax(0,1fr) 296px minmax(0,1fr)}.lan{width:296px}.pic{height:320px}.pic .sp{height:560px}.bk{padding:46px 20px 18px}.bk h3{margin-top:22px!important}.bk li{padding:13px 0;font-size:14px}.hero h1{font-size:74px}.sub{font-size:16px}.tk h2{font-size:clamp(17.5px,1.72vw,20px)}.up,.lo{padding-left:20px;padding-right:20px}.fx{gap:14px}.fx dd{font-size:15px}.b1{left:calc(50% - 170px);width:340px}.b2{width:220px}.b3{left:calc(50% + 340px)}}
+@media(max-width:1049px){.hero .g{display:block;min-height:0;padding:36px 0 40px}.txt{max-width:560px;margin:0 auto;text-align:center}.ok,.hero h1 em{margin-left:auto;margin-right:auto}.hero h1{font-size:88px}.sub{font-size:17px}.tk h2{font-size:20px}
 .stage{position:relative;display:flex;align-items:center;justify-content:center;gap:40px;overflow:hidden;margin:32px -40px 0;padding:0 40px 44px}.lan{flex:none;width:310px}.pic{height:300px}.pic .sp{height:530px;top:-44px}.tkw{flex:0 1 372px;max-width:372px;margin-top:104px;top:20px}.dots{display:none}
-.b1{left:calc(50% - 380px);width:372px;height:70%}.b2{left:calc(50% - 40px);width:300px;height:44%}.b3{left:calc(50% + 260px);height:28%}.cal{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}.cal ul{margin:0}}
-@media(max-width:767px){.hero .g{padding:24px 0 28px}.ok{width:62px;height:62px}.hero h1{font-size:clamp(62px,19vw,78px)}.sub{font-size:16px}.cal :is(a,button){padding:0 8px;gap:8px}
+.b1{left:calc(50% - 380px);width:372px;height:70%}.b2{left:calc(50% - 40px);width:300px;height:44%}.b3{left:calc(50% + 260px);height:28%}}
+@media(max-width:767px){.hero .g{padding:24px 0 28px}.ok{width:62px;height:62px}.hero h1{font-size:clamp(62px,19vw,78px)}.sub{font-size:16px}
 .stage{display:block;margin:22px -16px 0;padding:0 16px 26px}.lan{width:264px;margin:0 auto}.hw{top:-77px;width:57.600px;height:164.800px;margin-left:-28.800px}.badge{margin-top:62px}.ft{padding:36px 12px 12px}.badge{--t:5px;--cr:28px}.pic{border-radius:16px 16px 0 0}.who{border-radius:0 0 16px 16px}.face::before{top:13px;width:46px;height:10px;margin-left:-23px}.ti{right:20px;top:44px;width:32px;height:32px}.bk{padding:36px 18px 14px}.av{width:42px;height:42px}.av img{height:112px;top:-8px}.by{gap:10px}.by b{font-size:15.5px}.by span{font-size:11.5px}.bk h3{margin-top:14px!important;font-size:15.5px}.bk ul{margin-top:4px!important}.bk li{padding:10px 0;font-size:13.5px;line-height:1.3}.bt img{height:16px}.pic{height:232px}.pic .sp{top:-34px;height:390px}.who{padding:13px 14px 15px}.who b{font-size:18px}
-.tkw{max-width:none;margin-top:22px;top:0}.tk{border-radius:20px}.up{padding:22px 20px 20px}.lo{padding:0 20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.b1{left:19%;width:62%;height:62%}.b2{left:0;width:50%;height:36%}.b3{left:62%;right:0;height:38%}.cal{display:block;margin-top:24px}.cal ul{margin-top:12px}}
+.tkw{max-width:none;margin-top:22px;top:0}.tk{border-radius:20px}.up{padding:22px 20px 20px}.lo{padding:0 20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.b1{left:19%;width:62%;height:62%}.b2{left:0;width:50%;height:36%}.b3{left:62%;right:0;height:38%}}
 '''
 RING='M36 141.500a8.500 8.500 0 0 1 8.500 8.500v40.500a8.500 8.500 0 0 1-17 0V150a8.500 8.500 0 0 1 8.500-8.500Z'
 HW=f'''<svg class="hw" viewBox="0 0 72 206" aria-hidden="true"><defs>
@@ -284,8 +274,7 @@ E=f'''{TXT(STROKE("#EE2C3C",".38"))}
 <div class="face bk" id="badge-back" aria-hidden="true"><i class="foil"></i><i class="glare"></i><div class="by"><span class="av"><img src="assets/img/speaker-cutout.webp" width="640" height="897" alt=""></span><div><b>{NAME}</b><span>{ROLE}</span></div></div>
 <h3>What you'll walk away with</h3><ul><li>Spot the scholarships you qualify for</li><li>Write an application that wins funding</li><li>Never miss a deadline</li><li>Stack your funding smartly</li></ul>
 <div class="bt"><img src="assets/img/upgrad-logo.png" width="784" height="201" alt=""><span class="ti" aria-hidden="true">{sv(TURN,2)}</span></div></div></div></div></div>
-<div class="tkw"><div class="tk ny"><div class="up">{HEAD}{FX}</div><div class="lo">{CD}</div></div></div></div>
-{CAL}'''
+<div class="tkw"><div class="tk ny"><div class="up">{HEAD}{FX}</div><div class="lo">{CD}</div></div></div></div>'''
 
 page=lambda hero,css,js='':f'''<!DOCTYPE html>
 <html lang="en">

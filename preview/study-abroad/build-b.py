@@ -22,7 +22,7 @@ def title(t):
     a,_,b=t.partition(': ');return f'<h3>{a}</h3>'+(f'<p class="wc-s">{b}</p>' if b else '')
 def card(d,m,w,t,n,r,im,pos,href):
     return f'''<li><div class="wc-m nt"><div class="wc-i"><img src="{im}" alt="" loading="lazy" style="object-position:{pos}"><div class="wc-w">{av(n)}<p><b>{n}</b><span>{r}</span></p></div></div>{title(t)}</div>
-<div class="wc-e nt"><span class="wb-f" aria-hidden="true"><i>{d[0]}</i><i>{d[1]}</i></span><p><b><span class="vh">{int(d)} </span>{m}</b><span>{w}, 7:30 PM IST</span></p><a class="wb-b" href="{href}" aria-label="Explore Now: {t}">Explore Now</a></div><a class="wc-l" href="{href}" tabindex="-1" aria-hidden="true"></a></li>'''
+<div class="wc-e nt"><span class="wb-f" aria-hidden="true">{d}</span><p><b><span class="vh">{int(d)} </span>{m}</b><span>{w}, 7:30 PM IST</span></p><a class="wb-b" href="{href}" aria-label="Register Now: {t}">Register Now</a></div><a class="wc-l" href="{href}" tabindex="-1" aria-hidden="true"></a></li>'''
 CH=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{p}"/></svg>'
 HTML=f'''<!-- NEW: webinar carousel. Up to 3 cards sit in a row; with more, the arrows appear and it scrolls -->
 <section class="wc" aria-labelledby="wc-h"><div class="w"><div class="wc-h"><div><h2 class="h" id="wc-h">Meet our experts in <b>free live webinars</b></h2><p class="d">Pick a session and bring your questions on scholarships, admissions and life abroad.</p></div>
@@ -48,7 +48,7 @@ CSS='''/* ---------- webinar carousel: the ticket, upright and repeated --------
 .wc-w{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:11px;color:#fff}.wc-a{position:relative;box-shadow:0 0 0 2px #fff;display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#FFD9DD;color:#A81C2A;font-size:14px;font-weight:400;overflow:hidden}.wc-a img{position:absolute;left:50%;top:-11px;height:98px;width:auto;max-width:none;transform:translateX(-49%)}
 .wc-w b,.wc-e b{display:block;font-size:15px;line-height:1.3;font-weight:400;letter-spacing:-.01em}.wc-w p>span,.wc-e p>span{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--g6)}.wc-w p>span{color:#f0e8e8}
 .wc-e{--tl:11px;--tr:11px;display:flex;align-items:center;gap:12px;margin-top:-1px;padding:20px 24px 24px;border-top:2px dashed #dcd5cd;border-radius:0 0 22px 22px;background:#fff}.wc-e p{flex:1;min-width:0;white-space:nowrap}
-.wc .wb-f{gap:3px}.wc .wb-f i{width:32px;height:44px;border-radius:7px;font-size:27px}.wc .wb-b{height:46px;padding:0 17px;border-radius:9px;font-size:15px}
+.wc .wb-f{font-size:36px}.wc .wb-b{height:46px;padding:0 17px;border-radius:9px;font-size:15px}
 .wc-p{width:120px;height:3px;margin:-14px auto 0;border-radius:3px;background:#e3dad0;overflow:hidden}.wc-p i{display:block;height:100%;border-radius:3px;background:var(--ink)}@media(min-width:768px){.wc-p{display:none}}
 @media(hover:hover){.wc-t li:hover .wc-i>img{transform:scale(1.035)}}
 /* the whole card opens the session, and the button lights up to show where a click goes */
