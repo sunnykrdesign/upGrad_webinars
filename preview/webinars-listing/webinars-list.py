@@ -3,7 +3,7 @@ build-webinars-b.py uses it as the calendar page's list view. Below 1024px the c
 a sheet when a session is tapped. Hero and footer come from build-webinars-c.py, the rest from
 webinars-base.py."""
 import re,datetime
-src=open('preview/webinars-listing/build-webinars-c.py').read();C={};exec(src[:src.rindex("open('webinars-c.html'")],C);h=C['h'];B=C['B']
+src=open('preview/webinars-listing/build-webinars-c.py').read();C={};exec(src[:src.index('# ---- from here on: only webinars-c.html ----')],C);h=C['h'];B=C['B']
 W,SPK,TOPIC,COUNT,PAGE,I,SA=(B[k] for k in ('W','SPK','TOPIC','COUNT','PAGE','I','SA'))
 # In a list the second session can't share the first one's title, so it uses its own headline.
 NAME={1:'Study Abroad Without Burning a Hole in Your Pocket'}
