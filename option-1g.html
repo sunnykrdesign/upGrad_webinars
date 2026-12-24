@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Sans:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/v3.css">
 <style>
 /* v2 is built from the upGrad Tailwind theme (assets/css/v2.css). Only the font wiring lives here:
@@ -84,26 +84,23 @@ main #about h1{font-weight:600}
 .m-route[data-open="true"] .m-route-toggle>span:first-child>span:last-child{color:rgba(255,255,255,.92)}
 </style>
 <style id="hero-countdown">
-.cd{display:none;margin-top:clamp(14px,3vh,28px);width:max-content;max-width:100%}
-html[data-hero="countdown"] .cd{display:block}
-html[data-hero="countdown"] .o1 .when,html[data-hero="countdown"] #hero-facts{display:none}
-.cd-h{display:flex;align-items:center;gap:9px;margin:0;font-size:14px;line-height:1.3;color:#5f5f5f}
-.cd-t{font-weight:500;color:#141414}.cd-w{padding-left:10px;border-left:1px solid #d3cac1}
-.cd-dot{width:8px;height:8px;border-radius:50%;background:#EE2C3C;animation:cdp 2s infinite}
-@keyframes cdp{0%{box-shadow:0 0 0 0 rgba(238,44,60,.45)}70%,100%{box-shadow:0 0 0 9px rgba(238,44,60,0)}}
-/* countdown numbers */
-.cd-b{display:flex;margin-top:15px}.cd-u+.cd-u{margin-left:22px;padding-left:22px;border-left:1px solid #d8d0c8}
-.cd-u b{display:block;min-width:1.2em;font-size:34px;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#141414}
-.cd-u small{display:block;margin-top:8px;font-size:13px;line-height:1;color:#5f5f5f}
-.cd.nod [data-u="d"],.cd.live .cd-b{display:none}.cd.nod [data-u="d"]+.cd-u{margin-left:0;padding-left:0;border-left:0}
-@media(max-width:767px){.cd{width:100%;margin-top:18px}.cd-u+.cd-u{margin-left:clamp(14px,5.4vw,22px);padding-left:clamp(14px,5.4vw,22px)}}
-@media(prefers-reduced-motion:reduce){.cd-dot{animation:none}}
-/* breathing room: the intro fits two lines on desktop and never leaves one word alone; the line saved goes into the gaps */
-.ov.o1 .sub{max-width:30rem;text-wrap:balance}#about h1+p{text-wrap:balance}
-/* extra space between the timer and the button (padding, so it never collapses into the button margin) */
-.cd{padding-bottom:clamp(10px,1.8vh,16px)}
-@media(min-width:768px){.ov.o1 .sub{margin-top:clamp(12px,2.4vh,22px)}.ov.o1 .when,.ov.o1 .cd{margin-top:clamp(18px,3.9vh,36px)}.ov.o1 .cta{margin-top:clamp(18px,3.9vh,36px)}}
-@media(max-width:767px){.ov.o1 .cd{margin-top:22px}.ov.o1 .cta{margin-top:22px}}
+.cd{display:none}.cd[data-s="on"],.cd[data-s="live"]{display:block}.cd-t{margin:0;font-size:15px;font-weight:500;color:#141414}.cd-t:empty,.cd[data-s="live"] .cd-b{display:none}
+.cd-b{display:flex;gap:8px}.cd-u{display:flex;flex-direction:column;align-items:center;gap:6px}.cd-u small{font-size:11px;line-height:1;color:#5f5f5f}
+/* split-flap card */
+.cd-f{--h:34px;position:relative;display:block;width:42px;height:var(--h);border-radius:7px;perspective:260px;box-shadow:0 2px 0 #0c0c0d,0 8px 12px -8px rgba(40,20,15,.35);font-variant-numeric:tabular-nums}
+.cd-f i{position:absolute;left:0;right:0;height:50%;overflow:hidden;font-style:normal;backface-visibility:hidden}
+.cd-f b{position:absolute;left:0;right:0;height:var(--h);line-height:var(--h);text-align:center;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#f4f4f4}
+.cd-f .t,.cd-f .lf{top:0;border-radius:7px 7px 0 0;background:linear-gradient(#2b2b2e,#1b1b1d)}.cd-f .t b,.cd-f .lf b{top:0}
+.cd-f .m,.cd-f .lb{bottom:0;border-radius:0 0 7px 7px;background:linear-gradient(#1b1b1d,#2b2b2e)}.cd-f .m b,.cd-f .lb b{bottom:0}
+.cd-f .lf,.cd-f .lb{z-index:2;visibility:hidden}.cd-f .lf{transform-origin:50% 100%;box-shadow:0 -1px 0 rgba(255,255,255,.12)}.cd-f .lb{transform-origin:50% 0}
+.cd-f.flip .lf{visibility:visible;animation:cdfold .26s ease-in forwards}.cd-f.flip .lb{visibility:visible;animation:cdland .3s .26s cubic-bezier(.3,1.3,.6,1) both}
+@keyframes cdfold{to{transform:rotateX(-90deg)}}@keyframes cdland{from{transform:rotateX(90deg)}}
+.cd-f u{position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
+.cd-f u::before,.cd-f u::after{content:"";position:absolute;top:-3px;width:2px;height:6px;border-radius:2px;background:#77777b}.cd-f u::before{left:-1px}.cd-f u::after{right:-1px}
+/* breathing room: the intro fits two lines on desktop and never leaves one word alone */
+.ov.o1 .sub{max-width:30rem;text-wrap:balance}
+.ov.o1 .when,.ov.o1 .cta{margin-top:clamp(18px,3.6vh,32px)}.ov.o1 .cd{margin-top:clamp(16px,2.8vh,24px)}
+@media(max-width:767px){.ov.o1 .when,.ov.o1 .cd{margin-top:18px}.ov.o1 .cta{margin-top:24px}}
 /* date line: medium, not bold */
 .ov .hero .when b{font-weight:500!important}#hero-facts{font-weight:400}
 </style>
@@ -231,14 +228,10 @@ html[data-hero="countdown"] .o1 .when,html[data-hero="countdown"] #hero-facts{di
 .o1 .tag{border:1px solid #e7e0d8;background:#fff;color:#33343a;padding:6px 14px 6px 6px;gap:10px;font-size:12.5px;font-weight:600;box-shadow:0 1px 2px rgba(18,19,23,.04),0 10px 30px -12px rgba(18,19,23,.12)}
 .o1 .tag b{display:inline-flex;align-items:center;gap:7px;background:var(--r);color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:.1em}
 .o1 .tag b::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
-.o1 h1{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-weight:600;letter-spacing:0;line-height:.9;max-width:none;font-size:clamp(52px,15.6vw,66px)}
-.o1 h1 .k{display:block;font-size:.387em;line-height:1.378;letter-spacing:-.025em;margin-bottom:.142em;color:var(--ink)}
-.o1 h1 .k span{display:block}
-.o1 h1 em{display:block;position:relative;width:max-content;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;white-space:nowrap}
-.o1 h1 em svg{position:absolute;left:2%;bottom:-.02em;width:96%;height:.16em}
+.o1 h1{max-width:12em;font-size:clamp(29px,9.4vw,44px);font-weight:500;letter-spacing:-.025em;line-height:1.12;color:var(--ink)}.o1 h1 em{white-space:nowrap}
 .o1 .nm b,.o1 .spm b{font-weight:600}
 .o1 .nm,.o1 .when,.o1 .tag{line-height:1.2}.o1 .when span,.o1 .nm span{display:block}
-@media(min-width:768px){.o1 h1{font-size:clamp(64px,min(11.32vh,7.08vw),102px)}}
+@media(min-width:768px){.o1 h1{font-size:clamp(44px,min(6.6vh,4.1vw),58px)}}
 /* The photo, colour blocks and dot pattern stay exactly as in Option 1B; only the speaker tag is raised. */
 @media(min-width:1024px){.o1 .nm{right:auto;left:0;bottom:24.6%;box-shadow:0 10px 30px rgba(0,0,0,.12)}}
 </style>
@@ -247,9 +240,9 @@ html[data-hero="countdown"] .o1 .when,html[data-hero="countdown"] #hero-facts{di
    instead of stopping at the content width. Their left edges stay where they are. */
 @media(min-width:1024px){.o1 .b1{left:calc(22% + 100px);right:-100vw;width:auto}.o1 .b3{left:calc(60% + 100px);right:-100vw;width:auto}}
 </style>
-<div class="ov o1"><section id="about" class="hero"><div class="wrap"><div class="g"><div class="txt"><span class="tag"><b>LIVE</b><span>Free expert talk</span></span><h1><span class="k"><span>Exclusive Scholarship</span> <span>Opportunities to</span></span> <em>Study Abroad<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C70 5 180 3 297 10" fill="none" stroke="#EE2C3C" stroke-opacity=".38" stroke-width="5" stroke-linecap="round"/></svg></em></h1><p class="sub">Find out which scholarships you qualify for and how to fund your global degree — live, from an expert.</p>
+<div class="ov o1"><section id="about" class="hero"><div class="wrap"><div class="g"><div class="txt"><span class="tag"><b>LIVE</b><span>Free expert talk</span></span><h1>Exclusive Scholarship Opportunities to <em>Study Abroad</em></h1><p class="sub">Find out which scholarships you qualify for and how to fund your global degree — live, from an expert.</p>
 <div class="spm" aria-hidden="true"><span class="av"><img src="assets/img/speaker-cutout.webp" alt=""></span><div><small>Know your speaker</small><b>Dr. Meera Krishnan</b><span>Head of Scholarships &amp; Admissions, upGrad Abroad</span></div></div>
-<div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div><!-- hero-countdown --><div class="cd" role="group" aria-labelledby="cd-t"><p class="cd-h"><span class="cd-dot" aria-hidden="true"></span><span id="cd-t" class="cd-t">Starts tomorrow</span><span class="cd-w">7:30 PM IST</span></p><div class="cd-b" aria-hidden="true"><span class="cd-u" data-u="d"><b>00</b><small>Days</small></span><span class="cd-u" data-u="h"><b>00</b><small>Hours</small></span><span class="cd-u" data-u="m"><b>00</b><small>Minutes</small></span><span class="cd-u" data-u="s"><b>00</b><small>Seconds</small></span></div></div><!-- /hero-countdown -->
+<div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div><!-- hero-countdown --><div class="cd"><p class="cd-t" role="status"></p><div class="cd-b" aria-hidden="true"><span class="cd-u" data-u="d"><small>Days</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="h"><small>Hours</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="m"><small>Mins</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="s"><small>Secs</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span></div></div><!-- /hero-countdown -->
 <div class="cta"><a href="#register" data-register class="btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
 <aside id="speaker" class="art" aria-label="Know your speaker"><i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i><i class="dots"></i><img src="assets/img/speaker-cutout.webp" alt="Portrait of the speaker"><div class="nm"><small>Know your speaker</small><b>Dr. Meera Krishnan</b><span>Head of Scholarships &amp; Admissions, upGrad Abroad</span></div></aside></div></div></section>
 <style>
@@ -265,17 +258,17 @@ html[data-hero="countdown"] .o1 .when,html[data-hero="countdown"] #hero-facts{di
 /* Key Takeaways: four picture cards, title first and picture below */
 .tkc{position:relative;background:#fff;color:#17181C;padding:72px 0}
 .tkc .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
-.tkc .lb{display:block;font:600 16px/1.3 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#D3202E}
-.tkc h2{margin:12px 0 0;font:500 42px/1.12 "Plus Jakarta Sans",Figtree,sans-serif!important;letter-spacing:-.03em;color:#17181C;text-wrap:balance}
+.tkc .lb{display:block;font:600 16px/1.3 "CircularXX TT",Figtree,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#D3202E}
+.tkc h2{margin:12px 0 0;font:500 42px/1.12 "CircularXX TT",Figtree,sans-serif!important;letter-spacing:-.03em;color:#17181C;text-wrap:balance}
 .tkc .lead{margin:14px 0 0;font-size:18px;line-height:1.5;color:#605C58;text-wrap:balance}.tkc .btn{flex:none}
 .tkc ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .tkc li{container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;border-radius:24px}
 .tkc .tx{padding:28px 22px 16px}
-.tkc h3{margin:0;font:600 22px/1.2 "Plus Jakarta Sans",Figtree,sans-serif;font-size:clamp(19px,8.5cqw,25px);letter-spacing:-.026em;text-wrap:balance}
+.tkc h3{margin:0;font:600 22px/1.2 "CircularXX TT",Figtree,sans-serif;font-size:clamp(19px,8.5cqw,25px);letter-spacing:-.026em;text-wrap:balance}
 .tkc li p{margin:10px 0 0;font-size:17px;line-height:1.5;text-wrap:balance}.tkc li p span{white-space:nowrap}
 /* the picture follows the text closely and runs off the bottom edge */
 .tkc .pic{display:block;flex:none;width:268px;width:91cqw;margin:auto auto -5.5cqw}.tkc .c3 h3,.tkc .c4 h3{max-width:8.5em}
-.tkc text{font-family:"Plus Jakarta Sans",Figtree,sans-serif;font-weight:600;letter-spacing:-.01em}.tkc text.s{font-family:Figtree,sans-serif;font-weight:400;letter-spacing:0}
+.tkc text{font-family:"CircularXX TT",Figtree,sans-serif;font-weight:600;letter-spacing:-.01em}.tkc text.s{font-family:Figtree,sans-serif;font-weight:400;letter-spacing:0}
 .tkc .c1{background:linear-gradient(160deg,#FBF6F0,#F1E7DC)}.tkc .c1 p{color:#605C58}
 .tkc .c2{background:linear-gradient(160deg,#FFEDEE,#FFCDD2)}.tkc .c2 p{color:#6B3A40}
 .tkc .c3{background:linear-gradient(160deg,#2B2B2E,#17181C);color:#fff}.tkc .c3 p{color:#C9C9CC}
@@ -309,11 +302,11 @@ c.forEach(function(x){o.observe(x);x.addEventListener('pointerenter',function(e)
 <style id="who-band">
 /* Who is it for: same icon row, on a dark band so it reads apart from the white section above and the grey one below */
 .wh{background:#17181C;padding:72px 0}
-.wh div>span{font:600 16px/1.3 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:.09em;color:#FF8A95}
-.wh h2{margin-top:12px;font:500 38px/1.15 "Plus Jakarta Sans",Figtree,sans-serif!important;letter-spacing:-.03em;color:#fff}
+.wh div>span{font:600 16px/1.3 "CircularXX TT",Figtree,sans-serif;letter-spacing:.09em;color:#FF8A95}
+.wh h2{margin-top:12px;font:500 38px/1.15 "CircularXX TT",Figtree,sans-serif!important;letter-spacing:-.03em;color:#fff}
 .wh ul{margin-top:44px;gap:0}.wh li{padding:0 14px;gap:18px}.wh li+li{border-left:1px solid #33343A}
 .wh li>span:first-child{width:64px;height:64px;background:#2A2B30;color:#FF8A95}.wh li svg{width:30px;height:30px}
-.wh li b{font:600 19px/1.3 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wh li b+span{margin-top:6px;font-size:16px;line-height:1.45;color:#BDBDC2}
+.wh li b{font:600 19px/1.3 "CircularXX TT",Figtree,sans-serif;letter-spacing:-.02em;color:#fff;text-wrap:balance}.wh li b+span{margin-top:6px;font-size:16px;line-height:1.45;color:#BDBDC2}
 .wh ul+div{margin-top:44px}
 @media(min-width:768px) and (max-width:1439px){.wh li{padding:0 8px}.wh li b{font-size:18px}.wh li b+span{font-size:15.5px}}
 @media(min-width:768px) and (max-width:1279px){.wh{padding:56px 0}.wh h2{font-size:32px!important}.wh li b{font-size:16.5px}.wh li b+span{font-size:15px}}
@@ -641,18 +634,18 @@ addEventListener('pointerup',function(){if(!down)return;down=false;if(moved){t.c
 t.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
 t.addEventListener('dragstart',function(e){e.preventDefault();});})();
 </script>
-<script id="hero-countdown-js">(function(){var EV=Date.parse("2026-12-07T19:30:00+05:30"),H=36e5,R=document.documentElement,c=document.querySelector('.cd');if(!c)return;
-var ist=function(t){return Math.floor((t+5.5*H)/864e5)},mode=/[?&]view=countdown/.test(location.search)?'countdown':'auto',tm;
-function target(){var n=Date.now(),left=EV-n;return left>-H&&left<48*H?EV:(ist(n)+1)*864e5+14*H}
-var F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){F[x.dataset.u]=x.querySelector('b')});
-function put(u,v){var s=(v<10?'0':'')+v;if(F[u].textContent!==s)F[u].textContent=s}
-function tick(){var n=Date.now(),t=target(),l=Math.max(0,Math.floor((t-n)/1000)),dd=ist(t)-ist(n);
- c.classList.toggle('live',l===0);c.classList.toggle('nod',l<86400);
- c.querySelector('.cd-t').textContent=l===0?"We're live now":dd===0?'Starts today':dd===1?'Starts tomorrow':'Starts in '+dd+' days';
- put('d',Math.floor(l/86400));put('h',Math.floor(l/3600)%24);put('m',Math.floor(l/60)%60);put('s',l%60);}
-function apply(){var left=EV-Date.now(),on=mode==='countdown'||(mode==='auto'&&left>-H&&left<48*H);R.setAttribute('data-hero',on?'countdown':'date');clearInterval(tm);if(on){tick();tm=setInterval(tick,1000);}}
-addEventListener('message',function(e){if(e.source===parent&&e.data&&(e.data.hero==='countdown'||e.data.hero==='date')){mode=e.data.hero;apply();}});
-apply();})();</script>
+<script id="hero-countdown-js">(function(){var EV=Date.parse("2026-12-07T19:30:00+05:30"),H=36e5,c=document.querySelector('.cd'),lab=c.querySelector('.cd-t'),tm;
+var ist=function(t){return Math.floor((t+5.5*H)/864e5)},demo=/[?&]view=countdown/.test(location.search);
+/* review only: once the event has passed, ?view=countdown runs the timer to 7:30 PM IST three days from now */
+function target(){var n=Date.now();return demo&&EV-n<=0?(ist(n)+3)*864e5+14*H:EV}
+var calm=matchMedia('(prefers-reduced-motion:reduce)'),F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){var f=x.querySelector('.cd-f'),q=function(s){return f.querySelector(s+' b')};F[x.dataset.u]={f:f,t:q('.t'),m:q('.m'),lf:q('.lf'),lb:q('.lb'),v:null}});
+function put(u,v){var s=(v<10?'0':'')+v,o=F[u];if(o.v===s)return;var old=o.v;o.v=s;clearTimeout(o.k);o.f.classList.remove('flip');o.t.textContent=s;
+ if(old===null||calm.matches){o.m.textContent=s;return}o.m.textContent=o.lf.textContent=old;o.lb.textContent=s;void o.f.offsetWidth;o.f.classList.add('flip');o.k=setTimeout(function(){o.m.textContent=s;o.f.classList.remove('flip')},600);}
+function tick(){var left=target()-Date.now(),l=Math.max(0,Math.floor(left/1000)),s=left>0?'on':left>-H?'live':'over';c.dataset.s=s;
+ var x=s==='live'?"We're live now":'';if(lab.textContent!==x)lab.textContent=x;
+ if(s==='over'){clearInterval(tm);return}if(s==='live')return;
+ put('d',Math.floor(l/86400));put('h',Math.floor(l/3600)%24);put('m',Math.floor(l/60)%60);put('s',l%60)}
+tm=setInterval(tick,1000);tick();})();</script>
 <!-- design-switcher (review only) -->
 <style>
 #dsw{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:8px;background:#141414;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -662,7 +655,7 @@ apply();})();</script>
 #dsw .nav{display:flex;gap:4px}#dsw button{width:32px;height:32px;border-radius:8px;border:0;background:#2a2a2a;color:#fff;cursor:pointer;font-size:15px}#dsw button:hover{background:#EE2C3C}
 @media(max-width:767px){#dsw{left:8px;right:8px;bottom:12px;transition:bottom .2s;}#dsw.up{bottom:84px;justify-content:space-between}#dsw label{display:none}#dsw select{flex:1;width:0;min-width:0;max-width:none;text-overflow:ellipsis}}
 </style>
-<div id="dsw" role="region" aria-label="Design version switcher"><label for="dsw-s">Design</label><select id="dsw-s"><optgroup label="Live"><option value="index.html">Current design</option></optgroup><optgroup label="Option 1 hero + takeaways"><option value="option-1d.html">Option 1D · Photo + checklist</option><option value="option-1e.html">Option 1E · Serif headline hero</option><option value="option-1g.html" selected>Option 1G · Picture card takeaways</option></optgroup><optgroup label="After registering"><option value="thank-you-c.html?view=countdown">Thank-you C · Red band, wide ticket</option><option value="thank-you-e.html?view=countdown">Thank-you E · Speaker badge</option></optgroup><optgroup label="Webinars listing"><option value="webinars-b.html">Webinars B · Calendar</option><option value="webinars-c.html">Webinars C · With side panel</option></optgroup><optgroup label="Study Abroad page"><option value="study-abroad.html">Study Abroad A · Single ticket</option><option value="study-abroad-b.html">Study Abroad B · Webinar carousel</option></optgroup><optgroup label="Earlier iterations"><option value="iteration-1.html">Iteration 1 · First build from the PDF</option><option value="iteration-2.html">Iteration 2 · Serif-accent redesign</option><option value="iteration-3.html">Iteration 3 · Photo-led with glass hero</option><option value="iteration-4.html">Iteration 4 · Editorial full-bleed hero</option><option value="iteration-5.html">Iteration 5 · v2 on upGrad styles</option></optgroup></select><span class="nav"><button type="button" data-d="-1" aria-label="Previous design">‹</button><button type="button" data-d="1" aria-label="Next design">›</button></span></div>
+<div id="dsw" role="region" aria-label="Design version switcher"><label for="dsw-s">Design</label><select id="dsw-s"><optgroup label="Live"><option value="index.html">Current design</option></optgroup><optgroup label="Option 1 hero + takeaways"><option value="option-1d.html">Option 1D · Photo + checklist</option><option value="option-1e.html">Option 1E · Serif headline hero</option><option value="option-1g.html?view=countdown" selected>Option 1G · Picture card takeaways</option></optgroup><optgroup label="After registering"><option value="thank-you-c.html?view=countdown">Thank-you C · Red band, wide ticket</option><option value="thank-you-e.html?view=countdown">Thank-you E · Speaker badge</option></optgroup><optgroup label="Webinars listing"><option value="webinars-b.html">Webinars B · Calendar</option><option value="webinars-c.html">Webinars C · With side panel</option></optgroup><optgroup label="Study Abroad page"><option value="study-abroad.html">Study Abroad A · Single ticket</option><option value="study-abroad-b.html">Study Abroad B · Webinar carousel</option></optgroup><optgroup label="Earlier iterations"><option value="iteration-1.html">Iteration 1 · First build from the PDF</option><option value="iteration-2.html">Iteration 2 · Serif-accent redesign</option><option value="iteration-3.html">Iteration 3 · Photo-led with glass hero</option><option value="iteration-4.html">Iteration 4 · Editorial full-bleed hero</option><option value="iteration-5.html">Iteration 5 · v2 on upGrad styles</option></optgroup></select><span class="nav"><button type="button" data-d="-1" aria-label="Previous design">‹</button><button type="button" data-d="1" aria-label="Next design">›</button></span></div>
 <script>(function(){var s=document.getElementById('dsw-s'),d=document.getElementById('dsw'),m=document.getElementById('mbar');function sync(){d.classList.toggle('up',!!m&&!m.hidden)}if(m){new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['hidden']});sync();}function go(v){location.href=v+location.hash}
 s.addEventListener('change',function(){go(s.value)});
 document.querySelectorAll('#dsw button').forEach(function(b){b.addEventListener('click',function(){var i=(s.selectedIndex+ +b.dataset.d+s.options.length)%s.options.length;go(s.options[i].value)})});

@@ -1,9 +1,9 @@
 """Build the page people see after registering, in two versions to compare: thank-you-c.html (centred headline on a
 red band, one wide ticket) and thank-you-e.html (the speaker as a conference badge in the middle). Everything below the
-hero is shared. Fonts, the countdown numbers and the footer are taken from option-1g.html so the pages stay the same.
+hero is shared. Fonts, the countdown numbers and the footer are taken from option-1e.html so the pages stay the same.
 Run from the repo root: python3 preview/thank-you/build-thank-you.py"""
 import re
-SRC=open('option-1g.html').read()
+SRC=open('option-1e.html').read()
 EVENT='2026-12-07T19:30:00+05:30'
 WA='https://chat.whatsapp.com/YOUR-INVITE-CODE'   # TODO before launch: the real community invite (and rerun make-qr.py)
 SHARE='index.html'                                # TODO before launch: the public webinar page address

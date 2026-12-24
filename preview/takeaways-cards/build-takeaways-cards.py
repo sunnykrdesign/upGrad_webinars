@@ -1,7 +1,7 @@
 """Key Takeaways as four picture cards, written into option-1g.html in place.
 Run from the repo root: python3 preview/takeaways-cards/build-takeaways-cards.py"""
 PAGE='option-1g.html'
-F='"Plus Jakarta Sans",Figtree,sans-serif'
+F='"CircularXX TT",Figtree,sans-serif'
 SH='filter="url(#tkSh)"'
 
 def t(x,y,s,size,fill='#17181C',a='start'): return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{a}">{s}</text>'
