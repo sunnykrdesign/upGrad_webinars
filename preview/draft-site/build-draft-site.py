@@ -4,7 +4,8 @@ Run from the repo root: python3 preview/draft-site/build-draft-site.py"""
 import re, os
 OUT='preview/draft-site'
 GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1g.html','option-1g','Option 1G','Picture card takeaways')]),
- ('Webinar page: more speakers',[('option-1g-2-speakers.html','option-1g-2-speakers','Two speakers','Option 1G with placeholders'),('option-1g-3-speakers.html','option-1g-3-speakers','Three speakers','Option 1G with placeholders'),('speaker-image-guide.html','speaker-image-guide','Picture guide','For the marketing team')]),
+ ('Webinar page: more speakers',[('option-1g-2-speakers.html','option-1g-2-speakers','Two speakers','Option 1G with placeholders'),('option-1g-3-speakers.html','option-1g-3-speakers','Three speakers','Option 1G with placeholders')]),
+ ('Guidelines',[('speaker-image-guide.html','speaker-image-guide','Speaker picture guide','For the marketing team')]),
  ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge')]),
  ('Webinars listing',[('webinars-b.html','webinars-b','Webinars B','Calendar'),('webinars-c.html','webinars-c','Webinars C','With side panel')]),
  ('Study Abroad page',[('study-abroad.html','study-abroad','Study Abroad A','Single webinar ticket'),('study-abroad-b.html','study-abroad-b','Study Abroad B','Webinar carousel')]),
@@ -12,6 +13,9 @@ GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'
 COLLAPSED={'Earlier iterations'}
 # The designs handed to the developers, one per group. To change a pick, change the name here.
 FINAL={'Webinar page':'option-1g','After registering':'thank-you-e','Webinars listing':'webinars-c','Study Abroad page':'study-abroad-b'}
+# also shown under Final designs, with these names
+FINAL_MORE={'option-1g-2-speakers':('Webinar page, two speakers','Option 1G with placeholders'),'option-1g-3-speakers':('Webinar page, three speakers','Option 1G with placeholders'),'speaker-image-guide':('Speaker picture guide','Guidelines for the marketing team')}
+isfin=lambda gl,n:FINAL.get(gl)==n or n in FINAL_MORE
 # links between the final pages stay inside the final set
 RELINK={'href="current.html"':f'href="{FINAL["Webinar page"]}.html"','href="webinars-b.html"':f'href="{FINAL["Webinars listing"]}.html"'}
 LOCK='''<style>form :is(input,select,textarea,button)[disabled]{opacity:.55;cursor:not-allowed}</style>
@@ -35,7 +39,7 @@ for _,g in GROUPS:
     h=h.replace('href="index.html"','href="current.html"')  # index.html is the review shell here
     if name in FINAL.values() or name.startswith('option-1g-'):
       for a,b in RELINK.items(): h=h.replace(a,b)
-    if name=='speaker-image-guide': h=re.sub(r'<p class="dl">.*?</p>','',h)  # downloads do not work inside the review site
+    if name=='speaker-image-guide': h=re.sub(r'<p class="dl">.*?</p>','',h).replace('<ul class="pl">','<p class="tf">The design team shares these templates as PNG and SVG files.</p><ul class="pl">',1)  # downloads do not work inside the review site
     h=h.replace('</head>',LOCK+'</head>',1)
     open(f'{OUT}/{name}.html','w').write(h)
 import json
@@ -43,9 +47,9 @@ nav=''
 for gl,g in GROUPS:
   items=''.join(f'<button type="button" class="it" data-p="{n}"><b>{ti}</b><span>{no}</span></button>' for _,n,ti,no in g)
   nav+=f'<details class="grp"{"" if gl in COLLAPSED else " open"}><summary>{gl}<i>{len(g)}</i></summary>{items}</details>'
-fin=''.join(f'<button type="button" class="it" data-p="{n}"><b>{gl}</b><span>{ti} · {no}</span></button>' for gl,g in GROUPS for _,n,ti,no in g if FINAL.get(gl)==n)
-assert fin.count('<button')==len(FINAL)
-pages=json.dumps([{'p':n,'t':ti,'g':gl,'f':FINAL.get(gl)==n} for gl,g in GROUPS for _,n,ti,_ in g])
+fin=''.join(f'<button type="button" class="it" data-p="{n}"><b>{FINAL_MORE.get(n,(gl,))[0]}</b><span>{FINAL_MORE[n][1] if n in FINAL_MORE else f"{ti} · {no}"}</span></button>' for gl,g in GROUPS for _,n,ti,no in g if isfin(gl,n))
+assert fin.count('<button')==len(FINAL)+len(FINAL_MORE)
+pages=json.dumps([{'p':n,'t':ti,'g':gl,'f':isfin(gl,n)} for gl,g in GROUPS for _,n,ti,_ in g])
 shell=f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarship webinars – design review</title>
@@ -106,7 +110,7 @@ function store(k,x){{try{{localStorage.setItem(k,x)}}catch(e){{}}}}function load
 let fin=false;const S=()=>fin?P.filter(x=>x.f):P,tag=()=>(fin?'final-':'')+cur;
 function setUI(){{B.classList.toggle('final',fin);document.querySelectorAll('#set button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.s==='final')===fin)));store('review-set',fin?'final':'all')}}
 function route(){{const h=location.hash.slice(1);if(cur&&h===tag())return;const m=/^final(?:-(.+))?$/.exec(h);fin=h?!!m:load('review-set')==='final';show(m?m[1]:h,false)}}
-function pick(f){{if(f===fin)return;const open=B.classList.contains('nav-open'),g=P.find(x=>x.p===cur).g;fin=f;show(f?(P.find(x=>x.f&&x.g===g)||S()[0]).p:cur,true);B.classList.toggle('nav-open',open)}}
+function pick(f){{if(f===fin)return;const open=B.classList.contains('nav-open'),c=P.find(x=>x.p===cur),g=c.g;fin=f;show(f?(c.f?c:P.find(x=>x.f&&x.g===g)||S()[0]).p:cur,true);B.classList.toggle('nav-open',open)}}
 function show(n,push){{if(n==='thank-you')n='thank-you-c';if(fin&&P.some(x=>x.p===n&&!x.f))fin=false;const pg=S().find(x=>x.p===n)||S()[0];cur=pg.p;setUI();
  if(!v.src.endsWith('/'+src(cur))){{B.classList.remove('mbar','pop');v.src=src(cur)}}
  document.querySelectorAll('.it').forEach(b=>{{const on=b.dataset.p===cur;b.toggleAttribute('aria-current',on);if(on){{b.setAttribute('aria-current','page');const d=b.closest('details');if(d)d.open=true;if(b.offsetParent)b.scrollIntoView({{block:'nearest'}})}}}});
@@ -115,7 +119,7 @@ function show(n,push){{if(n==='thank-you')n='thank-you-c';if(fin&&P.some(x=>x.p=
 function step(d){{const L=S(),i=L.findIndex(x=>x.p===cur);show(L[(i+d+L.length)%L.length].p,true);}}
 const HERO=new Set(['current','option-1d','option-1e','option-1g','option-1g-2-speakers','option-1g-3-speakers']);let hero='date';
 function heroUI(){{const ok=HERO.has(cur);document.querySelectorAll('#hero button').forEach(b=>{{b.disabled=!ok;b.setAttribute('aria-pressed',String(b.dataset.h===hero))}});
- document.querySelector('#hero p').textContent=DEMO[cur]?'The timer is always on here. The event date has passed, so it counts to three days from now as a demo.':!ok?'This design has no single event to count down to.':hero==='countdown'?'Demo: counting to 7:30 PM tomorrow.':'';
+ document.querySelector('#hero p').textContent=DEMO[cur]?'The timer is always on here. The event date has passed, so it counts to three days from now as a demo.':cur==='speaker-image-guide'?'':!ok?'This design has no single event to count down to.':hero==='countdown'?'Demo: counting to 7:30 PM tomorrow.':'';
  document.getElementById('open').href=src(cur)+(ok&&hero==='countdown'?'?view=countdown':'');if(ok&&v.contentWindow)v.contentWindow.postMessage({{hero}},'*');}}
 function setHero(h){{hero=h;store('review-hero',h);heroUI();}}
 v.addEventListener('load',heroUI);
