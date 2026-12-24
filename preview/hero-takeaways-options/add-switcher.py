@@ -6,8 +6,8 @@ GROUPS=[('Live',[('index.html','Current design')]),
 ('Study Abroad page',[('study-abroad.html','Study Abroad A · Single ticket'),('study-abroad-b.html','Study Abroad B · Webinar carousel')]),
 ('Earlier iterations',[('iteration-1.html','Iteration 1 · First build from the PDF'),('iteration-2.html','Iteration 2 · Serif-accent redesign'),('iteration-3.html','Iteration 3 · Photo-led with glass hero'),('iteration-4.html','Iteration 4 · Editorial full-bleed hero'),('iteration-5.html','Iteration 5 · v2 on upGrad styles')])]
 PAGES=[x for _,g in GROUPS for x in g]
-# the event date has passed, so the review link runs the timer on these pages as a demo
-VAL={f:f+'?view=countdown' for f in ('option-1g.html','thank-you-c.html','thank-you-e.html')}
+# the event date has passed, so the review link runs the thank-you pages' timer as a demo
+VAL={f:f+'?view=countdown' for f in ('thank-you-c.html','thank-you-e.html')}
 def snippet(cur):
     opts=''.join(f'<optgroup label="{gl}">'+''.join(f'<option value="{VAL.get(f,f)}"{" selected" if f==cur else ""}>{n}</option>' for f,n in g)+'</optgroup>' for gl,g in GROUPS)
     return f'''<!-- design-switcher (review only) -->

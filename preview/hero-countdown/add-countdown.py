@@ -51,15 +51,17 @@ addEventListener('message',function(e){if(e.source===parent&&e.data&&(e.data.her
 apply();})();</script>
 '''
 
-# ---------- Option 1G (the final webinar page): the date line stays, with a small flip timer under it ----------
+# ---------- Option 1G (the final webinar page): the countdown view is a small flip timer under the date and time ----------
 FLIP_PAGE='option-1g'
 fcell=lambda u,l:(f'<span class="cd-u" data-u="{u}"><small>{l}</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i>'
  '<i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span>')
-FLIP_HTML=('<!-- hero-countdown --><div class="cd"><p class="cd-t" role="status"></p><div class="cd-b" aria-hidden="true">'
+FLIP_HTML=('<!-- hero-countdown --><div class="cd" role="group" aria-labelledby="cd-t"><p class="cd-h"><span class="cd-dot" aria-hidden="true"></span><span id="cd-t" class="cd-t">Mon, 7 Dec</span><span class="cd-w">7:30 PM IST</span></p><div class="cd-b" aria-hidden="true">'
  +fcell('d','Days')+fcell('h','Hours')+fcell('m','Mins')+fcell('s','Secs')+'</div></div><!-- /hero-countdown -->')
 FLIP_CSS='''<style id="hero-countdown">
-.cd{display:none}.cd[data-s="on"],.cd[data-s="live"]{display:block}.cd-t{margin:0;font-size:15px;font-weight:500;color:#141414}.cd-t:empty,.cd[data-s="live"] .cd-b{display:none}
-.cd-b{display:flex;gap:8px}.cd-u{display:flex;flex-direction:column;align-items:center;gap:6px}.cd-u small{font-size:11px;line-height:1;color:#5f5f5f}
+.cd{display:none}html[data-hero="countdown"] .cd{display:block}html[data-hero="countdown"] #hero-facts,.cd.live .cd-b,.cd.nod [data-u="d"]{display:none}
+.cd-h{display:flex;align-items:center;gap:9px;margin:0;font-size:16px;line-height:1.3;color:#141414}.cd-t{font-weight:500}.cd-w{padding-left:10px;border-left:1px solid #d3cac1}
+.cd-dot{width:8px;height:8px;border-radius:50%;background:#EE2C3C;animation:cdp 2s infinite}@keyframes cdp{0%{box-shadow:0 0 0 0 rgba(238,44,60,.45)}70%,100%{box-shadow:0 0 0 9px rgba(238,44,60,0)}}@media(prefers-reduced-motion:reduce){.cd-dot{animation:none}}
+.cd-b{display:flex;gap:8px;margin-top:14px}.cd-u{display:flex;flex-direction:column;align-items:center;gap:6px}.cd-u small{font-size:11px;line-height:1;color:#5f5f5f}
 /* split-flap card */
 .cd-f{--h:34px;position:relative;display:block;width:42px;height:var(--h);border-radius:7px;perspective:260px;box-shadow:0 2px 0 #0c0c0d,0 8px 12px -8px rgba(40,20,15,.35);font-variant-numeric:tabular-nums}
 .cd-f i{position:absolute;left:0;right:0;height:50%;overflow:hidden;font-style:normal;backface-visibility:hidden}
@@ -73,24 +75,25 @@ FLIP_CSS='''<style id="hero-countdown">
 .cd-f u::before,.cd-f u::after{content:"";position:absolute;top:-3px;width:2px;height:6px;border-radius:2px;background:#77777b}.cd-f u::before{left:-1px}.cd-f u::after{right:-1px}
 /* breathing room: the intro fits two lines on desktop and never leaves one word alone */
 .ov.o1 .sub{max-width:30rem;text-wrap:balance}
-.ov.o1 .when,.ov.o1 .cta{margin-top:clamp(18px,3.6vh,32px)}.ov.o1 .cd{margin-top:clamp(16px,2.8vh,24px)}
+.ov.o1 .when,.ov.o1 .cd,.ov.o1 .cta{margin-top:clamp(18px,3.9vh,36px)}
 @media(max-width:767px){.ov.o1 .when,.ov.o1 .cd{margin-top:18px}.ov.o1 .cta{margin-top:24px}}
 /* date line: medium, not bold */
 .ov .hero .when b{font-weight:500!important}#hero-facts{font-weight:400}
 </style>
 '''
-FLIP_JS='''<script id="hero-countdown-js">(function(){var EV=Date.parse("'''+EVENT+'''"),H=36e5,c=document.querySelector('.cd'),lab=c.querySelector('.cd-t'),tm;
-var ist=function(t){return Math.floor((t+5.5*H)/864e5)},demo=/[?&]view=countdown/.test(location.search);
-/* review only: once the event has passed, ?view=countdown runs the timer to 7:30 PM IST three days from now */
-function target(){var n=Date.now();return demo&&EV-n<=0?(ist(n)+3)*864e5+14*H:EV}
+FLIP_JS='''<script id="hero-countdown-js">(function(){var EV=Date.parse("'''+EVENT+'''"),H=36e5,R=document.documentElement,c=document.querySelector('.cd');if(!c)return;
+var ist=function(t){return Math.floor((t+5.5*H)/864e5)},mode=/[?&]view=countdown/.test(location.search)?'countdown':'auto',tm;
+function target(){var n=Date.now(),left=EV-n;return left>-H&&left<48*H?EV:(ist(n)+1)*864e5+14*H}
 var calm=matchMedia('(prefers-reduced-motion:reduce)'),F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){var f=x.querySelector('.cd-f'),q=function(s){return f.querySelector(s+' b')};F[x.dataset.u]={f:f,t:q('.t'),m:q('.m'),lf:q('.lf'),lb:q('.lb'),v:null}});
 function put(u,v){var s=(v<10?'0':'')+v,o=F[u];if(o.v===s)return;var old=o.v;o.v=s;clearTimeout(o.k);o.f.classList.remove('flip');o.t.textContent=s;
  if(old===null||calm.matches){o.m.textContent=s;return}o.m.textContent=o.lf.textContent=old;o.lb.textContent=s;void o.f.offsetWidth;o.f.classList.add('flip');o.k=setTimeout(function(){o.m.textContent=s;o.f.classList.remove('flip')},600);}
-function tick(){var left=target()-Date.now(),l=Math.max(0,Math.floor(left/1000)),s=left>0?'on':left>-H?'live':'over';c.dataset.s=s;
- var x=s==='live'?"We're live now":'';if(lab.textContent!==x)lab.textContent=x;
- if(s==='over'){clearInterval(tm);return}if(s==='live')return;
- put('d',Math.floor(l/86400));put('h',Math.floor(l/3600)%24);put('m',Math.floor(l/60)%60);put('s',l%60)}
-tm=setInterval(tick,1000);tick();})();</script>
+function tick(){var n=Date.now(),t=target(),l=Math.max(0,Math.floor((t-n)/1000));
+ c.classList.toggle('live',l===0);c.classList.toggle('nod',l<86400);
+ c.querySelector('.cd-t').textContent=l===0?"We're live now":'Mon, 7 Dec';
+ put('d',Math.floor(l/86400));put('h',Math.floor(l/3600)%24);put('m',Math.floor(l/60)%60);put('s',l%60);}
+function apply(){var left=EV-Date.now(),on=mode==='countdown'||(mode==='auto'&&left>-H&&left<48*H);R.setAttribute('data-hero',on?'countdown':'date');clearInterval(tm);if(on){tick();tm=setInterval(tick,1000);}}
+addEventListener('message',function(e){if(e.source===parent&&e.data&&(e.data.hero==='countdown'||e.data.hero==='date')){mode=e.data.hero;apply();}});
+apply();})();</script>
 '''
 for f in PAGES:
     html,css,js=(FLIP_HTML,FLIP_CSS,FLIP_JS) if f==FLIP_PAGE else (HTML,CSS,JS)

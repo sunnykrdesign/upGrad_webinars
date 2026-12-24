@@ -99,7 +99,7 @@ body.nav-open #nav{{transform:none}}body.nav-open #scrim{{display:block;position
 </section>
 <script>{{
 const P={pages},v=document.getElementById('view'),B=document.body,narrow=matchMedia('(max-width:899px)');
-let cur=null;const DEMO={{'option-1g':'?view=countdown','thank-you-c':'?view=countdown','thank-you-e':'?view=countdown'}},src=n=>n+'.html'+(DEMO[n]||'');
+let cur=null;const DEMO={{'thank-you-c':'?view=countdown','thank-you-e':'?view=countdown'}},src=n=>n+'.html'+(DEMO[n]||'');
 function store(k,x){{try{{localStorage.setItem(k,x)}}catch(e){{}}}}function load(k){{try{{return localStorage.getItem(k)}}catch(e){{return null}}}}
 let fin=false;const S=()=>fin?P.filter(x=>x.f):P,tag=()=>(fin?'final-':'')+cur;
 function setUI(){{B.classList.toggle('final',fin);document.querySelectorAll('#set button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.s==='final')===fin)));store('review-set',fin?'final':'all')}}
@@ -111,7 +111,7 @@ function show(n,push){{if(n==='thank-you')n='thank-you-c';if(fin&&P.some(x=>x.p=
  heroUI();document.title=pg.t+' – design review';
  if(push&&location.hash.slice(1)!==tag())location.hash=tag();if(narrow.matches)B.classList.remove('nav-open');}}
 function step(d){{const L=S(),i=L.findIndex(x=>x.p===cur);show(L[(i+d+L.length)%L.length].p,true);}}
-const HERO=new Set(['current','option-1d','option-1e']);let hero='date';
+const HERO=new Set(['current','option-1d','option-1e','option-1g']);let hero='date';
 function heroUI(){{const ok=HERO.has(cur);document.querySelectorAll('#hero button').forEach(b=>{{b.disabled=!ok;b.setAttribute('aria-pressed',String(b.dataset.h===hero))}});
  document.querySelector('#hero p').textContent=DEMO[cur]?'The timer is always on here. The event date has passed, so it counts to three days from now as a demo.':!ok?'This design has no single event to count down to.':hero==='countdown'?'Demo: counting to 7:30 PM tomorrow.':'';
  document.getElementById('open').href=src(cur)+(ok&&hero==='countdown'?'?view=countdown':'');if(ok&&v.contentWindow)v.contentWindow.postMessage({{hero}},'*');}}
