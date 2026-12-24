@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Sans:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/v3.css">
 <style>
 /* v2 is built from the upGrad Tailwind theme (assets/css/v2.css). Only the font wiring lives here:
@@ -25,8 +25,9 @@ html{scroll-behavior:smooth}
 <style id="thank-you">
 .ty{--r:#EE2C3C;--ink:#141414;--g6:#5f5f5f;color:var(--ink)}.ty *{box-sizing:border-box}:where(.ty main) :where(ul,dl,dd,p){margin:0;padding:0;list-style:none}
 .ty .wrap{max-width:1440px;margin:0 auto;padding:0 100px}
-.ty h2,.ty h3,.ty h1{font-family:"Plus Jakarta Sans",Figtree,sans-serif;text-wrap:balance}
-.ty h2{font-size:42px;line-height:1.12;letter-spacing:-.03em;margin-top:10px}
+/* one font everywhere, the design system one, as on the webinar page */
+.ty h2,.ty h3,.ty h1{font-family:"CircularXX TT",Figtree,"Noto Sans",sans-serif;text-wrap:balance}
+.ty h2{font-weight:500;font-size:42px;line-height:1.12;letter-spacing:-.03em;margin-top:10px}
 .ty .eb{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--r)}
 .ty .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:10px;font-weight:600;font-size:16px;white-space:nowrap;transition:background .2s}
 .ty :is(a,button):focus-visible{outline:2px solid var(--r);outline-offset:3px}
@@ -36,14 +37,14 @@ html{scroll-behavior:smooth}
 .ok{display:block;width:70px;height:70px;--sl:var(--r);--ck:#fff}.ok svg{display:block;width:100%;height:100%;overflow:visible}.ok .sl{fill:var(--sl)}.ok .ck{fill:none;stroke:var(--ck);stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round}
 .hero h1{margin-top:20px;font-weight:600;line-height:.9;font-size:88px}
 .hero h1 .k{display:block;font-size:.387em;line-height:1.378;letter-spacing:-.025em;margin-bottom:.142em}
-.hero h1 em{display:block;position:relative;width:max-content;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--r);white-space:nowrap}
+.hero h1 em{display:block;position:relative;width:max-content;font-style:normal;font-size:.78em;line-height:1.1;letter-spacing:-.035em;color:var(--r);white-space:nowrap}
 .hero h1 em svg{position:absolute;left:2%;bottom:-.06em;width:96%;height:.16em}
 .sub{margin-top:16px!important;font-size:17px;line-height:1.5;color:var(--g6);text-wrap:pretty}.sub b{font-weight:500;color:var(--ink)}
 /* the one thing to remember: where the Zoom link goes */
 .zl{display:flex;align-items:flex-start;gap:11px;margin-top:16px!important;font-size:19px;line-height:1.38;font-weight:600;letter-spacing:-.012em;color:var(--ink)}.zl svg{flex:none;width:24px;height:24px;margin-top:1px;color:var(--r)}.zt{width:min-content}.zt span{white-space:nowrap}
 @media(max-width:1049px){.zl{justify-content:center;text-align:left}.zt{width:auto}}@media(max-width:767px){.zl{font-size:18px}.zt{width:min-content}}
 .sp{display:block;position:absolute;left:50%;width:auto;max-width:none;transform:translateX(-49%);user-select:none}
-.who small{display:block;font-size:12px;line-height:1.3}.who b{display:block;margin-top:3px;font:600 20px/1.25 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:-.02em}.who span{display:block;margin-top:4px;font-size:13px;line-height:1.4;text-wrap:balance}
+.who small{display:block;font-size:12px;line-height:1.3}.who b{display:block;margin-top:3px;font:600 20px/1.25 "CircularXX TT",Figtree,"Noto Sans",sans-serif;letter-spacing:-.02em}.who span{display:block;margin-top:4px;font-size:13px;line-height:1.4;text-wrap:balance}
 /* ticket: the notches are cut out, so whatever is behind shows through. --s is where they sit */
 .tkw{position:relative;filter:drop-shadow(0 14px 26px rgba(40,16,12,.16))}
 .tk{border-radius:22px;overflow:hidden;background:#fff;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
@@ -92,7 +93,7 @@ html{scroll-behavior:smooth}
 .sn-b{position:absolute;left:28px;padding:12px 18px;border-radius:20px 20px 20px 6px;background:#fff;font-size:15.5px;line-height:1.45;font-weight:500;white-space:nowrap}.sn-b.a{top:34px;color:#4a4346}.sn-b.b{top:105px;left:auto;right:28px;border-radius:20px 20px 6px 20px;color:#2c2829}.sn-b.z{top:176px;background:var(--ink);color:#fff;box-shadow:0 12px 26px rgba(120,30,40,.2)}
 .sn-p{position:absolute;top:-40px;left:calc(50% - 138px);width:132px;transform:rotate(5deg);transform-origin:50% -10px}.sn-p.z{left:auto;right:calc(50% - 138px);transform:rotate(-5deg)}.sn-p s{display:block;width:16px;height:106px;margin:0 auto -9px;background:var(--ink)}.sn-p.z s{background:#fff}
 .sn-p div{position:relative;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:18px;background:#fff;box-shadow:0 14px 26px rgba(90,6,16,.25)}.sn-p.z div{background:#FFD0D5}.sn-p div::before{content:"";position:absolute;top:11px;width:32px;height:7px;border-radius:4px;background:#C71C2B}
-.sn-p div svg{width:62px;height:62px;margin-top:12px}.sn-p .sl{fill:var(--r)}.sn-p .ck{fill:none;stroke:#fff;stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round}.sn-p b{font-size:15px;line-height:1.3;font-weight:600}.sn-p em{margin:16px 8px 0 0;font:italic 400 82px/.8 "Instrument Serif",Georgia,serif;color:#D9202E}
+.sn-p div svg{width:62px;height:62px;margin-top:12px}.sn-p .sl{fill:var(--r)}.sn-p .ck{fill:none;stroke:#fff;stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round}.sn-p b{font-size:15px;line-height:1.3;font-weight:600}.sn-p em{margin:16px 8px 0 0;font:600 62px/1 "CircularXX TT",Figtree,"Noto Sans",sans-serif;letter-spacing:-.04em;color:#D9202E}
 /* smaller pictures: smaller passes, so they keep clear of the edges */
 @container (max-width:360px){.sn-p{scale:.86}.sn .sn-p s{height:142px}}@container (max-width:310px){.sn-p{scale:.76;left:calc(50% - 128px)}.sn-p.z{right:calc(50% - 128px)}.sn .sn-p s{height:158px}}
 /* each picture acts out its tip: the email drops in, the questions get typed, the friend's pass joins yours.
