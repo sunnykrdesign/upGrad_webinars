@@ -17,29 +17,30 @@ HTML=f'''<!-- register-popup --><div id="register" class="rp" hidden role="dialo
 <div class="rp-photo"><div><h2>Find the scholarship that takes you there.</h2><ul><li>{CAP}Scholarships you qualify for</li><li>{CHAT}Live Q&amp;A with an expert</li><li>{CAL}Mon, 7 Dec, 7:30 PM IST</li></ul></div></div>
 <div class="rp-panel">
 <form class="rp-step" data-s="details" data-demo novalidate><div class="rp-h"><h3 id="rp-t1">Enter your details <br>to <em>get started</em></h3></div>
-<div class="rp-fields"><div class="rp-two">{field('name','Full Name',IN('name','text','name','e.g. Sunny Sharma'),'Full Name is required')}{field('phone','Mobile Number',IN('phone','tel','tel-national','10 digits','inputmode="numeric"'),'Enter a valid number','',FLAG)}</div>
+<div class="rp-fields">{field('name','Full Name',IN('name','text','name','e.g. Sunny Sharma'),'Full Name is required')}{field('phone','Mobile Number',IN('phone','tel','tel-national','10 digits','inputmode="numeric"'),'Enter a valid number','',FLAG)}
 {field('email','Email Address',IN('email','email','email','you@example.com'),'Enter a valid email')}
 <label class="rp-wa"><input type="checkbox" name="whatsapp" checked><span>{im("check",18)}</span>Send me updates on WhatsApp</label></div><button type="submit" class="rp-btn">Get Started</button></form>
 <div class="rp-step rp-done" data-s="done" hidden><span class="rp-ok">{im("success",28)}</span><div class="rp-h"><h3 id="rp-t2" tabindex="-1">You're all set!</h3><p>Your seat is saved. We'll send the joining link to <b class="rp-to"></b> before the session.</p></div></div>
 </div></div></div><!-- /register-popup -->'''
 CSS='''<style id="register-popup">
-.rp{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,12,18,.58);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);font-family:"CircularXX TT",Figtree,"Noto Sans",sans-serif;font-weight:400;letter-spacing:-.01em;color:#0f1720}
+:root{--rp-font:"CircularXX TT",Figtree,"Noto Sans",sans-serif}
+.rp{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,12,18,.58);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);font-family:var(--rp-font);font-weight:400;letter-spacing:-.01em;color:#0f1720}
 .rp[hidden],.rp [hidden]{display:none!important}.rp *{box-sizing:border-box}.rp img{max-width:none}
-.rp-card{position:relative;display:flex;width:780px;min-height:476px;max-height:calc(100svh - 32px);padding:10px;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(5,8,25,.7)}
+.rp-card{position:relative;display:flex;width:780px;min-height:min(476px,100svh - 32px);max-height:calc(100svh - 32px);padding:10px;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(5,8,25,.7)}
 .rp-photo{position:relative;flex:0 0 320px;border-radius:24px;overflow:hidden;background:linear-gradient(rgba(20,8,8,0) 34%,rgba(20,8,8,.86) 80%),url(assets/img/hero.jpg) 51% 40%/auto 118%}
-.rp-photo>div{position:absolute;left:24px;right:20px;bottom:26px;color:#fff}.rp-photo h2{margin:0 0 16px;font:500 24px/1.25 "CircularXX TT",Figtree,sans-serif;letter-spacing:-.01em;color:#fff}.rp-photo ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rp-photo li{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:rgba(255,255,255,.94)}.rp-photo svg{width:19px;height:19px;flex:none}
+.rp-photo>div{position:absolute;left:24px;right:20px;bottom:26px;color:#fff}.rp-photo h2{margin:0 0 16px;font:500 24px/1.25 var(--rp-font);letter-spacing:-.01em;color:#fff}.rp-photo ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rp-photo li{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;color:rgba(255,255,255,.94)}.rp-photo svg{width:19px;height:19px;flex:none}
 .rp-panel{flex:1;min-width:0;padding:32px 36px 22px 40px;overflow-y:auto;scrollbar-width:none}.rp-panel::-webkit-scrollbar{display:none}
 .rp-ib{position:absolute;z-index:2;top:31px;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;transition:background .15s}.rp-ib::after{content:"";position:absolute;inset:-5px}.rp-ib:hover{background:#f3f3f3}.rp-close{right:28px}.rp .mb,.rp-logo{display:none}
-.rp-step{display:flex;flex-direction:column;justify-content:space-between;min-height:100%;gap:18px}.rp-h{display:flex;flex-direction:column;gap:10px}.rp h3{margin:0;font:400 32px/38px "CircularXX TT",Figtree,sans-serif;letter-spacing:-.01em;color:#0a0a0a;outline:0}.rp-h p{margin:0;font-size:14px;line-height:18px;color:#3d3d3d}.rp-to{font-weight:500;color:#0a0a0a;overflow-wrap:anywhere}
+.rp-step{display:flex;flex-direction:column;justify-content:space-between;min-height:100%;gap:18px}.rp-h{display:flex;flex-direction:column;gap:10px}.rp h3{margin:0;font:400 32px/38px var(--rp-font);letter-spacing:-.01em;color:#0a0a0a;outline:0}.rp-h p{margin:0;font-size:14px;line-height:18px;color:#3d3d3d}.rp-to{font-weight:500;color:#0a0a0a;overflow-wrap:anywhere}
 .rp-f{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}.rp-f>label{align-self:flex-start;font-size:14px;line-height:18px;font-weight:500;color:#1a1a1a}
 .rp-box{display:flex;align-items:center;gap:8px;width:100%;height:46px;padding:0 18px;border:1px solid #d6d6d6;border-radius:999px;background:#fff;overflow:hidden;font-size:14px;text-align:left;transition:border-color .15s}.rp-box:hover{border-color:#b5b5b5}
 .rp-box:focus-within,.rp-box:focus-visible{border-color:#0a0a0a;outline:0;box-shadow:0 0 0 3px rgba(10,10,10,.07)}
 .rp-box input{flex:1;min-width:0;width:100%;height:100%;border:0;padding:0;background:none;font:inherit;letter-spacing:inherit;color:#0f1720;outline:0;text-overflow:ellipsis}.rp-box input::placeholder{color:#767e89;opacity:1}
-.rp-box:has(.rp-cc){padding-left:0;gap:16px}.rp-cc{display:flex;align-items:center;gap:7px;height:100%;padding:0 12px 0 17px;border-right:1px solid #e3e3e3}.rp-cc b{font-weight:500}.rp-two .rp-box:has(.rp-cc){gap:12px;padding-right:12px}
+.rp-box:has(.rp-cc){padding-left:0;gap:16px}.rp-cc{display:flex;align-items:center;gap:7px;height:100%;padding:0 12px 0 17px;border-right:1px solid #e3e3e3}.rp-cc b{font-weight:500}
 .rp-f.bad .rp-box,.rp-f.bad .rp-box:focus-within{border-color:#e9293a}.rp-err{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;font-weight:500;color:#dd1f2f}.rp-f .rp-err{position:absolute;left:18px;top:72px;white-space:nowrap}.rp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;flex:none;border-radius:999px;font-weight:500;transition:box-shadow .15s}
 .rp-btn{background:linear-gradient(#EE2C3C,#DA202F) #EE2C3C;color:#fff;font-size:16px}.rp-btn:hover{background:linear-gradient(#F15663,#F15663);box-shadow:0 12px 40px rgba(190,35,48,.12)}.rp-btn:active{background:linear-gradient(#BE2330,#BE2330)}.rp-btn:disabled{background:#ededed;color:#767676;box-shadow:none;cursor:not-allowed}
 .rp :is(.rp-btn,.rp-ib):focus-visible{outline:2px solid #EE2C3C;outline-offset:2px}
-.rp-fields{display:flex;flex-direction:column;gap:19px}.rp-two{display:grid;grid-template-columns:156px 1fr;gap:12px}
+.rp-fields{display:flex;flex-direction:column;gap:18px}
 .rp h3 em{font-style:normal;color:#EE2C3C}.rp-wa{position:relative;align-self:flex-start;display:flex;align-items:center;gap:10px;font-size:14px;line-height:18px;font-weight:500;color:#6b6b6b;cursor:pointer}.rp-wa input{position:absolute;opacity:0;width:18px;height:18px;margin:0}.rp-wa span{width:18px;height:18px;flex:none;border-radius:6px;box-shadow:inset 0 0 0 1.5px #b5b5b5}.rp-wa span img{display:none}.rp-wa input:checked+span{background:#0a0a0a;box-shadow:none}.rp-wa input:checked+span img{display:block}.rp-wa input:focus-visible+span{outline:2px solid #EE2C3C;outline-offset:2px}
 .rp-done{justify-content:center;gap:20px}.rp-ok{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e8f6ee}
 @media(prefers-reduced-motion:no-preference){.rp:not([hidden]) .rp-card{animation:rpin .28s cubic-bezier(.2,.8,.3,1)}@keyframes rpin{from{opacity:0;transform:translateY(14px)}}}
@@ -48,9 +49,17 @@ CSS='''<style id="register-popup">
 .rp-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;flex:none;height:56px;padding:0 16px 0 8px;background:#fff;border-bottom:1px solid #ededed}.rp-ib{position:relative;inset:auto;width:40px;height:40px}.rp .dk{display:none}.rp .mb,.rp-logo{display:block}.rp-logo{height:22px;width:auto}
 .rp-photo{flex:none;height:132px;margin:16px 16px 0;border-radius:20px;background:linear-gradient(rgba(20,8,8,0) 20%,rgba(20,8,8,.8)),url(assets/img/hero.jpg) 50% 22%/cover}.rp-photo>div{left:18px;right:18px;bottom:16px}.rp-photo h2{font-size:20px;margin:0 0 6px;max-width:250px}.rp-photo li:not(:last-child){display:none}.rp-photo li{font-size:13px;gap:8px}.rp-photo svg{width:16px;height:16px}
 .rp-panel{flex:none;padding:20px 16px 32px;overflow:visible}.rp-step{min-height:0;gap:24px;justify-content:flex-start}.rp-h{gap:8px}.rp h3{font-size:28px;line-height:34px}.rp-h p{line-height:20px}.rp-box{height:48px;font-size:16px}.rp-box .rp-cc{font-size:14px}.rp-f .rp-err{top:74px}
-.rp-fields{gap:24px}.rp-two{grid-template-columns:1fr;gap:24px}.rp-done{padding-top:8px}}
+.rp-fields{gap:24px}.rp-done{padding-top:8px}}
 @media(min-width:820px){.rp-top{display:contents}}
+@media(min-width:820px) and (max-height:547px){.rp-close{background:#fff}} /* the form scrolls behind it */
 </style>'''
+# pages that do not load assets/css/v3.css (Study Abroad): the browser defaults it would clear, and their own font
+PLAIN='''<style id="register-popup-base">:root{--rp-font:Geist,system-ui,sans-serif}:where(.rp){line-height:1.5}:where(.rp) button{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}:where(.rp) input{color:inherit}:where(.rp) img{height:auto}</style>'''
+def strip(t):  # take the popup out of a page
+    t=re.sub(r'<!-- register-popup -->.*?<!-- /register-popup -->\n?','',t,flags=re.S);t=re.sub(r'<style id="register-popup(?:-base)?">.*?</style>\n?','',t,flags=re.S)
+    return re.sub(r'<script id="register-popup-js">.*?</script>\n?','',t,flags=re.S)
+def put(t,html,js,plain=False):  # add it to a page that has none
+    t=t.replace('</head>',CSS.replace(':root{--rp-font:"CircularXX TT",Figtree,"Noto Sans",sans-serif}\n','' if plain else ':root{--rp-font:"CircularXX TT",Figtree,"Noto Sans",sans-serif}\n')+('\n'+PLAIN if plain else '')+'\n</head>',1);k=t.rindex('</body>');return t[:k]+html+'\n'+js+'\n'+t[k:]
 JS=r'''<script id="register-popup-js">(function(){
 var M=document.getElementById('register'),card=M.querySelector('.rp-card'),$=function(s,r){return (r||M).querySelector(s)},$$=function(s,r){return [].slice.call((r||M).querySelectorAll(s))};
 var form=$('form'),done=$('.rp-done'),last=null,busy=false;
@@ -93,4 +102,5 @@ for p in PAGES:
     t=t.replace('</head>',CSS+'\n</head>',1)
     k=t.rindex('</body>'); t=t[:k]+JS+'\n'+t[k:]
     open(p,'w').write(t)
-print('popup added to',len(PAGES),'pages')
+t=open('study-abroad.html').read();open('study-abroad.html','w').write(put(strip(t),HTML,JS,True))  # its one webinar is the popup's own
+print('popup added to',len(PAGES)+1,'pages')

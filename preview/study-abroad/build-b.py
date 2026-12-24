@@ -1,8 +1,11 @@
 """Build study-abroad-b.html: the same page as study-abroad.html, with the single
-webinar ticket swapped for a carousel of ticket cards. Run from the repo root."""
+webinar ticket swapped for a carousel of ticket cards. Register Now opens the shared popup
+(preview/register-popup/add-popup.py) with that card's webinar; the rest of a card opens its page.
+Run from the repo root."""
 import re
 A=open('study-abroad.html').read()
 A=re.sub(r'<!-- design-switcher.*?<!-- /design-switcher -->\n?','',A,flags=re.S)
+Z={};src=open('preview/register-popup/add-popup.py').read();exec(src[:src.index('for p in PAGES:')],Z);A=Z['strip'](A)
 I='assets/img/study-abroad/'
 # The image slot is always 16:10. Marketing supplies the finished picture with the speaker in it:
 # swap the image, put the speaker's name in its alt text, and drop .wc-w, which stands in
@@ -22,7 +25,7 @@ def title(t):
     a,_,b=t.partition(': ');return f'<h3>{a}</h3>'+(f'<p class="wc-s">{b}</p>' if b else '')
 def card(d,m,w,t,n,r,im,pos,href):
     return f'''<li><div class="wc-m nt"><div class="wc-i"><img src="{im}" alt="" loading="lazy" style="object-position:{pos}"><div class="wc-w">{av(n)}<p><b>{n}</b><span>{r}</span></p></div></div>{title(t)}</div>
-<div class="wc-e nt"><span class="wb-f" aria-hidden="true">{d}</span><p><b><span class="vh">{int(d)} </span>{m}</b><span>{w}, 7:30 PM IST</span></p><a class="wb-b" href="{href}" aria-label="Register Now: {t}">Register Now</a></div><a class="wc-l" href="{href}" tabindex="-1" aria-hidden="true"></a></li>'''
+<div class="wc-e nt"><span class="wb-f" aria-hidden="true">{d}</span><p><b><span class="vh">{int(d)} </span>{m}</b><span>{w}, 7:30 PM IST</span></p><a class="wb-b" href="#register" data-register data-t="{t}" data-d="{w}, {int(d)} {m[:3]}, 7:30 PM IST" aria-label="Register Now: {t}">Register Now</a></div><a class="wc-l" href="{href}" tabindex="-1" aria-hidden="true"></a></li>'''
 CH=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{p}"/></svg>'
 HTML=f'''<!-- NEW: webinar carousel. Up to 3 cards sit in a row; with more, the arrows appear and it scrolls -->
 <section class="wc" aria-labelledby="wc-h"><div class="w"><div class="wc-h"><div><h2 class="h" id="wc-h">Meet our experts in <b>free live webinars</b></h2><p class="d">Pick a session and bring your questions on scholarships, admissions and life abroad.</p></div>
@@ -51,8 +54,8 @@ CSS='''/* ---------- webinar carousel: the ticket, upright and repeated --------
 .wc .wb-f{font-size:36px}.wc .wb-b{height:46px;padding:0 17px;border-radius:9px;font-size:15px}
 .wc-p{width:120px;height:3px;margin:-14px auto 0;border-radius:3px;background:#e3dad0;overflow:hidden}.wc-p i{display:block;height:100%;border-radius:3px;background:var(--ink)}@media(min-width:768px){.wc-p{display:none}}
 @media(hover:hover){.wc-t li:hover .wc-i>img{transform:scale(1.035)}}
-/* the whole card opens the session, and the button lights up to show where a click goes */
-.wc-l{position:absolute;z-index:1;inset:0;border-radius:22px}.wc-e{position:relative;z-index:2;pointer-events:none}.wc .wb-b{pointer-events:auto}@media(hover:hover){.wc-t li:hover .wb-b{background:#F15663}.wc-t li:hover .wb-b:active{background:#BE2330}}
+/* the button opens the popup, a click anywhere else on the card opens the webinar's page */
+.wc-l{position:absolute;z-index:1;inset:0;border-radius:22px}.wc-e{position:relative;z-index:2;pointer-events:none}.wc .wb-b{pointer-events:auto}
 @media(max-width:1300px){.wc-t{--pad:48px}.wc-e{gap:10px;padding:20px 20px 22px}.wc h3,.wc-s{margin-left:8px;margin-right:8px}}
 @media(max-width:1239px){.wc-t li{flex-basis:calc((100% - 40px)/2.35)}}
 @media(max-width:1099px){.wc{padding-top:60px}.wc-t{--pad:32px}}
@@ -65,4 +68,12 @@ CSS='''/* ---------- webinar carousel: the ticket, upright and repeated --------
 h,n=re.subn(r'<!-- NEW: webinar card -->.*?<!-- /NEW -->',lambda m:HTML,A,flags=re.S);assert n==1
 a='\n/* domains */';assert h.count(a)==1
 h=h.replace(a,'\n'+CSS+a.strip('\n'),1).replace('webinar card placement','webinar carousel')
+# the popup, showing the webinar whose button opened it
+pop,pjs=Z['HTML'],Z['JS']
+for x,y in [('<h2>Find the scholarship that takes you there.</h2>','<h2 id="rp-ti"></h2>'),('Scholarships you qualify for','Free expert talk'),('Mon, 7 Dec, 7:30 PM IST','<span id="rp-d"></span>')]:
+    assert pop.count(x)==1,x;pop=pop.replace(x,y)
+x="whatsapp:inp('whatsapp').checked}";assert pjs.count(x)==1;pjs=pjs.replace(x,x[:-1]+',session:M.dataset.session}')
+PICK='''<style>.rp-photo #rp-ti{text-wrap:balance}@media(max-width:819px){.rp-photo #rp-ti{max-width:none;font-size:18px}}</style>
+<script>(function(){var M=document.getElementById('register'),d=M.querySelector('.rp-done'),f=M.querySelector('form');document.querySelectorAll('.wc [data-register]').forEach(function(a){a.addEventListener('click',function(){var t=a.dataset.t;if(!d.hidden&&M.dataset.session!==t){d.hidden=true;f.hidden=false;M.querySelector('.rp-card').dataset.step='details';M.setAttribute('aria-labelledby','rp-t1')}M.dataset.session=t;document.getElementById('rp-ti').textContent=t;document.getElementById('rp-d').textContent=a.dataset.d})})})();</script>'''
+h=Z['put'](h,pop+'\n'+PICK,pjs,True)
 open('study-abroad-b.html','w').write(h);print('study-abroad-b.html',len(W),'cards')

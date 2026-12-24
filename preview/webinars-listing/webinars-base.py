@@ -162,8 +162,8 @@ html=head+f'''<style>{css}</style>
 <div class="fm"><h2 id="wv-r">Register for <em>free</em></h2><p class="yo">Choose a session and we’ll save your seat.</p>
 <form novalidate><label><span class="vh">Session</span><select name="session"><option value="">All upcoming webinars</option>{OPTS}</select></label>
 <label><span class="vh">Full name</span><input name="name" autocomplete="name" placeholder="Full name" required></label>
-<label><span class="vh">Email address</span><input name="email" type="email" autocomplete="email" placeholder="Email address" required></label>
 <label class="tel"><b>+91</b><span class="vh">Phone number</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Phone number" required></label>
+<label><span class="vh">Email address</span><input name="email" type="email" autocomplete="email" placeholder="Email address" required></label>
 <label class="wu"><input type="checkbox" name="whatsapp" checked><span><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.800 8.400 2.800 2.800 5.600-6"/></svg></span>Send me updates on WhatsApp</label>
 <button class="cta" type="submit">Register Now {ARR}</button><p class="no">Free · Live on Zoom · Expert Q&amp;A</p><p class="ms" role="status" hidden></p></form></div></section>
 
