@@ -4,6 +4,7 @@ Run from the repo root: python3 preview/draft-site/build-draft-site.py"""
 import re, os
 OUT='preview/draft-site'
 GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1g.html','option-1g','Option 1G','Picture card takeaways')]),
+ ('Webinar page: more speakers',[('option-1g-2-speakers.html','option-1g-2-speakers','Two speakers','Option 1G with placeholders'),('option-1g-3-speakers.html','option-1g-3-speakers','Three speakers','Option 1G with placeholders'),('speaker-image-guide.html','speaker-image-guide','Picture guide','For the marketing team')]),
  ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge')]),
  ('Webinars listing',[('webinars-b.html','webinars-b','Webinars B','Calendar'),('webinars-c.html','webinars-c','Webinars C','With side panel')]),
  ('Study Abroad page',[('study-abroad.html','study-abroad','Study Abroad A','Single webinar ticket'),('study-abroad-b.html','study-abroad-b','Study Abroad B','Webinar carousel')]),
@@ -32,8 +33,9 @@ for _,g in GROUPS:
     h=open(src).read()
     h=re.sub(r'<!-- design-switcher.*?<!-- /design-switcher -->\n?','',h,flags=re.S)
     h=h.replace('href="index.html"','href="current.html"')  # index.html is the review shell here
-    if name in FINAL.values():
+    if name in FINAL.values() or name.startswith('option-1g-'):
       for a,b in RELINK.items(): h=h.replace(a,b)
+    if name=='speaker-image-guide': h=re.sub(r'<p class="dl">.*?</p>','',h)  # downloads do not work inside the review site
     h=h.replace('</head>',LOCK+'</head>',1)
     open(f'{OUT}/{name}.html','w').write(h)
 import json
@@ -47,7 +49,7 @@ pages=json.dumps([{'p':n,'t':ti,'g':gl,'f':FINAL.get(gl)==n} for gl,g in GROUPS 
 shell=f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarship webinars – design review</title>
-<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, two versions of the thank-you page shown after registering, two versions of the upcoming-webinars listing page, a rough Study Abroad page with a webinar card placed in it, and earlier iterations. A toggle switches between all design explorations and the final designs for developers. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
+<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, versions of the webinar page for two and three speakers with a picture guide for the marketing team, two versions of the thank-you page shown after registering, two versions of the upcoming-webinars listing page, a rough Study Abroad page with a webinar card placed in it, and earlier iterations. A toggle switches between all design explorations and the final designs for developers. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
 <style>
 *{{box-sizing:border-box}}html,body{{margin:0;height:100%}}
 body{{display:grid;grid-template-columns:272px minmax(0,1fr);height:100dvh;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#141414;background:#E9E9EC}}
@@ -111,7 +113,7 @@ function show(n,push){{if(n==='thank-you')n='thank-you-c';if(fin&&P.some(x=>x.p=
  heroUI();document.title=pg.t+' – design review';
  if(push&&location.hash.slice(1)!==tag())location.hash=tag();if(narrow.matches)B.classList.remove('nav-open');}}
 function step(d){{const L=S(),i=L.findIndex(x=>x.p===cur);show(L[(i+d+L.length)%L.length].p,true);}}
-const HERO=new Set(['current','option-1d','option-1e','option-1g']);let hero='date';
+const HERO=new Set(['current','option-1d','option-1e','option-1g','option-1g-2-speakers','option-1g-3-speakers']);let hero='date';
 function heroUI(){{const ok=HERO.has(cur);document.querySelectorAll('#hero button').forEach(b=>{{b.disabled=!ok;b.setAttribute('aria-pressed',String(b.dataset.h===hero))}});
  document.querySelector('#hero p').textContent=DEMO[cur]?'The timer is always on here. The event date has passed, so it counts to three days from now as a demo.':!ok?'This design has no single event to count down to.':hero==='countdown'?'Demo: counting to 7:30 PM tomorrow.':'';
  document.getElementById('open').href=src(cur)+(ok&&hero==='countdown'?'?view=countdown':'');if(ok&&v.contentWindow)v.contentWindow.postMessage({{hero}},'*');}}
