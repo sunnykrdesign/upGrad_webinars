@@ -35,6 +35,9 @@ CSS='''
 .hero h1 em{display:block;position:relative;width:max-content;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--r);white-space:nowrap}
 .hero h1 em svg{position:absolute;left:2%;bottom:-.06em;width:96%;height:.16em}
 .sub{margin-top:16px!important;font-size:17px;line-height:1.5;color:var(--g6);text-wrap:pretty}.sub b{font-weight:500;color:var(--ink)}
+/* the one thing to remember: where the Zoom link goes */
+.zl{display:flex;align-items:flex-start;gap:11px;margin-top:16px!important;font-size:19px;line-height:1.38;font-weight:600;letter-spacing:-.012em;color:var(--ink)}.zl svg{flex:none;width:24px;height:24px;margin-top:1px;color:var(--r)}.zt{width:min-content}.zt span{white-space:nowrap}
+@media(max-width:1049px){.zl{justify-content:center;text-align:left}.zt{width:auto}}@media(max-width:767px){.zl{font-size:18px}.zt{width:min-content}}
 .sp{display:block;position:absolute;left:50%;width:auto;max-width:none;transform:translateX(-49%);user-select:none}
 .who small{display:block;font-size:12px;line-height:1.3}.who b{display:block;margin-top:3px;font:600 20px/1.25 "Plus Jakarta Sans",Figtree,sans-serif;letter-spacing:-.02em}.who span{display:block;margin-top:4px;font-size:13px;line-height:1.4;text-wrap:balance}
 /* ticket: the notches are cut out, so whatever is behind shows through. --s is where they sit */
@@ -149,7 +152,7 @@ NAME,ROLE='Dr. Meera Krishnan','Head of Scholarships &amp; Admissions, upGrad Ab
 IMG=f'<img class="sp" src="assets/img/speaker-cutout.webp" width="640" height="897" alt="{NAME}">'
 WHO=f'<div class="who"><small>Your speaker</small><b>{NAME}</b><span>{ROLE}</span></div>'
 STROKE=lambda c,o:f'<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C70 5 180 3 297 10" fill="none" stroke="{c}" stroke-opacity="{o}" stroke-width="5" stroke-linecap="round"/></svg>'
-TXT=lambda s:f'<div class="txt"><span class="ok">{SEAL}</span><h1><span class="k">Thanks for registering.</span> <em>You’re in!{s}</em></h1>\n<p class="sub">Your seat for <b>Exclusive Scholarship Opportunities to Study Abroad</b> is confirmed. The Zoom link is on its way to your registered email.</p></div>'
+TXT=lambda s:f'<div class="txt"><span class="ok">{SEAL}</span><h1><span class="k">Thanks for registering.</span> <em>You’re in!{s}</em></h1>\n<p class="sub">Your seat for <b>Exclusive Scholarship Opportunities to Study Abroad</b> is confirmed.</p>\n<p class="zl">{sv(MAIL,1.9)}<span class="zt"><span>The Zoom link is on its way</span> <span>to your registered email.</span></span></p></div>'
 HEAD='<p class="eb">Free expert talk · Live on Zoom</p><h2>Exclusive Scholarship Opportunities to Study Abroad</h2>'
 FX='<dl class="fx"><div><dt>Date</dt><dd>Mon, 7 Dec</dd></div><div><dt>Time</dt><dd>7:30 PM IST</dd></div><div><dt>Seat</dt><dd class="y">Confirmed</dd></div><div><dt>Ticket</dt><dd>Free pass</dd></div></dl>'
 CD=f'<div class="cd" data-s="on"><p>Event starts in</p><span class="sr" id="cd-sr"></span><div class="cd-b" aria-hidden="true">{cell("d","Days")}{cell("h","Hours")}{cell("m","Mins")}{cell("s","Secs")}</div></div>'
@@ -157,7 +160,7 @@ C_CSS='''
 /* version C: centred headline on a red band, one wide ticket across its edge */
 .hero .g{display:flex;flex-direction:column;align-items:center;padding:clamp(22px,4.2vh,34px) 0 clamp(48px,7.5vh,68px)}
 .txt{position:relative;z-index:1;text-align:center;color:#fff}.ok{margin:0 auto;--sl:#fff;--ck:#D9202E}
-.hero h1{margin-top:18px;font-size:clamp(80px,10.4vh,92px)}.hero h1 em{margin:0 auto;color:#fff}.sub{max-width:560px;margin-left:auto!important;margin-right:auto!important;color:#fff}.sub b{color:#fff}
+.hero h1{margin-top:18px;font-size:clamp(80px,10.4vh,92px)}.hero h1 em{margin:0 auto;color:#fff}.sub{max-width:640px;margin-left:auto!important;margin-right:auto!important;color:#fff}.sub b{color:#fff}.zl{justify-content:center;color:#fff}.zl svg{color:#fff}@media(min-width:768px){.zt{width:auto}}
 .wide{--x:79px;--w:290px;--e:0px;--up:92px;position:relative;z-index:0;width:100%;margin-top:52px}
 .band{position:absolute;z-index:-1;left:-100vw;right:-100vw;top:-640px;height:calc(640px + var(--x));background:linear-gradient(to top,#CF1D2C,#DF2433 440px)}
 .hd{position:absolute;z-index:1;top:34px;width:128px;height:128px;background-image:radial-gradient(rgba(255,255,255,.5) 2px,transparent 2.5px);background-size:16px 16px}.hd.l{left:0}.hd.r{right:0}
