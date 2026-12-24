@@ -99,8 +99,8 @@ main #about h1{font-weight:600}
 @keyframes cdfold{to{transform:rotateX(-90deg)}}@keyframes cdland{from{transform:rotateX(90deg)}}
 .cd-f u{position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
 .cd-f u::before,.cd-f u::after{content:"";position:absolute;top:-3px;width:2px;height:6px;border-radius:2px;background:#77777b}.cd-f u::before{left:-1px}.cd-f u::after{right:-1px}
-/* breathing room: the intro fits two lines on desktop and never leaves one word alone */
-.ov.o1 .sub{max-width:30rem;text-wrap:balance}
+/* the intro is four compact, even lines */
+.ov.o1 .sub{max-width:26em;font-size:16px;line-height:1.5;text-wrap:balance}@media(max-width:767px){.ov.o1 .sub{max-width:27em;font-size:clamp(13.5px,3.85vw,15px);line-height:1.45}}
 .ov.o1 .when,.ov.o1 .cd,.ov.o1 .cta{margin-top:clamp(18px,3.9vh,36px)}
 @media(max-width:767px){.ov.o1 .when,.ov.o1 .cd{margin-top:18px}.ov.o1 .cta{margin-top:24px}}
 /* date line: medium, not bold */
@@ -242,7 +242,7 @@ main #about h1{font-weight:600}
    instead of stopping at the content width. Their left edges stay where they are. */
 @media(min-width:1024px){.o1 .b1{left:calc(22% + 100px);right:-100vw;width:auto}.o1 .b3{left:calc(60% + 100px);right:-100vw;width:auto}}
 </style>
-<div class="ov o1"><section id="about" class="hero"><div class="wrap"><div class="g"><div class="txt"><span class="tag"><b>LIVE</b><span>Free expert talk</span></span><h1>Exclusive Scholarship Opportunities to <em>Study Abroad</em></h1><p class="sub">Find out which scholarships you qualify for and how to fund your global degree — live, from an expert.</p>
+<div class="ov o1"><section id="about" class="hero"><div class="wrap"><div class="g"><div class="txt"><span class="tag"><b>LIVE</b><span>Free expert talk</span></span><h1>Exclusive Scholarship Opportunities to <em>Study Abroad</em></h1><p class="sub">Find out which scholarships you qualify for, how to write a winning application, and how to combine scholarships and loans to fund your global degree. Join live and ask an expert your questions.</p>
 <div class="spm" aria-hidden="true"><span class="av"><img src="assets/img/speaker-cutout.webp" alt=""></span><div><small>Know your speaker</small><b>Dr. Meera Krishnan</b><span>Head of Scholarships &amp; Admissions, upGrad Abroad</span></div></div>
 <div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div><!-- hero-countdown --><div class="cd" role="group" aria-labelledby="cd-t"><p class="cd-h"><span class="cd-dot" aria-hidden="true"></span><span id="cd-t" class="cd-t">Mon, 7 Dec</span><span class="cd-w">7:30 PM IST</span></p><div class="cd-b" aria-hidden="true"><span class="cd-u" data-u="d"><small>Days</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="h"><small>Hours</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="m"><small>Mins</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="s"><small>Secs</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span></div></div><!-- /hero-countdown -->
 <div class="cta"><a href="#register" data-register class="btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>

@@ -73,8 +73,8 @@ FLIP_CSS='''<style id="hero-countdown">
 @keyframes cdfold{to{transform:rotateX(-90deg)}}@keyframes cdland{from{transform:rotateX(90deg)}}
 .cd-f u{position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
 .cd-f u::before,.cd-f u::after{content:"";position:absolute;top:-3px;width:2px;height:6px;border-radius:2px;background:#77777b}.cd-f u::before{left:-1px}.cd-f u::after{right:-1px}
-/* breathing room: the intro fits two lines on desktop and never leaves one word alone */
-.ov.o1 .sub{max-width:30rem;text-wrap:balance}
+/* the intro is four compact, even lines */
+.ov.o1 .sub{max-width:26em;font-size:16px;line-height:1.5;text-wrap:balance}@media(max-width:767px){.ov.o1 .sub{max-width:27em;font-size:clamp(13.5px,3.85vw,15px);line-height:1.45}}
 .ov.o1 .when,.ov.o1 .cd,.ov.o1 .cta{margin-top:clamp(18px,3.9vh,36px)}
 @media(max-width:767px){.ov.o1 .when,.ov.o1 .cd{margin-top:18px}.ov.o1 .cta{margin-top:24px}}
 /* date line: medium, not bold */
