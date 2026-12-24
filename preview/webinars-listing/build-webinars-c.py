@@ -1,7 +1,7 @@
 """Build webinars-c.html: the red-hero card design in the side-panel layout.
 The hero is a carousel of three slides (edit SLIDES below) with a light strip of numbers under it.
-Wide cards run down the left; learner video and form share one panel on the right that stays in view
-while the list scrolls; the footer runs edge to edge. Everything else (sessions, photos, behaviour)
+Wide cards run down the left; numbers, learner video and form share one panel on the right that
+stays in view while the list scrolls; the footer runs edge to edge. Everything else (sessions, photos, behaviour)
 comes from webinars-base.py, so edit it there.
 The part above the "only webinars-c.html" line is also what the calendar page (webinars-list.py)
 starts from: one still hero, and the numbers in the panel.
@@ -57,19 +57,12 @@ fo=cut('<footer class="fo">','</footer>');soc=re.search(r'<ul role="list">.*?</u
 <footer class="fb"><div class="w"><div class="to"><div>{B['LOGO'].replace('alt=""','alt="upGrad"')}<h2>Let’s <em>stay connected</em></h2><p>New webinar dates, student stories and study abroad tips, every week.</p></div>{soc}</div><div class="en"><span>Upcoming Study Abroad Webinars</span><span>Free · Live on Zoom · Expert Q&amp;A</span></div></div></footer>
 ''');r("q('.fo')","q('.fb')")
 # ---- from here on: only webinars-c.html ----
-# the numbers move out of the panel, into the light strip under the hero
-r(cut('<div class="nu">','</dl></div>')+'\n','');r('aria-label="About upGrad Abroad and registration"','aria-label="Registration"')
-h=re.sub(r'\.nu [a-z ]+\{[^}]*\}|\.nu\{[^}]*\}','',h).replace('.sd .fm,.nu,.lv{','.sd .fm,.lv{');assert '.nu' not in h
-r('calc(100vh - 742px)','calc(100vh - 560px)')
 # styles
-i=h.index('@media(min-width:640px) and (max-width:1079px){.sd{display:grid');j=h.index('\n',i)
-h=h[:i]+'@media(min-width:640px) and (max-width:1079px){.lv{padding:22px 32px}.sd .fm{padding:28px 32px 30px}.sd .fm form{grid-template-columns:1fr 1fr;gap:12px}.sd .fm :is(.wu,.cta,.no,.ms){grid-column:1/-1}}'+h[j:]
 r('.lp{right:auto;width:auto;max-width:600px;margin-top:30px}','.lp{right:auto;width:auto;max-width:600px;margin:auto auto 0;padding-top:30px}');r('.lp{padding:0 14px;margin-top:26px}.hb .wa{height:200px}','.lp{padding:26px 14px 0}.hb .wa{height:200px}')
 r('</style>\n</head>','''/* ---- hero carousel: a row that scrolls sideways and stops on each slide ---- */
 .hc{position:relative;margin-top:24px}.ht{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;overscroll-behavior-x:contain}.ht::-webkit-scrollbar{display:none}
 .hb{flex:0 0 100%;min-width:0;margin:0;border-radius:0;scroll-snap-align:start;scroll-snap-stop:always}.hb .tx{padding:50px 0 96px 56px}
 .hb .hh{margin-top:22px;font-weight:500}.hb .hh em{color:inherit}.wv :is(h1,h2,h3),.hl b{font-weight:500}
-.ha{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;border:1px solid #E9E1D8;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 18px -6px rgba(80,55,35,.28);cursor:pointer;transition:background .15s,color .15s}.ha:hover{background:var(--ink);color:#fff}.ha svg{width:20px;height:20px}.ha.pv{left:-24px}.ha.pv svg{transform:rotate(180deg)}.ha.nx{right:-24px}
 .hd{position:absolute;z-index:3;left:48px;bottom:28px;display:flex;align-items:center;color:#fff;transition:color .3s}.hd button{display:grid;place-items:center;height:32px;min-width:26px;padding:0 6px;border:0;background:none;color:inherit;cursor:pointer}.hd i{display:block;width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.45;transition:width .25s,opacity .25s}.hd button:hover i{opacity:.8}.hd [aria-current] i{width:30px;opacity:1}.hd .pz{width:28px;margin-left:4px;padding:0}.hd svg{width:15px;height:15px}.hd .pz .go,.hd .pz.off .st{display:none}.hd .pz.off .go{display:block}
 .hc :is(.hd,.hb) :focus-visible{outline-color:currentColor}
 /* slide 2: the next session and its speaker */
@@ -78,13 +71,14 @@ r('</style>\n</head>','''/* ---- hero carousel: a row that scrolls sideways and 
 .sk p{position:absolute;left:-36px;bottom:44px;margin:0;padding:13px 18px 14px;border-left:4px solid var(--r);background:#fff;box-shadow:0 10px 26px -10px rgba(120,40,50,.3);font-size:14px;line-height:1.35;color:var(--g)}.sk b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
 /* slide 3: a photo with the text on its dark side */
 .s3{background:#17181C}.cp{position:absolute;inset:0 0 0 30%;background:url(assets/img/campus.jpg) 60% 62%/cover}.cp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17181C 0,rgba(23,24,28,.8) 12%,rgba(23,24,28,.28) 36%,rgba(23,24,28,0) 62%)}
-/* the light strip */
-.nm{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 0;padding:24px 0;border-radius:20px;background:#F9F5F0}.nm div{padding:2px 20px 2px 56px;border-left:1px solid #E6DCD1}.nm div:first-child{border:0}.nm dt{font-size:30px;line-height:1.15;font-weight:500;letter-spacing:-.025em;white-space:nowrap}.nm dd{margin:4px 0 0;font-size:15px;line-height:1.35;color:var(--g)}
-@media(max-width:1239px){.hb .tx{padding-left:44px}.hd{left:36px}.sk{right:24px;width:420px}.sk::before{width:420px;height:420px}.sk img{width:360px}.nm div{padding-left:36px}.nm dt{font-size:27px}}
-@media(max-width:1023px){.hb{display:flex;flex-direction:column}.hb .tx{width:auto;max-width:560px;padding:40px 36px 0}.hd{left:auto;right:30px;top:39px;bottom:auto}.sk{position:relative;right:auto;width:420px;height:380px;margin:auto auto 0}.sk p{left:-60px;bottom:32px}.sk img{width:330px;bottom:-70px}.sk::before{bottom:-150px}.cp{inset:34% 0 0}.cp::after{background:linear-gradient(180deg,#17181C 0,rgba(23,24,28,.55) 34%,rgba(23,24,28,0) 75%)}.nm{grid-template-columns:1fr 1fr 1fr 1.3fr}.nm div{padding:2px 10px 2px 24px}.nm dt{font-size:25px}.nm dd{font-size:14px}}
-@media(max-width:767px){.hc{margin-top:16px}.ht{border-radius:22px}.ha{display:none}.hb .tx{padding:26px 20px 0}.hb .hh{margin-top:18px}.hd{right:14px;top:24px}.sk{width:100%;height:290px;margin-top:auto;overflow:hidden}.sk::before{left:50%;right:auto;width:330px;height:330px;margin-left:-165px;bottom:-120px}.sk img{width:262px;bottom:-62px}.sk p{left:20px;bottom:18px;padding:10px 14px 11px;font-size:13px}.sk b{font-size:15px}.cp{inset:auto 0 0;height:330px;background-position:22% 100%}
-.nm{grid-template-columns:1fr 1fr;gap:18px 0;margin-top:12px;padding:20px 0;border-radius:18px}.nm div{padding:0 10px 0 20px}.nm div:nth-child(odd){border:0}.nm dt{font-size:24px}}
-@media(max-width:359px){.hd{right:8px}.hd button{min-width:24px;padding:0 4px}.hd i{width:7px;height:7px}.hd [aria-current] i{width:16px}.hd .pz{width:24px;margin-left:0}}
+/* the light strip: one slim line */
+.nm{display:flex;margin:12px 0 0;padding:15px 0;border-radius:14px;background:#F9F5F0}.nm div{flex:1 1 auto;display:flex;align-items:baseline;justify-content:center;gap:9px}.nm div+div{position:relative}.nm div+div::before{content:"";position:absolute;left:0;top:50%;width:1px;height:20px;margin-top:-10px;background:#E1D6CA}.nm dt{font-size:21px;line-height:1.25;font-weight:500;letter-spacing:-.022em;white-space:nowrap}.nm dd{margin:0;font-size:15px;line-height:1.3;color:var(--g);white-space:nowrap}
+.hc~.ls{padding-top:60px}
+@media(max-width:1239px){.hb .tx{padding-left:44px}.hd{left:36px}.sk{right:24px;width:420px}.sk::before{width:420px;height:420px}.sk img{width:360px}.nm{padding:14px 0}.nm div{gap:7px}.nm dt{font-size:19px}.nm dd{font-size:14px}}
+@media(max-width:1023px){.hb{display:flex;flex-direction:column}.hb .tx{width:auto;max-width:560px;padding:40px 36px 0}.hd{left:auto;right:30px;top:39px;bottom:auto}.sk{position:relative;right:auto;width:420px;height:380px;margin:auto auto 0}.sk p{left:-60px;bottom:32px}.sk img{width:330px;bottom:-70px}.sk::before{bottom:-150px}.cp{inset:34% 0 0}.cp::after{background:linear-gradient(180deg,#17181C 0,rgba(23,24,28,.55) 34%,rgba(23,24,28,0) 75%)}.nm{display:grid;grid-template-columns:repeat(4,1fr);padding:13px 6px}.nm div{flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;text-align:center}.nm div+div::before{height:28px;margin-top:-14px}.nm dd{font-size:13.5px}}
+@media(max-width:767px){.hc{margin-top:16px}.ht{border-radius:22px}.hb .tx{padding:26px 20px 0}.hb .hh{margin-top:18px}.hd{right:14px;top:24px}.sk{width:100%;height:290px;margin-top:auto;overflow:hidden}.sk::before{left:50%;right:auto;width:330px;height:330px;margin-left:-165px;bottom:-120px}.sk img{width:262px;bottom:-62px}.sk p{left:20px;bottom:18px;padding:10px 14px 11px;font-size:13px}.sk b{font-size:15px}.cp{inset:auto 0 0;height:330px;background-position:22% 100%}
+.hc~.ls{padding-top:44px}.nm{margin-top:10px;padding:12px 2px 13px;border-radius:14px}.nm div+div::before{height:34px;margin-top:-17px}.nm dt{font-size:17px}.nm dd{font-size:12px;line-height:1.25;letter-spacing:-.01em;white-space:normal;max-width:6.2em}}
+@media(max-width:359px){.hd{right:8px}.hd button{min-width:24px;padding:0 4px}.hd i{width:7px;height:7px}.hd [aria-current] i{width:16px}.hd .pz{width:24px;margin-left:0}.nm{grid-template-columns:repeat(4,auto);justify-content:space-evenly;padding:12px 0 13px}.nm div+div::before{display:none}.nm dt{font-size:16px}}
 '''+'</style>\n</head>')
 # three slides: (style, tag, small line, big line, text, facts, link, session number, picture as "behind@in front")
 wave=cut('<svg class="wa"','</svg>');lp=cut('<div class="lp">','</div>')
@@ -96,10 +90,9 @@ def slide(k,s):
     return f'''<div class="hb {c}" role="group" aria-roledescription="slide" aria-label="{k+1} of {len(SLIDES)}">{back}<div class="tx"><span class="tg">{B['SPARK']}{tag}</span>
 <{H} class="hh"><span>{a}</span> <em>{b}</em></{H[:2]}><p class="su">{su}</p>
 <div class="ac"><a class="cta" href="{href}"{f' data-i="{n}"' if n else ''}>Register Now {B['ARR']}</a><span>{fa}</span></div></div>{front}</div>'''
-AR=B['ARR'].replace(' class="ar"','')
 r(cut('<section class="hb"','</section>'),f'''<section class="hc" aria-roledescription="carousel" aria-label="Featured webinars"><div class="ht">
 {chr(10).join(slide(k,s) for k,s in enumerate(SLIDES))}
-</div><button type="button" class="ha pv" aria-label="Previous slide">{AR}</button><button type="button" class="ha nx" aria-label="Next slide">{AR}</button>
+</div>
 <div class="hd">{''.join(f'<button type="button" aria-label="Slide {k+1}"><i></i></button>' for k in range(len(SLIDES)))}<button type="button" class="pz" aria-label="Pause the slides"><svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 2.500v11l9-5.500z" fill="currentColor"/></svg></button></div></section>
 <dl class="nm" aria-label="upGrad Abroad in numbers">{nums}</dl>''')
 h=h.replace('.hb h1','.hb .hh')
@@ -113,7 +106,7 @@ function to(i){i=(i+sl.length)%sl.length;ht.scrollTo({left:i*ht.clientWidth,beha
 function stop(){clearInterval(tm);tm=0;pz.classList.add('off');pz.setAttribute('aria-label','Play the slides')}
 function play(n){left=n;clearInterval(tm);pz.classList.remove('off');pz.setAttribute('aria-label','Pause the slides');tm=setInterval(function(){if(over||!inview||document.hidden)return;to(cur+1);if(--left<=0)stop()},6000)}
 ht.addEventListener('scroll',function(){var i=Math.round(ht.scrollLeft/ht.clientWidth);if(i!==cur&&sl[i])mark(i)},{passive:true});addEventListener('resize',function(){ht.scrollTo({left:cur*ht.clientWidth,behavior:'auto'})});
-q('.pv').addEventListener('click',function(){stop();to(cur-1)});q('.nx').addEventListener('click',function(){stop();to(cur+1)});dt.forEach(function(d,k){d.addEventListener('click',function(){stop();to(k)})});
+dt.forEach(function(d,k){d.addEventListener('click',function(){stop();to(k)})});
 pz.addEventListener('click',function(){if(tm)stop();else{to(cur+1);play(Infinity)}});['touchstart','wheel'].forEach(function(x){ht.addEventListener(x,function(e){if(x==='touchstart'||Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true})});
 hc.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();stop();to(cur+d)}});hc.addEventListener('focusin',function(e){if(e.target!==pz&&e.target.matches(':focus-visible'))stop()});
 hc.addEventListener('mouseenter',function(){over=true});hc.addEventListener('mouseleave',function(){over=false});if('IntersectionObserver' in window)new IntersectionObserver(function(l){inview=l[0].isIntersecting},{threshold:.4}).observe(hc);
