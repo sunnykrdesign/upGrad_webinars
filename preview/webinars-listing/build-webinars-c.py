@@ -1,7 +1,8 @@
 """Build webinars-c.html: the red-hero card design in the side-panel layout.
 The hero is a carousel of three slides (edit SLIDES below) with a light strip of numbers under it.
-Wide cards run down the left; numbers, learner video and form share one panel on the right that
-stays in view while the list scrolls; the footer runs edge to edge. Everything else (sessions, photos, behaviour)
+Wide cards run down the left; numbers, what to expect and the learner video share one panel on the
+right that stays in view while the list scrolls; the footer runs edge to edge. Every Register Now
+opens the webinar pages' own popup (preview/register-popup/add-popup.py), filled in with the session. Everything else (sessions, photos, behaviour)
 comes from webinars-base.py, so edit it there.
 The part above the "only webinars-c.html" line is also what the calendar page (webinars-list.py)
 starts from: one still hero, and the numbers in the panel.
@@ -80,16 +81,16 @@ r('</style>\n</head>','''/* ---- hero carousel: a row that scrolls sideways and 
 .hc~.ls{padding-top:44px}.nm{margin-top:10px;padding:12px 2px 13px;border-radius:14px}.nm div+div::before{height:34px;margin-top:-17px}.nm dt{font-size:17px}.nm dd{font-size:12px;line-height:1.25;letter-spacing:-.01em;white-space:normal;max-width:6.2em}}
 @media(max-width:359px){.hd{right:8px}.hd button{min-width:24px;padding:0 4px}.hd i{width:7px;height:7px}.hd [aria-current] i{width:16px}.hd .pz{width:24px;margin-left:0}.nm{grid-template-columns:repeat(4,auto);justify-content:space-evenly;padding:12px 0 13px}.nm div+div::before{display:none}.nm dt{font-size:16px}}
 '''+'</style>\n</head>')
-# three slides: (style, tag, small line, big line, text, facts, link, session number, picture as "behind@in front")
+# three slides: (style, tag, small line, big line, text, facts, session number (0 = visitor chooses), picture as "behind@in front")
 wave=cut('<svg class="wa"','</svg>');lp=cut('<div class="lp">','</div>')
-SLIDES=[('s1','Upcoming webinars','Your study abroad questions,','answered live by experts','Free sessions on scholarships, admissions, visas and funding. Join the 20K+ learners who started their journey here.','Free · Live on Zoom · Expert Q&amp;A','#register',0,wave+'@'+lp),
- ('s2','Free Expert Talk','Exclusive scholarships:','How to save 60% abroad','Find out which scholarships you qualify for, how to apply, and how to fund the rest.','Mon, 7 Dec · 7:30 PM IST',B['PAGE'][0],0,'@<div class="sk"><img src="assets/img/speaker-cutout.webp" width="640" height="897" alt=""><p><b>Dr. Meera Krishnan</b>Head of Scholarships &amp; Admissions</p></div>'),
- ('s3','Free Expert Talk','2027 intakes:','Apply before it’s too late','See which top 100 universities are open for 2027, and what to get ready first.','Sat, 12 Dec · 7:30 PM IST','#register',4,'<div class="cp"></div>@')]
+SLIDES=[('s1','Upcoming webinars','Your study abroad questions,','answered live by experts','Free sessions on scholarships, admissions, visas and funding. Join the 20K+ learners who started their journey here.','Free · Live on Zoom · Expert Q&amp;A',0,wave+'@'+lp),
+ ('s2','Free Expert Talk','Exclusive scholarships:','How to save 60% abroad','Find out which scholarships you qualify for, how to apply, and how to fund the rest.','Mon, 7 Dec · 7:30 PM IST',1,'@<div class="sk"><img src="assets/img/speaker-cutout.webp" width="640" height="897" alt=""><p><b>Dr. Meera Krishnan</b>Head of Scholarships &amp; Admissions</p></div>'),
+ ('s3','Free Expert Talk','2027 intakes:','Apply before it’s too late','See which top 100 universities are open for 2027, and what to get ready first.','Sat, 12 Dec · 7:30 PM IST',4,'<div class="cp"></div>@')]
 def slide(k,s):
-    c,tag,a,b,su,fa,href,n,pic=s;back,front=pic.split('@');H='h1 id="wv-t"' if k==0 else 'h2'
+    c,tag,a,b,su,fa,n,pic=s;back,front=pic.split('@');H='h1 id="wv-t"' if k==0 else 'h2'
     return f'''<div class="hb {c}" role="group" aria-roledescription="slide" aria-label="{k+1} of {len(SLIDES)}">{back}<div class="tx"><span class="tg">{B['SPARK']}{tag}</span>
 <{H} class="hh"><span>{a}</span> <em>{b}</em></{H[:2]}><p class="su">{su}</p>
-<div class="ac"><a class="cta" href="{href}"{f' data-i="{n}"' if n else ''}>Register Now {B['ARR']}</a><span>{fa}</span></div></div>{front}</div>'''
+<div class="ac"><a class="cta" href="#register" data-register{f' data-i="{n}"' if n else ''}>Register Now {B['ARR']}</a><span>{fa}</span></div></div>{front}</div>'''
 r(cut('<section class="hb"','</section>'),f'''<section class="hc" aria-roledescription="carousel" aria-label="Featured webinars"><div class="ht">
 {chr(10).join(slide(k,s) for k,s in enumerate(SLIDES))}
 </div>
@@ -104,12 +105,72 @@ r("var bar=q('.bar');","""var hc=q('.hc'),ht=q('.ht'),sl=Q('.hb'),dt=Q('.hd butt
 function mark(i){cur=i;hc.classList.toggle('l2',i===1);dt.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});sl.forEach(function(x,k){x.setAttribute('aria-hidden',String(k!==i));x.querySelector('a').tabIndex=k===i?0:-1})}
 function to(i){i=(i+sl.length)%sl.length;ht.scrollTo({left:i*ht.clientWidth,behavior:still?'auto':'smooth'})}
 function stop(){clearInterval(tm);tm=0;pz.classList.add('off');pz.setAttribute('aria-label','Play the slides')}
-function play(n){left=n;clearInterval(tm);pz.classList.remove('off');pz.setAttribute('aria-label','Pause the slides');tm=setInterval(function(){if(over||!inview||document.hidden)return;to(cur+1);if(--left<=0)stop()},6000)}
+function play(n){left=n;clearInterval(tm);pz.classList.remove('off');pz.setAttribute('aria-label','Pause the slides');tm=setInterval(function(){if(over||!inview||document.hidden||!M.hidden)return;to(cur+1);if(--left<=0)stop()},6000)}
 ht.addEventListener('scroll',function(){var i=Math.round(ht.scrollLeft/ht.clientWidth);if(i!==cur&&sl[i])mark(i)},{passive:true});addEventListener('resize',function(){ht.scrollTo({left:cur*ht.clientWidth,behavior:'auto'})});
 dt.forEach(function(d,k){d.addEventListener('click',function(){stop();to(k)})});
 pz.addEventListener('click',function(){if(tm)stop();else{to(cur+1);play(Infinity)}});['touchstart','wheel'].forEach(function(x){ht.addEventListener(x,function(e){if(x==='touchstart'||Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true})});
 hc.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();stop();to(cur+d)}});hc.addEventListener('focusin',function(e){if(e.target!==pz&&e.target.matches(':focus-visible'))stop()});
 hc.addEventListener('mouseenter',function(){over=true});hc.addEventListener('mouseleave',function(){over=false});if('IntersectionObserver' in window)new IntersectionObserver(function(l){inview=l[0].isIntersecting},{threshold:.4}).observe(hc);
-Q('.hb .cta[data-i]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();choose(a.dataset.i)})});mark(0);if(still)stop();else play(sl.length);
-var bar=q('.bar');""");r("[q('.hb'),r,","[hc,r,")
+mark(0);if(still)stop();else play(sl.length);
+var bar=q('.bar');""");r("[q('.hb'),r,","[hc,")
+# the panel tells people about the webinars instead of holding a form
+IC=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+EXPECT=[('<rect x="3" y="6" width="12.500" height="12" rx="3"/><path d="m15.500 10.500 5.500-3v9l-5.500-3"/>','Live on Zoom','Every session starts at 7:30 PM IST.'),
+ ('<path d="M4 5h16v11H10.500L6 19.500V16H4z"/><path d="M8.500 9.200h7M8.500 12h4.500"/>','Your questions, answered','Ask an expert in the live Q&amp;A.'),
+ ('<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="m3.800 7.300 8.200 6 8.200-6"/>','Free to join','Your Zoom link comes by email.'),
+ ('<circle cx="9" cy="8.500" r="3.200"/><path d="M3 19c.4-3.300 2.800-5 6-5s5.600 1.700 6 5M15.500 5.600a3.200 3.200 0 0 1 0 5.800M17.500 14.400c2 .7 3.200 2.300 3.500 4.600"/>','Open to everyone','Students, graduates, working professionals and parents.')]
+form=cut('<div class="fm" id="register">','</form></div>');r(form,'')
+lv=cut('<a class="lv"','</a>');r(lv,'<div class="xp"><h3>What to expect</h3><ul role="list">'+''.join(f'<li><i>{IC(i)}</i><p><b>{a}</b>{b}</p></li>' for i,a,b in EXPECT)+'</ul></div>\n'+lv)
+r('aria-label="About upGrad Abroad and registration"','aria-label="About these webinars"')
+# every Register Now opens the popup; a session with its own page still links to it from its title
+n=0
+def ob(m):
+    global n;n+=1;return f'<a class="ob" href="#register" data-register data-i="{n}">'
+h=re.sub(r'<a class="ob" href="[^"]*">',ob,h);assert n==len(B['W'])
+for i,u in B['PAGE'].items():
+    a=h.index(f'data-i="{i+1}">');j=h.index('<h3>',a)+4;k=h.index('</h3>',j);h=h[:j]+f'<a href="{u}">{h[j:k]}</a>'+h[k:]
+r('<a class="cta" href="#register">Register Now</a></div></main>','<a class="cta" href="#register" data-register>Register Now</a></div></main>')
+# the popup, with a webinar picker that shows only when no session was chosen
+Z={};src=open('preview/register-popup/add-popup.py').read();exec(src[:src.index('for p in PAGES:')],Z);pop,pjs=Z['HTML'],Z['JS']
+def pr(a,b):
+    global pop
+    assert pop.count(a)==1,(pop.count(a),a);pop=pop.replace(a,b)
+day=lambda x:f"{x.split(', ')[1]}, {int(x[:2])} {x.split()[1][:-1]}"
+NM={1:'Study Abroad Without Burning a Hole in Your Pocket'}  # shares its card title with the first session, so its headline names it
+D=[day(w[3]) for w in B['W']];T=[NM.get(i,w[2]) for i,w in enumerate(B['W'])];span=' to '.join(x.split(', ')[1] for x in (D[0],D[-1]))
+opts=f'<option value="" data-t="Upcoming Study Abroad Webinars" data-n="{len(D)} free expert talks" data-d="{span}, 7:30 PM IST">All upcoming webinars</option>'+''.join(f'<option value="{i+1}" data-t="{T[i]}" data-n="Free expert talk" data-d="{D[i]}, 7:30 PM IST">{D[i]} · {T[i]}</option>' for i in range(len(D)))
+pr('<h2>Find the scholarship that takes you there.</h2>','<h2 id="rp-ti"></h2>');pr('Scholarships you qualify for','<span id="rp-n"></span>');pr('Mon, 7 Dec, 7:30 PM IST','<span id="rp-d"></span>')
+pr('<div class="rp-fields">',f'<div class="rp-fields"><div class="rp-f" id="rp-pick"><label for="rp-session">Webinar</label><div class="rp-box"><select id="rp-session" name="session">{opts}</select></div></div>')
+pr('before the session.','before <span id="rp-when">the session</span>.')
+for a,b in [(":inp('name');setTimeout",":$('#rp-pick').hidden?inp('name'):inp('session');setTimeout"),("whatsapp:inp('whatsapp').checked}","whatsapp:inp('whatsapp').checked,session:inp('session').value||'all'}")]:
+    assert pjs.count(a)==1,a;pjs=pjs.replace(a,b)
+r('<script>(function(){',pop+'\n<script>(function(){');r('</body>',pjs+'\n</body>')
+# script: the form's code goes, the popup is told which session was picked
+r("r=q('#register'),f=r.querySelector('form'),s=f.querySelector('select'),m=f.querySelector('.ms'),","M=q('#register'),")
+i=h.index("/* a session's button picks it");j=h.index("var g=q('.gr')",i)
+h=h[:i]+"""/* the popup shows the session whose button opened it; opened from anywhere else, it asks which one */
+var pk=q('#rp-pick'),ps=q('#rp-session'),was=null;
+function about(){var o=ps.options[ps.selectedIndex];q('#rp-ti').textContent=o.dataset.t;q('#rp-n').textContent=o.dataset.n;q('#rp-d').textContent=o.dataset.d;q('#rp-when').textContent=ps.value?'the session':'each session'}
+function choose(i){var d=M.querySelector('.rp-done'),f=M.querySelector('form');if(!d.hidden&&was!==i){d.hidden=true;f.hidden=false;M.querySelector('.rp-card').dataset.step='details';M.setAttribute('aria-labelledby','rp-t1')}was=i;if(d.hidden){pk.hidden=!!i;ps.value=i;about()}}
+ps.addEventListener('change',about);choose('');Q('[data-register]').forEach(function(a){a.addEventListener('click',function(){choose(a.dataset.i||'')})});
+/* a click anywhere on a card opens it too */
+Q('.ev').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a'))return;var a=c.querySelector('.ob');a.focus({preventScroll:true});a.click()})});
+"""+h[j:]
+i=h.index("bar.querySelector('a').addEventListener");j=h.index("var v=q('.lv')",i);h=h[:i]+h[j:]
+i=h.index("f.addEventListener('submit'",h.index("var v=q('.lv')"));j=h.index("})();</script>",i);h=h[:i]+h[j:]
+# styles: the old form's rules go, the panel's and the picker's come in
+i=h.index('<style>',h.index('</style>'));j=h.index('</style>',i);st=h[i:j];st=st.replace('.sd .fm,.nu,.lv{','.nu,.lv,.xp{')
+st=re.sub(r'@keyframes pk\{.*?\}\}','',st);st=re.sub(r'(?<=[{}\n])(?:\.sd |\.pick |\.wv )?\.(?:fm|rg|vd|vs|fo|pick|nb)\b[^{}\n]*\{[^{}]*\}','',st);st=re.sub(r'\.lv[^{},]*\{[^{}]*\}','',st).replace('/* sign up */\n','').replace('/* stay connected */\n','')
+h=h[:i]+st+"""/* the panel */
+.xp{padding:22px 26px 4px}.xp h3{margin:0;font-size:20px;line-height:1.3;letter-spacing:-.02em}.xp ul{display:grid;gap:15px;margin:16px 0 0;padding:0;list-style:none}.xp li{display:flex;gap:13px}.xp i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:#fff;color:var(--rt)}.xp svg{width:21px;height:21px}.xp p{margin:0;font-size:14px;line-height:1.4;color:var(--g)}.xp b{display:block;font-size:15.5px;line-height:1.35;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.lv{display:block;padding:20px 26px 24px;color:var(--ink)}.lv .th{position:relative;display:block;height:150px;border-radius:14px;background:url(assets/img/teen.jpg) 50% 28%/cover;overflow:hidden}.lv .pl{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff;color:var(--r);transition:transform .2s}.lv .pl svg{width:21px;height:21px;margin-left:2px}.lv:hover .pl{transform:scale(1.08)}.lv .th+span{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:12px;font-size:14.5px}.lv b{font-size:15.5px;font-weight:600;letter-spacing:-.012em}.lv .go{color:var(--rt);font-weight:600;white-space:nowrap}
+.bd h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:639px){.xp,.lv{padding-left:20px;padding-right:20px}.lv .th{height:176px}}
+@media(min-width:640px) and (max-width:1079px){.sd{grid-template-rows:auto 1fr}.xp{grid-area:1/2/3/3;display:flex;flex-direction:column;padding:32px}.xp ul{flex:1;align-content:space-between;gap:20px;margin-top:22px}.lv{padding:24px 32px 28px}.lv .th{height:170px}}
+/* the popup's webinar picker */
+.rp-box select{width:100%;height:100%;padding:0 26px 0 0;border:0;outline:0;appearance:none;-webkit-appearance:none;background:url(assets/img/popup/chevron.svg) right center/18px no-repeat;font:inherit;letter-spacing:inherit;color:#0f1720;text-overflow:ellipsis;cursor:pointer}.rp-photo #rp-ti{text-wrap:balance}
+@media(max-width:819px){.rp-photo #rp-ti{max-width:none;font-size:18px}}
+"""+h[j:]
+r('</head>',Z['CSS']+'\n</head>')
+assert '.fm' not in h and 'index.html' in h and h.count('data-register')>=len(D)+4
 open('webinars-c.html','w').write(h);print('webinars-c.html',len(h))
