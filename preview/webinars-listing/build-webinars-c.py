@@ -1,5 +1,5 @@
 """Build webinars-c.html: the red-hero card design in the side-panel layout.
-The hero is a carousel of three slides (edit SLIDES below) with a light strip of numbers under it.
+The hero is a carousel of three slides (edit SLIDES below) with a strip of numbers under it.
 Wide cards run down the left; numbers, what to expect and the learner video share one panel on the
 right that stays in view while the list scrolls; the footer runs edge to edge. Every Register Now
 opens the webinar pages' own popup (preview/register-popup/add-popup.py), filled in with the session. Everything else (sessions, photos, behaviour)
@@ -64,7 +64,7 @@ r('</style>\n</head>','''/* ---- hero carousel: a row that scrolls sideways and 
 .hc{position:relative;margin-top:24px}.ht{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;overscroll-behavior-x:contain}.ht::-webkit-scrollbar{display:none}
 .hb{flex:0 0 100%;min-width:0;margin:0;border-radius:0;scroll-snap-align:start;scroll-snap-stop:always}.hb .tx{padding:50px 0 96px 56px}
 .hb .hh{margin-top:22px;font-weight:500}.hb .hh em{color:inherit}.wv :is(h1,h2,h3),.hl b{font-weight:500}
-.hd{position:absolute;z-index:3;left:48px;bottom:28px;display:flex;align-items:center;color:#fff;transition:color .3s}.hd button{display:grid;place-items:center;height:32px;min-width:26px;padding:0 6px;border:0;background:none;color:inherit;cursor:pointer}.hd i{display:block;width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.45;transition:width .25s,opacity .25s}.hd button:hover i{opacity:.8}.hd [aria-current] i{width:30px;opacity:1}.hd .pz{width:28px;margin-left:4px;padding:0}.hd svg{width:15px;height:15px}.hd .pz .go,.hd .pz.off .st{display:none}.hd .pz.off .go{display:block}
+.hd{position:absolute;z-index:3;left:48px;bottom:28px;display:flex;align-items:center;color:#fff;transition:color .3s}.hd button{display:grid;place-items:center;height:32px;min-width:26px;padding:0 6px;border:0;background:none;color:inherit;cursor:pointer}.hd i{display:block;width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.45;transition:width .25s,opacity .25s}.hd button:hover i{opacity:.8}.hd [aria-current] i{width:30px;opacity:1}.hd .pz{width:28px;margin-left:4px;padding:0}.hd svg{width:15px;height:15px}.hd .i-play,.hd .off .i-pause{display:none}.hd .off .i-play{display:block}
 .hc :is(.hd,.hb) :focus-visible{outline-color:currentColor}
 /* slide 2: the next session and its speaker */
 .s2{background:linear-gradient(105deg,#FFF0F1,#FFDDE0 60%,#FFD0D5);color:var(--ink)}.hc.l2 .hd{color:var(--ink)}.s2 .hh em{color:var(--rt)}.s2 .su{color:#4A4745}.s2 .cta,.s3 .cta{background:var(--r);color:#fff}:is(.s2,.s3) .cta:hover{background:#F15663}:is(.s2,.s3) .cta:active{background:#BE2330}
@@ -72,14 +72,19 @@ r('</style>\n</head>','''/* ---- hero carousel: a row that scrolls sideways and 
 .sk p{position:absolute;left:-36px;bottom:44px;margin:0;padding:13px 18px 14px;border-left:4px solid var(--r);background:#fff;box-shadow:0 10px 26px -10px rgba(120,40,50,.3);font-size:14px;line-height:1.35;color:var(--g)}.sk b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
 /* slide 3: a photo with the text on its dark side */
 .s3{background:#17181C}.cp{position:absolute;inset:0 0 0 30%;background:url(assets/img/campus.jpg) 60% 62%/cover}.cp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17181C 0,rgba(23,24,28,.8) 12%,rgba(23,24,28,.28) 36%,rgba(23,24,28,0) 62%)}
-/* the light strip: one slim line */
-.nm{display:flex;margin:12px 0 0;padding:15px 0;border-radius:14px;background:#F9F5F0}.nm div{flex:1 1 auto;display:flex;align-items:baseline;justify-content:center;gap:9px}.nm div+div{position:relative}.nm div+div::before{content:"";position:absolute;left:0;top:50%;width:1px;height:20px;margin-top:-10px;background:#E1D6CA}.nm dt{font-size:21px;line-height:1.25;font-weight:500;letter-spacing:-.022em;white-space:nowrap}.nm dd{margin:0;font-size:15px;line-height:1.3;color:var(--g);white-space:nowrap}
-.hc~.ls{padding-top:60px}
-@media(max-width:1239px){.hb .tx{padding-left:44px}.hd{left:36px}.sk{right:24px;width:420px}.sk::before{width:420px;height:420px}.sk img{width:360px}.nm{padding:14px 0}.nm div{gap:7px}.nm dt{font-size:19px}.nm dd{font-size:14px}}
-@media(max-width:1023px){.hb{display:flex;flex-direction:column}.hb .tx{width:auto;max-width:560px;padding:40px 36px 0}.hd{left:auto;right:30px;top:39px;bottom:auto}.sk{position:relative;right:auto;width:420px;height:380px;margin:auto auto 0}.sk p{left:-60px;bottom:32px}.sk img{width:330px;bottom:-70px}.sk::before{bottom:-150px}.cp{inset:34% 0 0}.cp::after{background:linear-gradient(180deg,#17181C 0,rgba(23,24,28,.55) 34%,rgba(23,24,28,0) 75%)}.nm{display:grid;grid-template-columns:repeat(4,1fr);padding:13px 6px}.nm div{flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;text-align:center}.nm div+div::before{height:28px;margin-top:-14px}.nm dd{font-size:13.5px}}
+/* the numbers strip, edge to edge. Three options to choose from: <html data-strip="1|2|3">.
+   1 dark band, 2 the hero stands on the dark band, 3 red band with a title. Keep one, delete the other two. */
+.nm{position:relative;isolation:isolate;margin-top:32px;padding:36px 0 38px;color:#fff}.nm::before{content:"";position:absolute;z-index:-1;inset:0 -100vw;background:var(--ink)}.nm p{display:none}
+.nm dl{display:grid;grid-template-columns:1fr 1fr 1fr 1.08fr;margin:0}.nm dt{font-size:50px;line-height:1.08;font-weight:500;letter-spacing:-.035em;white-space:nowrap}.nm dt i{font-style:normal;color:#FF6472}.nm dd{margin:7px 0 0;font-size:17px;line-height:1.35;color:#CFCCC9}
+[data-strip="1"] .nm div+div{padding-left:36px;border-left:1px solid #3B3D45}
+[data-strip="2"] .hc{z-index:1}[data-strip="2"] .ht{box-shadow:0 0 0 1px rgba(255,255,255,.14)}[data-strip="2"] .nm{margin-top:0;padding:44px 0 50px}[data-strip="2"] .nm::before{top:-190px}[data-strip="2"] .nm div{text-align:center}[data-strip="2"] .nm dt{font-size:56px}
+[data-strip="3"] .nm{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:center;padding:32px 0 34px}[data-strip="3"] .nm::before{background:linear-gradient(100deg,#B81826,#D3202E 60%,#DB2533)}[data-strip="3"] .nm p{display:block;margin:0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-.022em}[data-strip="3"] .nm p span{display:block}[data-strip="3"] .nm dl{grid-template-columns:auto auto auto auto;justify-content:space-between}[data-strip="3"] .nm div{padding-left:28px;border-left:1px solid rgba(255,255,255,.34)}[data-strip="3"] .nm dt{font-size:42px}[data-strip="3"] .nm dt i{color:inherit}[data-strip="3"] .nm dd{margin-top:4px;font-size:16px;color:#fff}
+.hc~.ls{padding-top:72px}
+@media(max-width:1239px){.hb .tx{padding-left:44px}.hd{left:36px}.sk{right:24px;width:420px}.sk::before{width:420px;height:420px}.sk img{width:360px}.nm dt{font-size:42px}.nm dd{font-size:16px}[data-strip="1"] .nm div+div{padding-left:26px}[data-strip="2"] .nm dt{font-size:46px}[data-strip="3"] .nm{grid-template-columns:172px minmax(0,1fr)}[data-strip="3"] .nm p{font-size:21px}[data-strip="3"] .nm dt{font-size:34px}[data-strip="3"] .nm dd{font-size:14.5px}[data-strip="3"] .nm div{padding-left:20px}}
+@media(max-width:1023px){.hb{display:flex;flex-direction:column}.hb .tx{width:auto;max-width:560px;padding:40px 36px 0}.hd{left:auto;right:30px;top:39px;bottom:auto}.sk{position:relative;right:auto;width:420px;height:380px;margin:auto auto 0}.sk p{left:-60px;bottom:32px}.sk img{width:330px;bottom:-70px}.sk::before{bottom:-150px}.cp{inset:34% 0 0}.cp::after{background:linear-gradient(180deg,#17181C 0,rgba(23,24,28,.55) 34%,rgba(23,24,28,0) 75%)}.nm{padding:30px 0 32px}.nm dt{font-size:34px}.nm dd{font-size:14.5px}[data-strip="1"] .nm div+div{padding-left:20px}[data-strip="2"] .nm{padding:36px 0 40px}[data-strip="2"] .nm dt{font-size:36px}[data-strip="3"] .nm{display:block}[data-strip="3"] .nm p{margin-bottom:18px}[data-strip="3"] .nm p span{display:inline}[data-strip="3"] .nm div{padding-left:18px}[data-strip="3"] .nm div:first-child{padding-left:0;border:0}}
 @media(max-width:767px){.hc{margin-top:16px}.ht{border-radius:22px}.hb .tx{padding:26px 20px 0}.hb .hh{margin-top:18px}.hd{right:14px;top:24px}.sk{width:100%;height:290px;margin-top:auto;overflow:hidden}.sk::before{left:50%;right:auto;width:330px;height:330px;margin-left:-165px;bottom:-120px}.sk img{width:262px;bottom:-62px}.sk p{left:20px;bottom:18px;padding:10px 14px 11px;font-size:13px}.sk b{font-size:15px}.cp{inset:auto 0 0;height:330px;background-position:22% 100%}
-.hc~.ls{padding-top:44px}.nm{margin-top:10px;padding:12px 2px 13px;border-radius:14px}.nm div+div::before{height:34px;margin-top:-17px}.nm dt{font-size:17px}.nm dd{font-size:12px;line-height:1.25;letter-spacing:-.01em;white-space:normal;max-width:6.2em}}
-@media(max-width:359px){.hd{right:8px}.hd button{min-width:24px;padding:0 4px}.hd i{width:7px;height:7px}.hd [aria-current] i{width:16px}.hd .pz{width:24px;margin-left:0}.nm{grid-template-columns:repeat(4,auto);justify-content:space-evenly;padding:12px 0 13px}.nm div+div::before{display:none}.nm dt{font-size:16px}}
+.hc~.ls{padding-top:48px}.nm{margin-top:20px;padding:26px 0 28px}:root .nm dl{grid-template-columns:1fr 1fr;gap:22px 0}.nm dt,[data-strip="2"] .nm dt,[data-strip="3"] .nm dt{font-size:34px}.nm dd,[data-strip="3"] .nm dd{margin-top:3px;font-size:14.5px}:root .nm div:nth-child(odd){padding-left:0;border:0}:root .nm div:nth-child(even){padding-left:20px}[data-strip="2"] .nm{padding:28px 0 32px}[data-strip="2"] .nm::before{top:-230px}:root[data-strip="2"] .nm div{padding:0}[data-strip="3"] .nm{padding:24px 0 26px}}
+@media(max-width:359px){.hd{right:8px}.hd button{min-width:24px;padding:0 4px}.hd i{width:7px;height:7px}.hd [aria-current] i{width:16px}.hd .pz{width:24px;margin-left:0}:root .nm dt{font-size:30px}.nm dd,[data-strip="3"] .nm dd{font-size:14px}:root .nm div:nth-child(even){padding-left:14px}}
 '''+'</style>\n</head>')
 # three slides: (style, tag, small line, big line, text, facts, session number (0 = visitor chooses), picture as "behind@in front")
 wave=cut('<svg class="wa"','</svg>');lp=cut('<div class="lp">','</div>')
@@ -94,8 +99,8 @@ def slide(k,s):
 r(cut('<section class="hb"','</section>'),f'''<section class="hc" aria-roledescription="carousel" aria-label="Featured webinars"><div class="ht">
 {chr(10).join(slide(k,s) for k,s in enumerate(SLIDES))}
 </div>
-<div class="hd">{''.join(f'<button type="button" aria-label="Slide {k+1}"><i></i></button>' for k in range(len(SLIDES)))}<button type="button" class="pz" aria-label="Pause the slides"><svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 2.500v11l9-5.500z" fill="currentColor"/></svg></button></div></section>
-<dl class="nm" aria-label="upGrad Abroad in numbers">{nums}</dl>''')
+<div class="hd">{''.join(f'<button type="button" aria-label="Slide {k+1}"><i></i></button>' for k in range(len(SLIDES)))}<button type="button" class="pz" aria-label="Pause the slides"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 2.500v11l9-5.500z" fill="currentColor"/></svg></button></div></section>
+<div class="nm"><p aria-hidden="true">upGrad Abroad <span>in numbers</span></p><dl aria-label="upGrad Abroad in numbers">{nums.replace("+</dt>","<i>+</i></dt>")}</dl></div>''')
 h=h.replace('.hb h1','.hb .hh')
 # one font on this page
 h=h.replace('font-family:"Plus Jakarta Sans",Figtree,sans-serif','font-family:var(--font-circular)').replace('"Plus Jakarta Sans",Figtree','var(--font-circular)');r('&family=Plus+Jakarta+Sans:wght@500;600','')
@@ -148,7 +153,9 @@ r('<script>(function(){',pop+'\n<script>(function(){');r('</body>',pjs+'\n</body
 # script: the form's code goes, the popup is told which session was picked
 r("r=q('#register'),f=r.querySelector('form'),s=f.querySelector('select'),m=f.querySelector('.ms'),","M=q('#register'),")
 i=h.index("/* a session's button picks it");j=h.index("var g=q('.gr')",i)
-h=h[:i]+"""/* the popup shows the session whose button opened it; opened from anywhere else, it asks which one */
+h=h[:i]+"""/* review only: which numbers strip shows, set by the review panel or ?strip=2 on the address. Remove with the unused options. */
+function strip(n){if(/^[123]$/.test(n))document.documentElement.setAttribute('data-strip',n)}strip((/[?&]strip=([123])/.exec(location.search)||[])[1]);addEventListener('message',function(e){if(e.source===parent&&e.data)strip(e.data.strip)});
+/* the popup shows the session whose button opened it; opened from anywhere else, it asks which one */
 var pk=q('#rp-pick'),ps=q('#rp-session'),was=null;
 function about(){var o=ps.options[ps.selectedIndex];q('#rp-ti').textContent=o.dataset.t;q('#rp-n').textContent=o.dataset.n;q('#rp-d').textContent=o.dataset.d;q('#rp-when').textContent=ps.value?'the session':'each session'}
 function choose(i){var d=M.querySelector('.rp-done'),f=M.querySelector('form');if(!d.hidden&&was!==i){d.hidden=true;f.hidden=false;M.querySelector('.rp-card').dataset.step='details';M.setAttribute('aria-labelledby','rp-t1')}was=i;if(d.hidden){pk.hidden=!!i;ps.value=i;about()}}
@@ -172,5 +179,6 @@ h=h[:i]+st+"""/* the panel */
 @media(max-width:819px){.rp-photo #rp-ti{max-width:none;font-size:18px}}
 """+h[j:]
 r('</head>',Z['CSS']+'\n</head>')
+r('<html lang="en">','<html lang="en" data-strip="1">')
 assert '.fm' not in h and 'index.html' in h and h.count('data-register')>=len(D)+4
 open('webinars-c.html','w').write(h);print('webinars-c.html',len(h))
