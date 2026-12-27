@@ -56,7 +56,7 @@ CSS='''<style id="speakers">
 @media(min-width:768px) and (max-width:1023px){.o1:is(.n2,.n3) .art{height:520px}}
 @media(max-width:1023px){.o1 .art .mz{right:auto;left:50%;transform:translateX(-50%);width:548px}.mz .sps b{font-size:16px}.mz .sps li>span{font-size:13px}.o1:is(.n2,.n3) .dots{left:3%;top:12%}}
 /* phones: no big picture; a row of faces with the names under them */
-@media(max-width:767px){.ov.o1 .txt>.sps{display:grid;margin-top:18px;gap:10px 14px;padding:12px 12px 13px 14px;border-left-width:3px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+@media(max-width:767px){.ov.o1 .txt{padding-top:22px}.ov.o1 .txt>.sps{display:grid;margin-top:16px;gap:10px 14px;padding:12px 12px 13px 14px;border-left-width:3px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
 .sps small{font-size:10px}.sps .av{display:block;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#FFD9DD}.sps .av>*{display:block;width:100%;height:100%;object-fit:cover}
 .sps b{margin-top:8px;font-size:14px}.sps li>span:not(.av){font-size:12px;line-height:1.35}}
 @media(max-width:359px){.ov.o1.n3 .txt>.sps{gap:10px}.n3 .sps b{font-size:13px}}

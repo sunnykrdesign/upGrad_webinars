@@ -6,7 +6,7 @@ How it shows:
 - Review: the design review panel (or ?view=countdown on the page) forces it on. Outside the live
   window it then counts to 7:30 PM IST tomorrow, so the design can be judged on any day."""
 import re
-PAGES=['index','option-1d','option-1e','option-1g']
+PAGES=['index','option-1d','option-1e']  # option 1G has its own date row and flip timer, kept in option-1g.html
 EVENT='2026-12-07T19:30:00+05:30'
 # One unit: a plain number with its label underneath.
 cell=lambda u,l:f'<span class="cd-u" data-u="{u}"><b>00</b><small>{l}</small></span>'

@@ -84,27 +84,32 @@ main #about h1{font-weight:600}
 .m-route[data-open="true"] .m-route-toggle>span:first-child>span:last-child{color:rgba(255,255,255,.92)}
 </style>
 <style id="hero-countdown">
-.cd{display:none}html[data-hero="countdown"] .cd{display:block}html[data-hero="countdown"] #hero-facts,.cd.live .cd-b,.cd.nod [data-u="d"]{display:none}
-.cd-h{display:flex;align-items:center;gap:9px;margin:0;font-size:16px;line-height:1.3;color:#141414}.cd-t{font-weight:500}.cd-w{padding-left:10px;border-left:1px solid #d3cac1}
+/* the date row always shows; when the timer is on it sits right under the date row */
+.cd{display:none}html[data-hero="countdown"] .cd{display:flex;align-items:flex-start;gap:16px}.cd.live .cd-b,.cd.nod [data-u="d"]{display:none}
+.cd-h{display:flex;align-items:center;gap:9px;height:36px;margin:0;font-size:16px;line-height:1.3;font-weight:500;color:#141414;white-space:nowrap}
 .cd-dot{width:8px;height:8px;border-radius:50%;background:#EE2C3C;animation:cdp 2s infinite}@keyframes cdp{0%{box-shadow:0 0 0 0 rgba(238,44,60,.45)}70%,100%{box-shadow:0 0 0 9px rgba(238,44,60,0)}}@media(prefers-reduced-motion:reduce){.cd-dot{animation:none}}
-.cd-b{display:flex;gap:8px;margin-top:14px}.cd-u{display:flex;flex-direction:column;align-items:center;gap:6px}.cd-u small{font-size:11px;line-height:1;color:#5f5f5f}
-/* split-flap card */
-.cd-f{--h:34px;position:relative;display:block;width:42px;height:var(--h);border-radius:7px;perspective:260px;box-shadow:0 2px 0 #0c0c0d,0 8px 12px -8px rgba(40,20,15,.35);font-variant-numeric:tabular-nums}
+.cd-b{display:flex;gap:8px}.cd-u{display:flex;flex-direction:column;align-items:center;gap:7px}.cd-u small{font-size:12px;line-height:1;color:#5f5f5f}
+.cd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* flip card: white, black numbers */
+.cd-f{--h:36px;position:relative;display:block;width:46px;height:var(--h);border-radius:8px;perspective:260px;box-shadow:0 0 0 1px #E3DAD0,0 2px 0 1px #E3DAD0,0 8px 14px -6px rgba(70,35,20,.16);font-variant-numeric:tabular-nums}
 .cd-f i{position:absolute;left:0;right:0;height:50%;overflow:hidden;font-style:normal;backface-visibility:hidden}
-.cd-f b{position:absolute;left:0;right:0;height:var(--h);line-height:var(--h);text-align:center;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#f4f4f4}
-.cd-f .t,.cd-f .lf{top:0;border-radius:7px 7px 0 0;background:linear-gradient(#2b2b2e,#1b1b1d)}.cd-f .t b,.cd-f .lf b{top:0}
-.cd-f .m,.cd-f .lb{bottom:0;border-radius:0 0 7px 7px;background:linear-gradient(#1b1b1d,#2b2b2e)}.cd-f .m b,.cd-f .lb b{bottom:0}
-.cd-f .lf,.cd-f .lb{z-index:2;visibility:hidden}.cd-f .lf{transform-origin:50% 100%;box-shadow:0 -1px 0 rgba(255,255,255,.12)}.cd-f .lb{transform-origin:50% 0}
+.cd-f b{position:absolute;left:0;right:0;height:var(--h);line-height:var(--h);text-align:center;font-size:21px;font-weight:600;letter-spacing:-.02em;color:#141414}
+.cd-f .t,.cd-f .lf{top:0;border-radius:8px 8px 0 0;background:#fff}.cd-f .t b,.cd-f .lf b{top:0}
+.cd-f .m,.cd-f .lb{bottom:0;border-radius:0 0 8px 8px;background:linear-gradient(#FBF8F5,#fff)}.cd-f .m b,.cd-f .lb b{bottom:0}
+.cd-f .lf,.cd-f .lb{z-index:2;visibility:hidden}.cd-f .lf{transform-origin:50% 100%;box-shadow:0 -1px 0 rgba(20,20,20,.06)}.cd-f .lb{transform-origin:50% 0}
 .cd-f.flip .lf{visibility:visible;animation:cdfold .26s ease-in forwards}.cd-f.flip .lb{visibility:visible;animation:cdland .3s .26s cubic-bezier(.3,1.3,.6,1) both}
 @keyframes cdfold{to{transform:rotateX(-90deg)}}@keyframes cdland{from{transform:rotateX(90deg)}}
-.cd-f u{position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
-.cd-f u::before,.cd-f u::after{content:"";position:absolute;top:-3px;width:2px;height:6px;border-radius:2px;background:#77777b}.cd-f u::before{left:-1px}.cd-f u::after{right:-1px}
+.cd-f u{position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;background:rgba(20,20,20,.13)}
+.cd-f u::before,.cd-f u::after{content:"";position:absolute;top:-3px;width:2px;height:6px;border-radius:2px;background:#CFC4B8}.cd-f u::before{left:-1px}.cd-f u::after{right:-1px}
 /* the intro is four compact, even lines */
 .ov.o1 .sub{max-width:26em;font-size:16px;line-height:1.5;text-wrap:balance}@media(max-width:767px){.ov.o1 .sub{max-width:27em;font-size:clamp(13.5px,3.85vw,15px);line-height:1.45}}
-.ov.o1 .when,.ov.o1 .cd,.ov.o1 .cta{margin-top:clamp(18px,3.9vh,36px)}
-@media(max-width:767px){.ov.o1 .when,.ov.o1 .cd{margin-top:18px}.ov.o1 .cta{margin-top:24px}}
-/* date line: medium, not bold */
-.ov .hero .when b{font-weight:500!important}#hero-facts{font-weight:400}
+.ov.o1 .when,.ov.o1 .cta{margin-top:clamp(18px,3.9vh,36px)}.ov.o1 .cd{margin-top:clamp(14px,2.3vh,20px)}
+/* date and time: large, medium weight */
+.ov .hero .when b{font-size:clamp(21px,3.2vh,26px);font-weight:500!important;letter-spacing:-.02em;white-space:nowrap}#hero-facts{font-weight:400}#hero-facts span{white-space:nowrap}
+@media(min-width:1024px) and (max-width:1279px){.ov .hero .when{gap:20px}.ov .hero .when b{font-size:clamp(20px,3vh,23px)}}
+@media(max-width:767px){.ov.o1 .when{margin-top:18px}.ov.o1 .cd{margin-top:16px}.ov.o1 .cta{margin-top:22px}html[data-hero="countdown"] .ov.o1 .cta{margin-top:20px}.ov .hero .when b{font-size:20px}.cd-h{font-size:15px}}
+@media(max-width:374px){.ov .hero .when{gap:14px}.ov .hero .when b{font-size:18px}html[data-hero="countdown"] .cd{gap:12px}.cd-b{gap:6px}.cd-f{width:42px}}
+@media(max-width:345px){#hero-facts>:nth-child(n+4){display:none}}/* "Free" is already in the tag at the top */
 </style>
 <style id="register-popup">
 :root{--rp-font:"CircularXX TT",Figtree,"Noto Sans",sans-serif}
@@ -154,7 +159,7 @@ main #about h1{font-weight:600}
 @media(min-width:768px) and (max-width:1023px){.o1:is(.n2,.n3) .art{height:520px}}
 @media(max-width:1023px){.o1 .art .mz{right:auto;left:50%;transform:translateX(-50%);width:548px}.mz .sps b{font-size:16px}.mz .sps li>span{font-size:13px}.o1:is(.n2,.n3) .dots{left:3%;top:12%}}
 /* phones: no big picture; a row of faces with the names under them */
-@media(max-width:767px){.ov.o1 .txt>.sps{display:grid;margin-top:18px;gap:10px 14px;padding:12px 12px 13px 14px;border-left-width:3px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+@media(max-width:767px){.ov.o1 .txt{padding-top:22px}.ov.o1 .txt>.sps{display:grid;margin-top:16px;gap:10px 14px;padding:12px 12px 13px 14px;border-left-width:3px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
 .sps small{font-size:10px}.sps .av{display:block;width:48px;height:48px;border-radius:50%;overflow:hidden;background:#FFD9DD}.sps .av>*{display:block;width:100%;height:100%;object-fit:cover}
 .sps b{margin-top:8px;font-size:14px}.sps li>span:not(.av){font-size:12px;line-height:1.35}}
 @media(max-width:359px){.ov.o1.n3 .txt>.sps{gap:10px}.n3 .sps b{font-size:13px}}
@@ -280,7 +285,7 @@ document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.cl
 </style>
 <div class="ov o1 n2"><section id="about" class="hero"><div class="wrap"><div class="g"><div class="txt"><span class="tag"><b>LIVE</b><span>Free expert talk</span></span><h1>Exclusive Scholarship Opportunities to <em>Study Abroad</em></h1><p class="sub">Find out which scholarships you qualify for, how to write a winning application, and how to combine scholarships and loans to fund your global degree. Join live and ask our experts your questions.</p>
 <ul class="sps" aria-label="Speakers"><li style="display:contents"><small aria-hidden="true">Know your speakers</small></li><li><span class="av"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#FFD9DD"/><path d="M14 100c0-24 14-33 36-33s36 9 36 33Z" fill="#C6BDB3"/><path d="M41 56h18v12a9 8 0 0 1-18 0Z" fill="#E3DCD4"/><ellipse cx="50" cy="42" rx="17.500" ry="23" fill="#F1ECE6"/><text x="50" y="49" text-anchor="middle" font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="19" font-weight="500" fill="#8A8178">1</text></svg></span><b>Speaker name 1</b><span>Role, organisation</span></li><li><span class="av"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#FFD9DD"/><path d="M14 100c0-24 14-33 36-33s36 9 36 33Z" fill="#C6BDB3"/><path d="M41 56h18v12a9 8 0 0 1-18 0Z" fill="#E3DCD4"/><ellipse cx="50" cy="42" rx="17.500" ry="23" fill="#F1ECE6"/><text x="50" y="49" text-anchor="middle" font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="19" font-weight="500" fill="#8A8178">2</text></svg></span><b>Speaker name 2</b><span>Role, organisation</span></li></ul>
-<div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div><!-- hero-countdown --><div class="cd" role="group" aria-labelledby="cd-t"><p class="cd-h"><span class="cd-dot" aria-hidden="true"></span><span id="cd-t" class="cd-t">Mon, 7 Dec</span><span class="cd-w">7:30 PM IST</span></p><div class="cd-b" aria-hidden="true"><span class="cd-u" data-u="d"><small>Days</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="h"><small>Hours</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="m"><small>Mins</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span><span class="cd-u" data-u="s"><small>Secs</small><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span></span></div></div><!-- /hero-countdown -->
+<div id="hero-facts" class="when"><div><b>Mon, 7 Dec</b><span>Date</span></div><i class="sep"></i><div><b>7:30 PM IST</b><span>Time</span></div><i class="sep"></i><div><b>Free</b><span>Live Q&amp;A</span></div></div><!-- hero-countdown --><div class="cd" role="group" aria-labelledby="cd-t"><p class="cd-h"><span class="cd-dot" aria-hidden="true"></span><span id="cd-t" class="cd-t">Starts in</span></p><span class="cd-sr"></span><div class="cd-b" aria-hidden="true"><span class="cd-u" data-u="d"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>Days</small></span><span class="cd-u" data-u="h"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>Hours</small></span><span class="cd-u" data-u="m"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>Mins</small></span><span class="cd-u" data-u="s"><span class="cd-f"><i class="t"><b>00</b></i><i class="m"><b>00</b></i><i class="lf"><b>00</b></i><i class="lb"><b>00</b></i><u></u></span><small>Secs</small></span></div></div><!-- /hero-countdown -->
 <div class="cta"><a href="#register" data-register class="btn">Register Now <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
 <aside id="speaker" class="art" aria-label="Know your speakers"><i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i><i class="dots"></i><div class="mz"><svg class="gp" viewBox="0 0 1400 1280" role="img" aria-label="Placeholder for a picture of two speakers"><path d="M949 372V492C949 522 802 540 744 582C686 630 680 762 680 1280H1320C1320 762 1314 630 1256 582C1198 540 1051 522 1051 492V372Z" fill="#C6BDB3" stroke="#fff" stroke-width="7"/><path d="M941 516L1000 708L1059 516" fill="#E3DCD4" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M949 360h102v60a51 46 0 0 1-102 0Z" fill="#E3DCD4"/><ellipse cx="1000" cy="270" rx="111" ry="150" fill="#E3DCD4" stroke="#fff" stroke-width="7"/><text x="1000" y="315" text-anchor="middle" font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="126" font-weight="500" fill="#8A8178">2</text><path d="M349 372V492C349 522 202 540 144 582C86 630 80 762 80 1280H720C720 762 714 630 656 582C598 540 451 522 451 492V372Z" fill="#D9D2CA" stroke="#fff" stroke-width="7"/><path d="M341 516L400 708L459 516" fill="#F1ECE6" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M349 360h102v60a51 46 0 0 1-102 0Z" fill="#F1ECE6"/><ellipse cx="400" cy="270" rx="111" ry="150" fill="#F1ECE6" stroke="#fff" stroke-width="7"/><text x="400" y="315" text-anchor="middle" font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="126" font-weight="500" fill="#8A8178">1</text></svg><ul class="sps" aria-label="Speakers"><li style="display:contents"><small aria-hidden="true">Know your speakers</small></li><li><b>Speaker name 1</b><span>Role, organisation</span></li><li><b>Speaker name 2</b><span>Role, organisation</span></li></ul></div></aside></div></div></section>
 <style>
@@ -678,10 +683,11 @@ function target(){var n=Date.now(),left=EV-n;return left>-H&&left<48*H?EV:(ist(n
 var calm=matchMedia('(prefers-reduced-motion:reduce)'),F={};[].slice.call(c.querySelectorAll('.cd-u')).forEach(function(x){var f=x.querySelector('.cd-f'),q=function(s){return f.querySelector(s+' b')};F[x.dataset.u]={f:f,t:q('.t'),m:q('.m'),lf:q('.lf'),lb:q('.lb'),v:null}});
 function put(u,v){var s=(v<10?'0':'')+v,o=F[u];if(o.v===s)return;var old=o.v;o.v=s;clearTimeout(o.k);o.f.classList.remove('flip');o.t.textContent=s;
  if(old===null||calm.matches){o.m.textContent=s;return}o.m.textContent=o.lf.textContent=old;o.lb.textContent=s;void o.f.offsetWidth;o.f.classList.add('flip');o.k=setTimeout(function(){o.m.textContent=s;o.f.classList.remove('flip')},600);}
+function sr(l){var d=Math.floor(l/86400),h=Math.floor(l/3600)%24,m=Math.floor(l/60)%60,s=l?(d?d+' days ':'')+h+' hours '+m+' minutes':'',e=c.querySelector('.cd-sr');if(e.textContent!==s)e.textContent=s}/* for screen readers, once a minute */
 function tick(){var n=Date.now(),t=target(),l=Math.max(0,Math.floor((t-n)/1000));
  c.classList.toggle('live',l===0);c.classList.toggle('nod',l<86400);
- c.querySelector('.cd-t').textContent=l===0?"We're live now":'Mon, 7 Dec';
- put('d',Math.floor(l/86400));put('h',Math.floor(l/3600)%24);put('m',Math.floor(l/60)%60);put('s',l%60);}
+ c.querySelector('.cd-t').textContent=l===0?"We're live now":'Starts in';
+ sr(l);put('d',Math.floor(l/86400));put('h',Math.floor(l/3600)%24);put('m',Math.floor(l/60)%60);put('s',l%60);}
 function apply(){var left=EV-Date.now(),on=mode==='countdown'||(mode==='auto'&&left>-H&&left<48*H);R.setAttribute('data-hero',on?'countdown':'date');clearInterval(tm);if(on){tick();tm=setInterval(tick,1000);}}
 addEventListener('message',function(e){if(e.source===parent&&e.data&&(e.data.hero==='countdown'||e.data.hero==='date')){mode=e.data.hero;apply();}});
 apply();})();</script>
