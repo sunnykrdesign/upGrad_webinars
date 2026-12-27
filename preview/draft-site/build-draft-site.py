@@ -6,7 +6,7 @@ OUT='preview/draft-site'
 GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1g.html','option-1g','Option 1G','Picture card takeaways')]),
  ('Webinar page: more speakers',[('option-1g-2-speakers.html','option-1g-2-speakers','Two speakers','Option 1G with placeholders'),('option-1g-3-speakers.html','option-1g-3-speakers','Three speakers','Option 1G with placeholders')]),
  ('Guidelines',[('speaker-image-guide.html','speaker-image-guide','Speaker picture guide','For the marketing team')]),
- ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge')]),
+ ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge'),('thank-you-e-2-speakers.html','thank-you-e-2-speakers','Thank-you E, two speakers','Wide badge with placeholders'),('thank-you-e-3-speakers.html','thank-you-e-3-speakers','Thank-you E, three speakers','Wide badge with placeholders')]),
  ('Webinars listing',[('webinars-b.html','webinars-b','Webinars B','Calendar'),('webinars-c.html','webinars-c','Webinars C','With side panel')]),
  ('Study Abroad page',[('study-abroad.html','study-abroad','Study Abroad A','Single webinar ticket'),('study-abroad-b.html','study-abroad-b','Study Abroad B','Webinar carousel')]),
  ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1','First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2','Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3','Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4','Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5','v2 on upGrad styles')])]
@@ -14,7 +14,7 @@ COLLAPSED={'Earlier iterations'}
 # The designs handed to the developers, one per group. To change a pick, change the name here.
 FINAL={'Webinar page':'option-1g','After registering':'thank-you-e','Webinars listing':'webinars-c','Study Abroad page':'study-abroad-b'}
 # also shown under Final designs, with these names
-FINAL_MORE={'option-1g-2-speakers':('Webinar page, two speakers','Option 1G with placeholders'),'option-1g-3-speakers':('Webinar page, three speakers','Option 1G with placeholders'),'speaker-image-guide':('Speaker picture guide','Guidelines for the marketing team')}
+FINAL_MORE={'option-1g-2-speakers':('Webinar page, two speakers','Option 1G with placeholders'),'option-1g-3-speakers':('Webinar page, three speakers','Option 1G with placeholders'),'thank-you-e-2-speakers':('After registering, two speakers','Thank-you E with placeholders'),'thank-you-e-3-speakers':('After registering, three speakers','Thank-you E with placeholders'),'speaker-image-guide':('Speaker picture guide','Guidelines for the marketing team')}
 isfin=lambda gl,n:FINAL.get(gl)==n or n in FINAL_MORE
 # links between the final pages stay inside the final set
 RELINK={'href="current.html"':f'href="{FINAL["Webinar page"]}.html"','href="webinars-b.html"':f'href="{FINAL["Webinars listing"]}.html"'}
@@ -37,7 +37,7 @@ for _,g in GROUPS:
     h=open(src).read()
     h=re.sub(r'<!-- design-switcher.*?<!-- /design-switcher -->\n?','',h,flags=re.S)
     h=h.replace('href="index.html"','href="current.html"')  # index.html is the review shell here
-    if name in FINAL.values() or name.startswith('option-1g-'):
+    if name in FINAL.values() or name.startswith(('option-1g-','thank-you-e-')):
       for a,b in RELINK.items(): h=h.replace(a,b)
     if name=='speaker-image-guide': h=re.sub(r'<p class="dl">.*?</p>','',h).replace('<ul class="pl">','<p class="tf">The design team shares these templates as PNG and SVG files.</p><ul class="pl">',1)  # downloads do not work inside the review site
     h=h.replace('</head>',LOCK+'</head>',1)
@@ -53,7 +53,7 @@ pages=json.dumps([{'p':n,'t':ti,'g':gl,'f':isfin(gl,n)} for gl,g in GROUPS for _
 shell=f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarship webinars – design review</title>
-<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, versions of the webinar page for two and three speakers with a picture guide for the marketing team, two versions of the thank-you page shown after registering, two versions of the upcoming-webinars listing page, a rough Study Abroad page with a webinar card placed in it, and earlier iterations. A toggle switches between all design explorations and the final designs for developers. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
+<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, versions of the webinar page for two and three speakers with a picture guide for the marketing team, two versions of the thank-you page shown after registering, with a wide speaker badge for two and three speakers, two versions of the upcoming-webinars listing page, a rough Study Abroad page with a webinar card placed in it, and earlier iterations. A toggle switches between all design explorations and the final designs for developers. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
 <style>
 *{{box-sizing:border-box}}html,body{{margin:0;height:100%}}
 body{{display:grid;grid-template-columns:272px minmax(0,1fr);height:100dvh;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#141414;background:#E9E9EC}}
@@ -105,7 +105,7 @@ body.nav-open #nav{{transform:none}}body.nav-open #scrim{{display:block;position
 </section>
 <script>{{
 const P={pages},v=document.getElementById('view'),B=document.body,narrow=matchMedia('(max-width:899px)');
-let cur=null;const DEMO={{'thank-you-c':'?view=countdown','thank-you-e':'?view=countdown'}},src=n=>n+'.html'+(DEMO[n]||'');
+let cur=null;const DEMO={{'thank-you-c':'?view=countdown','thank-you-e':'?view=countdown','thank-you-e-2-speakers':'?view=countdown','thank-you-e-3-speakers':'?view=countdown'}},src=n=>n+'.html'+(DEMO[n]||'');
 function store(k,x){{try{{localStorage.setItem(k,x)}}catch(e){{}}}}function load(k){{try{{return localStorage.getItem(k)}}catch(e){{return null}}}}
 let fin=false;const S=()=>fin?P.filter(x=>x.f):P,tag=()=>(fin?'final-':'')+cur;
 function setUI(){{B.classList.toggle('final',fin);document.querySelectorAll('#set button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.s==='final')===fin)));store('review-set',fin?'final':'all')}}
