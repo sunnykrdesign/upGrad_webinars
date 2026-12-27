@@ -4,9 +4,9 @@ Run from the repo root: python3 preview/draft-site/build-draft-site.py"""
 import re, os
 OUT='preview/draft-site'
 GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1g.html','option-1g','Option 1G','Picture card takeaways')]),
- ('Webinar page: more speakers',[('option-1g-2-speakers.html','option-1g-2-speakers','Two speakers','Option 1G with placeholders'),('option-1g-3-speakers.html','option-1g-3-speakers','Three speakers','Option 1G with placeholders')]),
+ ('Webinar page: more speakers',[('option-1g-2-speakers.html','option-1g-2-speakers','Two speakers','Option 1G, blank frame with sizes'),('option-1g-3-speakers.html','option-1g-3-speakers','Three speakers','Option 1G, blank frame with sizes')]),
  ('Guidelines',[('speaker-image-guide.html','speaker-image-guide','Speaker picture guide','For the marketing team')]),
- ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge'),('thank-you-e-2-speakers.html','thank-you-e-2-speakers','Thank-you E, two speakers','Wide badge with placeholders'),('thank-you-e-3-speakers.html','thank-you-e-3-speakers','Thank-you E, three speakers','Wide badge with placeholders')]),
+ ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge'),('thank-you-e-2-speakers.html','thank-you-e-2-speakers','Thank-you E, two speakers','Wide badge, blank frame with sizes'),('thank-you-e-3-speakers.html','thank-you-e-3-speakers','Thank-you E, three speakers','Wide badge, blank frame with sizes')]),
  ('Webinars listing',[('webinars-b.html','webinars-b','Webinars B','Calendar'),('webinars-c.html','webinars-c','Webinars C','With side panel')]),
  ('Study Abroad page',[('study-abroad.html','study-abroad','Study Abroad A','Single webinar ticket'),('study-abroad-b.html','study-abroad-b','Study Abroad B','Webinar carousel')]),
  ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1','First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2','Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3','Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4','Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5','v2 on upGrad styles')])]
@@ -14,7 +14,7 @@ COLLAPSED={'Earlier iterations'}
 # The designs handed to the developers, one per group. To change a pick, change the name here.
 FINAL={'Webinar page':'option-1g','After registering':'thank-you-e','Webinars listing':'webinars-c','Study Abroad page':'study-abroad-b'}
 # also shown under Final designs, with these names
-FINAL_MORE={'option-1g-2-speakers':('Webinar page, two speakers','Option 1G with placeholders'),'option-1g-3-speakers':('Webinar page, three speakers','Option 1G with placeholders'),'thank-you-e-2-speakers':('After registering, two speakers','Thank-you E with placeholders'),'thank-you-e-3-speakers':('After registering, three speakers','Thank-you E with placeholders'),'speaker-image-guide':('Speaker picture guide','Guidelines for the marketing team')}
+FINAL_MORE={'option-1g-2-speakers':('Webinar page, two speakers','Option 1G, blank frame with sizes'),'option-1g-3-speakers':('Webinar page, three speakers','Option 1G, blank frame with sizes'),'thank-you-e-2-speakers':('After registering, two speakers','Thank-you E, blank frame with sizes'),'thank-you-e-3-speakers':('After registering, three speakers','Thank-you E, blank frame with sizes'),'speaker-image-guide':('Speaker picture guide','Guidelines for the marketing team')}
 isfin=lambda gl,n:FINAL.get(gl)==n or n in FINAL_MORE
 # links between the final pages stay inside the final set
 RELINK={'href="current.html"':f'href="{FINAL["Webinar page"]}.html"','href="webinars-b.html"':f'href="{FINAL["Webinars listing"]}.html"'}

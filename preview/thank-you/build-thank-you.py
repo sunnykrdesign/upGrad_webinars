@@ -1,7 +1,7 @@
 """Build the page people see after registering, in two versions to compare: thank-you-c.html (centred headline on a
 red band, one wide ticket) and thank-you-e.html (the speaker as a conference badge in the middle). Version E also comes
 with a wide badge for two or three speakers: thank-you-e-2-speakers.html and thank-you-e-3-speakers.html. Names, roles
-and the group picture for those come from preview/speakers/build-speakers.py, so they match the webinar pages. Everything below the
+and the blank picture frames for those come from preview/speakers/build-speakers.py, so they match the webinar pages. Everything below the
 hero is shared. Fonts, the countdown numbers and the footer are taken from option-1e.html so the pages stay the same.
 Run from the repo root: python3 preview/thank-you/build-thank-you.py"""
 import re
@@ -152,7 +152,7 @@ var w=document.getElementById('wa');if(/YOUR-INVITE-CODE/.test(w.href))w.addEven
 })();'''
 
 # ---- the two heroes ----
-SP={};x=open('preview/speakers/build-speakers.py').read();exec(x[:x.index('# ---------- the page versions')],SP)  # FIG (group picture), FACE (one face), SPK (names)
+SP={};x=open('preview/speakers/build-speakers.py').read();exec(x[:x.index('# ---------- the page versions')],SP)  # FRAME (blank picture frame), FACE (one blank headshot), SPK (names)
 NAME,ROLE='Dr. Meera Krishnan','Head of Scholarships &amp; Admissions, upGrad Abroad'
 IMG=f'<img class="sp" src="assets/img/speaker-cutout.webp" width="640" height="897" alt="{NAME}">'
 WHO=f'<div class="who"><small>Your speaker</small><b>{NAME}</b><span>{ROLE}</span></div>'
@@ -247,13 +247,13 @@ E_CSS='''
 @media(max-width:767px) and (max-height:620px){.hero .g{padding-top:14px}.zl{margin-top:10px!important}.stage{margin-top:10px}.badge:not(.wd){margin-top:42px}.lan:not(:has(.wd)) .hw{top:-97px}.pic{height:clamp(122px,calc(100svh - 430px),232px)}.badge:not(.wd) .by{display:none}.badge:not(.wd) .bk h3{margin-top:4px!important}}
 '''
 # the wide badge, for two or three speakers. One group picture (the same file as on the webinar page), a name under each person
-M_CSS='''
+M_CSS=SP['FRAME_CSS']+'''.pic .pframe{background:#FFF1F2;border-color:#C98E94;border-radius:inherit}.pframe small,.pframe p>span{font-size:14px}.pframe b{font-size:28px}
 /* two or three speakers: a wide badge, and the ticket as a strip under it */
 .lan:has(.wd){transform:rotate(-1deg)}.whs{padding:13px 0 16px!important;text-align:center}.whs small{color:#FF8A95}.whs ul{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:7px!important}.whs li{padding:0 14px}.whs li+li{border-left:1px solid rgba(255,255,255,.16)}
 .whs b{margin-top:0;font-size:18px;overflow-wrap:anywhere}.whs li span{margin-top:3px}
 .wd .pic .gp{position:absolute;left:0;top:0;display:block;width:100%;height:auto}/* top of the picture shows, the rest is cut by the name panel */
-.wp-k>i .gp{position:absolute;left:50%;top:14px;width:74px;height:auto;transform:translateX(-50%)}
-.wd .bk{padding:46px 30px 20px}.wd .two{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:34px}.wd .bys{display:grid;gap:14px;align-content:start}.wd .bk h3{margin-top:0!important}.wd .bk ul{margin-top:4px!important}.wd .bk li{padding:11px 0;font-size:15px}.wd .av>svg{display:block;width:100%;height:100%}.wd .av{width:46px;height:46px}
+.wp-k>.nof{display:grid;place-items:center;color:#B0636B}.wp-k>.nof svg{width:26px;height:26px}
+.wd .bk{padding:46px 30px 20px}.wd .two{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:34px}.wd .bys{display:grid;gap:14px;align-content:start}.wd .bk h3{margin-top:0!important}.wd .bk ul{margin-top:4px!important}.wd .bk li{padding:11px 0;font-size:15px}.wd .av>*{position:static;display:block;width:100%;height:100%;transform:none;object-fit:cover}.wd .av{width:46px;height:46px}
 @media(min-width:768px){.tk.ny{--s:calc(100% - 254px);display:grid;grid-template-columns:minmax(0,1fr) 254px;height:auto;min-height:0;-webkit-mask:radial-gradient(circle 11px at var(--s) 0,#0000 97%,#000),radial-gradient(circle 11px at var(--s) 100%,#0000 97%,#000);mask:radial-gradient(circle 11px at var(--s) 0,#0000 97%,#000),radial-gradient(circle 11px at var(--s) 100%,#0000 97%,#000)}
 .up{display:block;padding:20px 24px 20px 26px}.lo{height:auto;padding:0 22px;border-top:0;border-left:2px dashed #dcd5cd}.tk h2{margin-top:7px;font-size:18px;text-wrap:pretty}.fx{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px;margin-top:14px!important}.fx dd{font-size:15px}.lo .cd-b{margin-top:10px}.cd-u+.cd-u{margin-left:11px;padding-left:11px}.cd-u b{font-size:25px}
 .lan,.tkw{width:100%;max-width:680px}.m2 .lan{max-width:600px}}
@@ -264,7 +264,7 @@ M_CSS='''
 .wd .pic{height:clamp(180px,calc(100svh - 518px),244px)}.wd .pic .gp{top:clamp(-30px,calc((100svh - 762px)*.45),0px)}
 .b1{left:40%;right:-100vw;width:auto;height:57%}.b2{left:9%;width:58%;height:38%}.b3{left:67%;right:-100vw;height:43%}.dots{left:-34px;right:auto;top:52px}}
 @media(max-width:1049px) and (min-width:768px){.stage{flex-direction:column;gap:0;padding-top:84px}.lan{margin:0;flex:none}.badge{margin-top:0}.hw{top:-174px}.wd .pic{height:236px}.tkw{flex:none;top:0;margin-top:26px}.b1{left:38%;right:0;width:auto;height:58%}.b2{left:0;width:66%;height:38%}.b3{left:66%;right:0;height:42%}.dots{display:block;left:40px;right:auto;top:24px}}
-@media(max-width:767px){.lan{width:100%;max-width:440px}.badge{margin-top:56px;--cr:24px}.hw{top:-83px}.ft{padding:32px 9px 9px}.wd .pic{height:clamp(112px,calc(100svh - 470px),152px);border-radius:15px 15px 0 0}.ti{right:16px;top:39px;width:28px;height:28px}.ti svg{width:14px;height:14px}.wd .pic .gp{top:-8px}
+@media(max-width:767px){.lan{width:100%;max-width:440px}.badge{margin-top:56px;--cr:24px}.hw{top:-83px}.ft{padding:32px 9px 9px}.wd .pic{height:clamp(112px,calc(100svh - 470px),152px);border-radius:15px 15px 0 0}.ti{right:16px;top:39px;width:28px;height:28px}.ti svg{width:14px;height:14px}.wd .pic .gp{top:-8px}.pic .pframe p{padding-top:2px}.pic .pframe :is(small,p>span){font-size:12px}.pic .pframe b{margin-top:0;font-size:21px}.pic .pframe p>span{margin-top:3px;line-height:1.25}
 .whs{padding:10px 0 12px!important;border-radius:0 0 15px 15px}.whs small{font-size:11px}.whs ul{margin-top:5px!important}.whs li{padding:0 7px}.whs b{font-size:14px;line-height:1.25}.whs li span{font-size:11.5px;line-height:1.3}
 .wd .bk{padding:34px 20px 12px}.wd .bys{display:none}.wd .two{display:block}.wd .bk li{padding:6px 0;font-size:13.5px}.b1{height:200px}.b2{top:176px;height:190px}}
 '''
@@ -310,8 +310,8 @@ bt.hidden=false;if(!calm.matches){av=K.kick;go();if('IntersectionObserver' in wi
 })();'''
 def wide(n):
     who=SP['SPK'][n];txt=lambda a,b:f'<b>{a}</b><span>{b}</span>'
-    front=f'<div class="pic">{SP["FIG"](n)}</div><div class="who whs"><small>Your speakers</small><ul>'+''.join(f'<li>{txt(*w)}</li>' for w in who)+'</ul></div>'
-    names='<div class="bys">'+''.join(f'<div class="by"><span class="av">{SP["FACE"](i)}</span><div>{txt(*w)}</div></div>' for i,w in enumerate(who))+'</div>'
+    front=f'<div class="pic">{SP["FRAME"](n,"badge")}</div><div class="who whs"><small>Your speakers</small><ul>'+''.join(f'<li>{txt(*w)}</li>' for w in who)+'</ul></div>'
+    names=SP['HOWF']+'\n<div class="bys">'+''.join(f'<div class="by"><span class="av">{SP["FACE"](i)}</span><div>{txt(*w)}</div></div>' for i,w in enumerate(who))+'</div>'
     return front,names
 def badge(n=1):
     front,names=wide(n) if n>1 else (f'<div class="pic">{IMG}</div>{WHO}',f'<div class="by"><span class="av"><img src="assets/img/speaker-cutout.webp" width="640" height="897" alt=""></span><div><b>{NAME}</b><span>{ROLE}</span></div></div>')
@@ -349,7 +349,7 @@ page=lambda hero,css,js='',n=1:f'''<!DOCTYPE html>
 <ul><li>{sv(TICK,2.2)}Reminder before the session goes live</li><li>{sv(TICK,2.2)}Session slides and resources after the talk</li><li>{sv(TICK,2.2)}First to hear about upcoming expert talks</li></ul>
 <a class="btn" id="wa" href="{WA}" target="_blank" rel="noopener">{im('whatsapp',20)}Join WhatsApp community</a></div>
 <div class="wp" aria-hidden="true"><div class="wp-s"><div class="wp-b">9:41<i></i><u></u></div><div class="wp-h"><span><img src="assets/img/upgrad-logo.png" width="30" height="8" alt=""></span><div><b>upGrad Study Abroad</b><small><span>Community</span><em>typing…</em></small></div></div>
-<div class="wp-l"><span class="wp-d">Session day</span><div class="wp-m m1"><div class="wp-k"><i>{SP["FIG"](n) if n>1 else IMGW}</i><span>Exclusive Scholarship Opportunities<small>Live on Zoom</small></span></div>We go live in one hour. Here’s your joining link.<time>6:30 PM</time></div>
+<div class="wp-l"><span class="wp-d">Session day</span><div class="wp-m m1"><div class="wp-k"><i{" class=nof" if n>1 else ""}>{SP["PIC"] if n>1 else IMGW}</i><span>Exclusive Scholarship Opportunities<small>Live on Zoom</small></span></div>We go live in one hour. Here’s your joining link.<time>6:30 PM</time></div>
 <div class="wp-m m2"><div class="wp-f">{DOC}Session slides</div>Thanks for joining! Slides and resources are here.<time>8:45 PM</time></div>
 <span class="wp-d m0">Later that week</span><div class="wp-m m3">Our next expert talk is open. You’re the first to know.<time>9:00 AM</time></div></div></div></div>
 <div class="qr"><img src="assets/img/whatsapp-qr.svg" width="228" height="228" alt="QR code to join the WhatsApp community"><span>On desktop?<br>Scan with your phone</span></div></div></section>

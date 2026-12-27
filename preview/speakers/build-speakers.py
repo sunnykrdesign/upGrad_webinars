@@ -2,7 +2,8 @@
 Everything (page, guide, templates) is drawn from the numbers in GEO, so they always agree.
 Reads option-1g.html. Run from the repo root, after add-popup.py: python3 preview/speakers/build-speakers.py
 
-To use real speakers: put the group picture in place of FIG(n) and fill in SPK."""
+The pages show blank frames with the picture sizes in them.
+To use real speakers: put the group picture in place of FRAME(n), the headshots in place of FACE(i), and fill in SPK."""
 import re, os
 SRC=open('option-1g.html').read()
 SRC=re.sub(r'<!-- design-switcher.*?<!-- /design-switcher -->\n?','',SRC,flags=re.S)
@@ -18,7 +19,7 @@ FRONT={1:0,2:0,3:1}                # who stands in front
 ORD={1:'One speaker',2:'Two speakers',3:'Three speakers'}
 SPK={n:[(f'Speaker name {i+1}','Role, organisation') for i in range(n)] for n in (2,3)}
 
-# ---------- neutral placeholder figures ----------
+# ---------- neutral figures, for the templates and the picture guide only ----------
 def person(cx,top,hh,sw,front,num=None,H=H):
     rx=hh*.37; chin=top+hh; sy=chin+hh*.34; nk=hh*.17; b='#D9D2CA' if front else '#C6BDB3'; f='#F1ECE6' if front else '#E3DCD4'
     h=sw/2; hip=h*.86
@@ -35,13 +36,30 @@ def person(cx,top,hh,sw,front,num=None,H=H):
 def people(n,nums=True,geo=None):
     g=geo or GEO[n]; o=[i for i in range(n) if i!=FRONT[n]]+[FRONT[n]]
     return ''.join(person(*g[i],i==FRONT[n],i+1 if nums and n>1 else None,SIZE[n][1]) for i in o)
-FIG=lambda n:f'<svg class="gp" viewBox="0 0 {W} {H}" role="img" aria-label="Placeholder for a picture of {ORD[n].lower()}">{people(n)}</svg>'
-FACE=lambda i:f'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#FFD9DD"/><path d="M14 100c0-24 14-33 36-33s36 9 36 33Z" fill="#C6BDB3"/><path d="M41 56h18v12a9 8 0 0 1-18 0Z" fill="#E3DCD4"/><ellipse cx="50" cy="42" rx="17.500" ry="23" fill="#F1ECE6"/><text x="50" y="49" text-anchor="middle" font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="19" font-weight="500" fill="#8A8178">{i+1}</text></svg>'
+
+# ---------- blank frames: they show where a picture goes and the exact size to make it ----------
+PIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><circle cx="8.500" cy="9.500" r="1.600"/><path d="m3.500 17 5-4.500 3.500 3 3.500-3.500 5 4.500"/></svg>'
+HOW=f'<!-- SPEAKER PICTURE. Replace the whole <div class="pframe"> below with: <img class="gp" src="your-file.webp" width="{W}" height="{H}" alt="Names of the speakers"> (WebP or PNG, transparent background, under 250 KB) -->'
+# where="page": the full picture slot. where="badge": the badge on the thank-you page, which shows the top part of the same file
+def FRAME(n,where='page'):
+    size=f'<small>Speaker picture</small><b>{W} × {H} px</b>'
+    if where=='page': return f'{HOW}\n<div class="pframe" role="img" aria-label="Blank frame for the speaker picture, {W} by {H} pixels"><i class="fw">{W} px</i><i class="fh">{H} px</i><p>{PIC}{size}<span>{ORD[n]} in one file,<br>transparent background</span></p></div>'
+    return f'{HOW}\n<div class="pframe" role="img" aria-label="Blank frame for the speaker picture, {W} by {H} pixels"><p>{size}<span>Same file as the webinar page.<br>The top part shows here.</span></p></div>'
+HOWF='<!-- HEADSHOTS. Replace each svg inside class="av" with: <img src="your-file.webp" width="400" height="400" alt=""> (400 x 400 px, WebP or PNG, under 40 KB) -->'
+# one round headshot. Replace each svg with <img src="your-file.webp" width="400" height="400" alt="">
+FACE=lambda i:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#FBF8F5"/><circle cx="50" cy="50" r="47" fill="none" stroke="#9A8F84" stroke-width="3" stroke-dasharray="7 5"/><g font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="22" font-weight="500" fill="#4c4a48" text-anchor="middle"><text x="50" y="47">400 ×</text><text x="50" y="70">400 px</text></g></svg>'
+FRAME_CSS="""
+/* blank picture frame (goes away with the real picture) */
+.pframe{position:absolute;inset:0;display:grid;place-items:center;background:#FDFAF7;border:2px dashed #8A7F75;color:#17181C;text-align:center;line-height:1.3}
+.pframe p{margin:0}.pframe svg{display:block;width:44px;height:44px;margin:0 auto 14px;color:#9A8F84}.pframe small{display:block;font-size:15px;color:#4c4a48}.pframe b{display:block;margin-top:2px;font-size:32px;font-weight:600;letter-spacing:-.025em;white-space:nowrap}.pframe p>span{display:block;margin-top:6px;font-size:15px;color:#4c4a48}
+.pframe i{position:absolute;display:flex;align-items:center;gap:10px;font-style:normal;font-size:14px;font-weight:500;line-height:1;color:#4c4a48;white-space:nowrap}.pframe i::before,.pframe i::after{content:"";flex:1;background:#9A8F84}
+.fw{top:11px;left:34px;right:12px}.pframe .fw::before,.pframe .fw::after{height:1px}.fh{left:6px;top:34px;bottom:12px;writing-mode:vertical-rl;transform:rotate(180deg)}.pframe .fh::before,.pframe .fh::after{width:1px}
+"""
 
 # ---------- the page versions ----------
-CSS='''<style id="speakers">
+CSS='''<style id="speakers">'''+FRAME_CSS+'''.o1.n3:has(.pframe) .dots{display:none}.mz .pframe p{padding-bottom:84px}
 /* .mz is the picture slot: one fixed shape, standing on the bottom edge of the hero */
-.o1 .art .mz{position:absolute;z-index:2;bottom:0;right:-60px;width:min(700px,50vw);aspect-ratio:1400/1280}.o1 .mz .gp{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;transform:none}
+.o1 .art .mz{position:absolute;z-index:2;bottom:0;right:-60px;width:min(700px,50vw);aspect-ratio:1400/1280}.o1 .art .mz .gp{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;transform:none;filter:none}.o1 .mz .sps{z-index:1}
 .o1.n3 .dots{left:2%;top:9%}.o1.n2 .dots{left:-10%;top:20%}
 .sps{list-style:none;margin:0;display:grid;background:#fff;border-left:4px solid var(--r);line-height:1.25}
 .sps small{grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#D3202E}
@@ -70,9 +88,9 @@ def page(n):
         nonlocal t
         t,c=re.subn(pat,lambda m:new,t,flags=re.S); assert c==1,(c,pat)
     r(r'<div class="ov o1">',f'<div class="ov o1 n{n}">')
-    r(r'<div class="spm" aria-hidden="true">.*?</div></div>(?=\n)',f'<ul class="sps" aria-label="Speakers">{lab.replace("<small","<li style=&quot;display:contents&quot;><small").replace("&quot;",chr(34))}</li>{li(True)}</ul>')
+    r(r'<div class="spm" aria-hidden="true">.*?</div></div>(?=\n)',f'{HOWF}\n<ul class="sps" aria-label="Speakers">{lab.replace("<small","<li style=&quot;display:contents&quot;><small").replace("&quot;",chr(34))}</li>{li(True)}</ul>')
     r(r'aria-label="Know your speaker"','aria-label="Know your speakers"')
-    r(r'<img src="assets/img/speaker-cutout.webp" alt="Portrait of the speaker"><div class="nm">.*?</div></aside>',f'<div class="mz">{FIG(n)}<ul class="sps" aria-label="Speakers"><li style="display:contents">{lab}</li>{li(False)}</ul></div></aside>')
+    r(r'<img src="assets/img/speaker-cutout.webp" alt="Portrait of the speaker"><div class="nm">.*?</div></aside>',f'<div class="mz">{FRAME(n)}<ul class="sps" aria-label="Speakers"><li style="display:contents">{lab}</li>{li(False)}</ul></div></aside>')
     # words that said "one expert"
     r(r'ask an expert your questions',f'ask our experts your questions')
     r(r'One evening, one expert,',f'One evening, {w} experts,')
