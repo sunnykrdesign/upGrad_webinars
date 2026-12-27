@@ -237,7 +237,7 @@ E_CSS='''
 .txt{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;text-align:left}.ok{width:58px;height:58px;margin:0}.hero h1{margin:0;font-size:clamp(53px,15.4vw,64px)}.hero h1 em{margin:0}.txt .sub{display:none}/* the ticket says it */
 .zl{grid-column:1/-1;justify-content:flex-start;margin-top:14px!important;font-size:17px;gap:10px}.zl svg{width:22px;height:22px}
 .stage{display:block;margin:14px -16px 0;padding:0 16px 40px}
-.dots{display:none}.b1{left:auto;right:0;width:47%;top:0;height:236px}.b2{left:0;width:31%;top:206px;bottom:auto;height:226px}.b3{left:auto;right:0;width:36%;bottom:0;height:210px}
+.dots{display:none}.b1{left:auto;right:0;width:59%;top:0;height:216px}.b2{left:0;width:31%;top:206px;bottom:auto;height:226px}.b3{left:auto;right:0;width:36%;bottom:0;height:210px}
 .txt::after{content:"";position:absolute;right:0;bottom:4px;width:70px;height:84px;background:radial-gradient(var(--r) 1.7px,transparent 2.2px) 0 0/14px 14px}
 .lan{width:256px;margin:0 auto}.hw{top:-91px;width:57.600px;height:164.800px;margin-left:-28.800px}.badge{margin-top:48px;--t:5px;--cr:28px}.ft{padding:36px 12px 12px}.pic{border-radius:16px 16px 0 0;height:clamp(132px,calc(100svh - 452px),232px)}.pic .sp{top:-34px;height:390px}.who{padding:12px 14px 14px;border-radius:0 0 16px 16px}.who b{font-size:18px}
 .face::before{top:13px;width:46px;height:10px;margin-left:-23px}.ti{right:20px;top:44px;width:32px;height:32px}
