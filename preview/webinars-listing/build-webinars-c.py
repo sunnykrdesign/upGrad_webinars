@@ -66,6 +66,8 @@ r('</style>\n</head>','''/* ---- hero carousel: a row that scrolls sideways and 
 .hb .hh{margin-top:22px;font-weight:500}.hb .hh em{color:inherit}.wv :is(h1,h2,h3),.hl b{font-weight:500}
 .hd{position:absolute;z-index:3;left:48px;bottom:28px;display:flex;align-items:center;color:#fff;transition:color .3s}.hd button{display:grid;place-items:center;height:32px;min-width:26px;padding:0 6px;border:0;background:none;color:inherit;cursor:pointer}.hd i{display:block;width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.45;transition:width .25s,opacity .25s}.hd button:hover i{opacity:.8}.hd [aria-current] i{width:30px;opacity:1}.hd .pz{width:28px;margin-left:4px;padding:0}.hd svg{width:15px;height:15px}.hd .i-play,.hd .off .i-pause{display:none}.hd .off .i-play{display:block}
 .hc :is(.hd,.hb) :focus-visible{outline-color:currentColor}
+/* the date line when the slides have no button */
+.hb .ac.solo{align-items:flex-start;margin-top:24px;font-size:17px;text-align:left}@media(max-width:767px){.hb .ac.solo{margin-top:14px;font-size:15.5px}}
 /* slide 2: the next session and its speaker */
 .s2{background:linear-gradient(105deg,#FFF0F1,#FFDDE0 60%,#FFD0D5);color:var(--ink)}.hc.l2 .hd{color:var(--ink)}.s2 .hh em{color:var(--rt)}.s2 .su{color:#4A4745}.s2 .cta,.s3 .cta{background:var(--r);color:#fff}:is(.s2,.s3) .cta:hover{background:#F15663}:is(.s2,.s3) .cta:active{background:#BE2330}
 .sk{position:absolute;right:64px;bottom:0;width:480px;height:100%}.sk::before{content:"";position:absolute;right:0;bottom:-130px;width:480px;height:480px;border-radius:50%;background:#FFB3BB}.sk img{position:absolute;left:50%;bottom:-64px;width:392px;max-width:none;height:auto;transform:translateX(-48%)}
@@ -84,6 +86,8 @@ r('</style>\n</head>','''/* ---- hero carousel: a row that scrolls sideways and 
 .hc~.ls{padding-top:48px}.nm{margin-top:20px}:root[data-strip] .nm dl{display:grid;grid-template-columns:1fr 1fr;gap:15px 0}:root[data-strip] .nm dd{margin-top:1px;font-size:14px}:root[data-strip] .nm div:nth-child(odd){padding-left:0;border:0}:root[data-strip] .nm div:nth-child(even){padding-left:20px}[data-strip="slim"] .nm{padding:31px 0 32px}[data-strip="slim"] .nm dt{font-size:21px}[data-strip="tint"] .nm{padding:19px 0 20px}[data-strip="tint"] .nm dt{font-size:25px}}
 @media(max-width:359px){.hd{right:8px}.hd button{min-width:24px;padding:0 4px}.hd i{width:7px;height:7px}.hd [aria-current] i{width:16px}.hd .pz{width:24px;margin-left:0}:root[data-strip] .nm div:nth-child(even){padding-left:14px}}
 '''+'</style>\n</head>')
+# the Register Now button on the slides: off while marketing prepares the banner. True puts it back on all three.
+HERO_CTA=False
 # three slides: (style, tag, small line, big line, text, facts, session number (0 = visitor chooses), picture as "behind@in front")
 wave=cut('<svg class="wa"','</svg>');lp=cut('<div class="lp">','</div>')
 SLIDES=[('s1','Upcoming webinars','Your study abroad questions,','answered live by experts','Free sessions on scholarships, admissions, visas and funding. Join the 20K+ learners who started their journey here.','Free · Live on Zoom · Expert Q&amp;A',0,wave+'@'+lp),
@@ -91,9 +95,10 @@ SLIDES=[('s1','Upcoming webinars','Your study abroad questions,','answered live 
  ('s3','Free Expert Talk','2027 intakes:','Apply before it’s too late','See which top 100 universities are open for 2027, and what to get ready first.','Sat, 12 Dec · 7:30 PM IST',4,'<div class="cp"></div>@')]
 def slide(k,s):
     c,tag,a,b,su,fa,n,pic=s;back,front=pic.split('@');H='h1 id="wv-t"' if k==0 else 'h2'
+    btn=f'''<a class="cta" href="#register" data-register{f' data-i="{n}"' if n else ''}>Register Now {B['ARR']}</a>'''
     return f'''<div class="hb {c}" role="group" aria-roledescription="slide" aria-label="{k+1} of {len(SLIDES)}">{back}<div class="tx"><span class="tg">{B['SPARK']}{tag}</span>
 <{H} class="hh"><span>{a}</span> <em>{b}</em></{H[:2]}><p class="su">{su}</p>
-<div class="ac"><a class="cta" href="#register" data-register{f' data-i="{n}"' if n else ''}>Register Now {B['ARR']}</a><span>{fa}</span></div></div>{front}</div>'''
+<div class="ac{'' if HERO_CTA else ' solo'}">{btn if HERO_CTA else ''}<span>{fa}</span></div></div>{front}</div>'''
 r(cut('<section class="hb"','</section>'),f'''<section class="hc" aria-roledescription="carousel" aria-label="Featured webinars"><div class="ht">
 {chr(10).join(slide(k,s) for k,s in enumerate(SLIDES))}
 </div>
@@ -105,7 +110,7 @@ h=h.replace('font-family:"Plus Jakarta Sans",Figtree,sans-serif','font-family:va
 assert 'Jakarta' not in h
 # the slides move on by themselves once round, then rest; any touch, click, key or the pause button stops them
 r("var bar=q('.bar');","""var hc=q('.hc'),ht=q('.ht'),sl=Q('.hb'),dt=Q('.hd button:not(.pz)'),pz=q('.pz'),cur=0,left=sl.length,tm=0,over=false,inview=true;
-function mark(i){cur=i;hc.classList.toggle('l2',i===1);dt.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});sl.forEach(function(x,k){x.setAttribute('aria-hidden',String(k!==i));x.querySelector('a').tabIndex=k===i?0:-1})}
+function mark(i){cur=i;hc.classList.toggle('l2',i===1);dt.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});sl.forEach(function(x,k){x.setAttribute('aria-hidden',String(k!==i));var a=x.querySelector('a');if(a)a.tabIndex=k===i?0:-1})}
 function to(i){i=(i+sl.length)%sl.length;ht.scrollTo({left:i*ht.clientWidth,behavior:still?'auto':'smooth'})}
 function stop(){clearInterval(tm);tm=0;pz.classList.add('off');pz.setAttribute('aria-label','Play the slides')}
 function play(n){left=n;clearInterval(tm);pz.classList.remove('off');pz.setAttribute('aria-label','Pause the slides');tm=setInterval(function(){if(over||!inview||document.hidden||!M.hidden)return;to(cur+1);if(--left<=0)stop()},6000)}
@@ -178,5 +183,5 @@ h=h[:i]+st+"""/* the panel */
 """+h[j:]
 r('</head>',Z['CSS']+'\n</head>')
 r('<html lang="en">','<html lang="en" data-strip="slim">')
-assert '.fm' not in h and 'index.html' in h and h.count('data-register')>=len(D)+4
+assert '.fm' not in h and 'index.html' in h and h.count('data-register')>=len(D)+(4 if HERO_CTA else 1)
 open('webinars-c.html','w').write(h);print('webinars-c.html',len(h))
