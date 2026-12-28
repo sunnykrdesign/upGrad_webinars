@@ -470,10 +470,10 @@ c.forEach(function(x){o.observe(x);x.addEventListener('pointerenter',function(e)
     <span class="text-captionSmall font-medium uppercase tracking-wide text-primary-shade-1">How upGrad Takes You Abroad</span>
     <h2 class="mt-spacing8 text-title1 font-semibold text-black text-balance md:text-3.2xl">Four routes to a global degree.</h2>
     <div id="routes-m" class="mt-spacing24 flex flex-col gap-spacing12 lg:hidden">
-      <article class="m-route group/m relative overflow-hidden rounded-16 border border-system-stroke-default bg-white transition-colors duration-200 data-[open=true]:border-grey-1a data-[open=true]:bg-grey-1a data-[open=true]:text-white motion-reduce:transition-none" data-open="false">
+      <article class="m-route group/m relative overflow-hidden rounded-16 border border-system-stroke-default bg-white transition-colors duration-200 data-[open=true]:border-grey-1a data-[open=true]:bg-grey-1a data-[open=true]:text-white motion-reduce:transition-none" data-open="true">
         <div class="relative hidden h-[13rem] group-data-[open=true]/m:block"><img class="absolute inset-0 size-full object-cover object-[58%_50%]" src="assets/img/campus.jpg" alt="Students on a modern university campus abroad at dusk" loading="lazy"><div class="absolute inset-x-0 bottom-0 h-[4rem] bg-gradient-to-b from-transparent to-grey-1a"></div></div>
         <div class="flex flex-col gap-spacing12 p-spacing20 group-data-[open=true]/m:pt-spacing8">
-          <button type="button" class="m-route-toggle flex w-full items-start justify-between gap-spacing12 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark-red" aria-expanded="false" aria-controls="m-route-01">
+          <button type="button" class="m-route-toggle flex w-full items-start justify-between gap-spacing12 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark-red" aria-expanded="true" aria-controls="m-route-01">
             <span class="flex min-w-0 flex-col gap-spacing8 pr-[2.75rem] group-data-[open=true]/m:pr-0"><span class="group-data-[open=true]/m:hidden"><span class="flex items-center gap-spacing10 self-start text-captionNormal font-medium text-grey-333"><span class="border-r pr-spacing10 border-grey-ccc text-dark-red">01</span>Accelerated pathway</span></span><span class="hidden group-data-[open=true]/m:block"><span class="flex items-center gap-spacing10 self-start text-captionNormal font-medium text-white"><span class="border-r pr-spacing10 border-white/30 text-primary-tint-3">01</span>Accelerated pathway</span></span><span class="text-title3 font-semibold text-black group-data-[open=true]/m:text-white">Same degree. Smarter route.</span></span>
             <span class="absolute right-spacing20 top-spacing20 z-10 flex size-8 items-center justify-center rounded-full bg-light-grey-2 text-black group-data-[open=true]/m:bg-black/55 group-data-[open=true]/m:text-white group-data-[open=true]/m:backdrop-blur-sm"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="group-data-[open=true]/m:hidden" d="M12 5v14"/></svg></span>
           </button>
@@ -645,8 +645,10 @@ c.forEach(function(x){o.observe(x);x.addEventListener('pointerenter',function(e)
 <script>
 (function(){ var ms=[].slice.call(document.querySelectorAll('.m-route')); if(!ms.length) return;
   ms.forEach(function(m){ var b=m.querySelector('.m-route-toggle');
-    b.addEventListener('click',function(){ var willOpen=m.getAttribute('data-open')!=='true';
+    b.addEventListener('click',function(){ var willOpen=m.getAttribute('data-open')!=='true', root=document.documentElement, was=m.getBoundingClientRect().top; root.style.overflowAnchor='none';
       ms.forEach(function(x){ var on=willOpen&&x===m; x.setAttribute('data-open',String(on)); x.querySelector('.m-route-toggle').setAttribute('aria-expanded',String(on)); });
+      /* the open card above has just closed: hold the tapped card where it was, so it doesn't jump off the screen */
+      function hold(){ var d=m.getBoundingClientRect().top-was; if(Math.abs(d)>1) window.scrollBy({top:d,behavior:'instant'}); } hold(); requestAnimationFrame(function(){ hold(); root.style.overflowAnchor=''; });
       if(willOpen) setTimeout(function(){ var r=m.getBoundingClientRect(); if(r.top<8||r.top>innerHeight*.5) window.scrollTo({top:scrollY+r.top-16,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); },60); }); }); })();
 (function(){ var ps=[].slice.call(document.querySelectorAll('.route-panel')); if(!ps.length) return;
   var wide=window.matchMedia('(min-width: 1200px)');
