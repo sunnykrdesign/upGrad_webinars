@@ -87,7 +87,7 @@ c.forEach(function(x){o.observe(x);x.addEventListener('pointerenter',function(e)
 
 DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="tkSh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#4A1A1E" flood-opacity=".14"/></filter><linearGradient id="tkRd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2404F"/><stop offset="1" stop-color="#D3202E"/></linearGradient></defs></svg>'
 LIST=''.join(f'<li class="{c}"><div class="tx"><h3>{a}</h3><p>{b}</p></div><svg class="pic" viewBox="-160 -115 320 230" aria-hidden="true">{p()}</svg></li>' for c,p,a,b in CARDS)
-BLOCK=f'<style id="takeaways-cards">{CSS}</style><section id="takeaways" class="tkn tkc">{DEFS}<div class="wrap"><div class="hd"><div><span class="lb">Key Takeaways</span><h2>What you\'ll walk away with</h2><p class="lead">One evening, one expert, and a clear plan to fund your degree abroad.</p></div></div><ul role="list" aria-label="Key takeaways">{LIST}</ul></div></section>{JS}'
+BLOCK=f'<style id="takeaways-cards">{CSS}</style><section id="takeaways" class="tkn tkc">{DEFS}<div class="wrap"><div class="hd"><div><span class="lb">Key Takeaways</span><h2>What you\'ll walk away with</h2><p class="lead">One evening of expert advice, and a clear plan to fund your degree abroad.</p></div></div><ul role="list" aria-label="Key takeaways">{LIST}</ul></div></section>{JS}'
 
 if __name__=='__main__':
     h=open(PAGE).read()

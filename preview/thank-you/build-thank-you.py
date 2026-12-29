@@ -152,7 +152,7 @@ var w=document.getElementById('wa');if(/YOUR-INVITE-CODE/.test(w.href))w.addEven
 })();'''
 
 # ---- the two heroes ----
-SP={};x=open('preview/speakers/build-speakers.py').read();exec(x[:x.index('# ---------- the page versions')],SP)  # FRAME (blank picture space), PIC (icon)
+SP={};x=open('preview/speakers/build-speakers.py').read();exec(x[:x.index('# ---------- the page ----------')],SP)  # FRAME (blank picture space), PIC (icon)
 NAME,ROLE='Dr. Meera Krishnan','Head of Scholarships &amp; Admissions, upGrad Abroad'
 IMG=f'<img class="sp" src="assets/img/speaker-cutout.webp" width="640" height="897" alt="{NAME}">'
 WHO=f'<div class="who"><small>Your speaker</small><b>{NAME}</b><span>{ROLE}</span></div>'

@@ -101,6 +101,7 @@ for p in PAGES:
     t=re.sub(r'<style[^>]*>.*?</style>',tidy,t,flags=re.S)
     t=t.replace('</head>',CSS+'\n</head>',1)
     k=t.rindex('</body>'); t=t[:k]+JS+'\n'+t[k:]
+    if p==PAGES[-1]: assert t.count('Live Q&amp;A with an expert')==1; t=t.replace('Live Q&amp;A with an expert','Live expert Q&amp;A')  # the final page works for any number of speakers
     open(p,'w').write(t)
 t=open('study-abroad.html').read();open('study-abroad.html','w').write(put(strip(t),HTML,JS,True))  # its one webinar is the popup's own
 print('popup added to',len(PAGES)+1,'pages')
