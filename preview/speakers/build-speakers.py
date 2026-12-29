@@ -4,11 +4,12 @@ Reads preview/speakers/webinar-page-base.html, the shared source of all three pa
 Run from the repo root, after add-popup.py: python3 preview/speakers/build-speakers.py
 
 The pages show a blank frame with the picture size in it. The size is the same for any number of speakers, up to three.
-To use real speakers: put the group picture in place of FRAME() and fill in SPK."""
+The names, roles and organisations are part of the picture: marketing designs them, the page adds no text of its own.
+To use real speakers: put the picture in place of FRAME() and write the same names in its alt text."""
 import re, os
 SRC=open('preview/speakers/webinar-page-base.html').read()
 W,H=1400,1280                      # the picture, for any number of speakers: one file for computers, phones and the thank-you badge
-COVER=410                          # bottom part of the picture that the names can cover, at any screen size
+NAMES=340                          # bottom part of the picture, kept for the names, roles and organisations
 SIDE=40                            # keep people this far from the left and right edges
 # per person: face centre x, top of head y, head height (top of head to chin), shoulder width
 GEO={1:[(700,100,340,860)],
@@ -16,7 +17,6 @@ GEO={1:[(700,100,340,860)],
      3:[(265,170,260,450),(700,100,280,560),(1135,170,260,450)]}
 FRONT={1:0,2:0,3:1}                # who stands in front
 FILE={1:'option-1g-1-speaker.html',2:'option-1g-2-speakers.html',3:'option-1g-3-speakers.html'}
-SPK={1:[('Speaker name','Role, organisation')],**{n:[(f'Speaker name {i+1}','Role, organisation') for i in range(n)] for n in (2,3)}}
 
 # ---------- neutral figures, for the templates and the picture guide only ----------
 def person(cx,top,hh,sw,front,num=None):
@@ -38,10 +38,10 @@ def people(n,nums=True,geo=None):
 
 # ---------- blank frames: they show where a picture goes and the exact size to make it ----------
 PIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><circle cx="8.500" cy="9.500" r="1.600"/><path d="m3.500 17 5-4.500 3.500 3 3.500-3.500 5 4.500"/></svg>'
-HOW=f'<!-- SPEAKER PICTURE. Replace the whole <div class="pframe"> below with: <img class="gp" src="your-file.webp" width="{W}" height="{H}" alt="Names of the speakers"> (WebP or PNG, transparent background, under 250 KB) -->'
-# where="page": the full picture. where="badge": the badge on the thank-you page, which shows the top part of the same file
+HOW=f'<!-- SPEAKER PICTURE. Replace the whole <div class="pframe"> below with: <img class="gp" src="your-file.webp" width="{W}" height="{H}" alt="Speakers, left to right: Name, role, organisation; Name, role, organisation"> (WebP or PNG, transparent background, under 250 KB) -->'
+# where="page": the full picture. where="badge": the badge on the thank-you page, which shows the same file, whole
 def FRAME(where='page'):
-    note='Same width and height for any<br>number of speakers, up to three' if where=='page' else 'Same picture as the webinar page,<br>for up to three speakers'
+    note='Same size for up to three speakers,<br>with their names, roles and organisations' if where=='page' else 'Same picture as the webinar page'
     return f'{HOW}\n<div class="pframe" role="img" aria-label="Blank space for the speaker picture, {W} by {H} pixels"><p>{PIC if where=="page" else ""}<small>Speaker picture</small><b>{W} × {H} px</b><span>{note}</span></p></div>'
 FRAME_CSS="""
 /* blank picture frame (goes away with the real picture) */
@@ -49,51 +49,47 @@ FRAME_CSS="""
 .pframe p{margin:0}.pframe svg{display:block;width:44px;height:44px;margin:0 auto 14px;color:#9A8F84}.pframe small{display:block;font-size:15px;color:#4c4a48}.pframe b{display:block;margin-top:2px;font-size:32px;font-weight:600;letter-spacing:-.025em;white-space:nowrap}.pframe p>span{display:block;margin-top:6px;font-size:15px;color:#4c4a48}
 """
 
+# an example of a finished picture, for the picture guide only. Text sizes follow the guide: names 56 px or more, the rest 48 px or more
+def example(n):
+    y0=H-NAMES; w=W/n; name=['First name','Surname'] if n==3 else ['First name Surname']; a,b=((56,48) if n==3 else (68,54) if n==2 else (80,60)); s=people(n,False)+f'<rect y="{y0}" width="{W}" height="{NAMES}" fill="#fff"/><rect y="{y0}" width="{W}" height="10" fill="#EE2C3C"/>'
+    lines=[(t,a,600,'#17181C',a*1.12) for t in name]+[(t,b,400,'#4c4a48',b*1.26) for t in ('Job title','Organisation')]; pad=(NAMES-10-sum(l[4] for l in lines))/2
+    for i in range(n):
+        y=y0+10+pad; cx=w*(i+.5)
+        if i: s+=f'<path d="M{w*i:.0f} {y0+56}V{H-46}" stroke="#e3dcd4" stroke-width="3"/>'
+        for t,z,fw,c,lh in lines: s+=f'<text x="{cx:.0f}" y="{y+lh*.5+z*.35:.0f}" text-anchor="middle" font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="{z}" font-weight="{fw}" letter-spacing="-.8" fill="{c}">{t}</text>'; y+=lh
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{s}</svg>'
+
 # ---------- the page versions ----------
-CSS='''<style id="speakers">'''+FRAME_CSS+'''.o1.n3:has(.pframe) .dots{display:none}.mz .pframe p{padding-bottom:84px}
+CSS='''<style id="speakers">'''+FRAME_CSS+'''.o1:has(.pframe) .dots{display:none!important}
 /* .mz is the picture slot: one fixed shape, standing on the bottom edge of the hero */
-.o1 .art .mz{position:absolute;z-index:2;bottom:0;right:-60px;width:min(700px,50vw);aspect-ratio:1400/1280}.o1 .art .mz .gp{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;transform:none;filter:none}.o1 .mz .sps{z-index:1}
+.o1 .art .mz{position:absolute;z-index:2;bottom:0;right:-60px;width:min(700px,50vw);aspect-ratio:1400/1280}.o1 .art .mz .gp{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;transform:none;filter:none}
 .o1.n3 .dots{left:2%;top:9%}.o1:is(.n1,.n2) .dots{left:-10%;top:20%}
-.sps{list-style:none;margin:0;display:grid;background:#fff;border-left:4px solid var(--r);line-height:1.25}
-.sps small{grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#D3202E}
-.sps b{display:block;font-weight:600;overflow-wrap:anywhere}.sps li>span{display:block;margin-top:3px;color:var(--g6);text-wrap:balance}
-.mz .sps{position:absolute;left:4.500%;right:4.500%;bottom:28px;gap:10px 0;padding:14px 0 15px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.mz .sps small,.mz .sps li{padding:0 14px 0 18px}.mz .sps li+li{border-left:1px solid #e9e2da}.mz .sps b{font-size:16px}.mz .sps li>span{font-size:13px}
-.n2 .sps{grid-template-columns:repeat(2,minmax(0,1fr))}.n3 .sps{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(min-width:1024px) and (max-width:1279px){.o1:is(.n1,.n2) .dots{display:none}}
-@media(max-width:1279px){.o1 .art .mz{right:-76px;width:49vw}.mz .sps{bottom:20px}.mz .sps small,.mz .sps li{padding:0 10px 0 14px}.mz .sps b{font-size:15px}.mz .sps li>span{font-size:12.500px}}
+@media(max-width:1279px){.o1 .art .mz{right:-76px;width:49vw}}
 /* tablets: the picture sits under the text, in the middle */
 @media(min-width:768px) and (max-width:1023px){.o1:is(.n1,.n2,.n3) .art{height:520px}}
-@media(max-width:1023px){.o1 .art .mz{right:auto;left:50%;transform:translateX(-50%);width:548px}.mz .sps b{font-size:16px}.mz .sps li>span{font-size:13px}.o1:is(.n1,.n2,.n3) .dots{left:3%;top:12%}}
-/* one speaker: a compact name tag instead of the full row (phones keep the full width) */
-@media(min-width:768px){.n1 .mz .sps{right:auto;min-width:300px;max-width:91%}.n1 .mz .sps b{font-size:18px}.n1 .mz .sps li>span{font-size:14px}}
-/* phones: the same picture, plain, between the text and the date. The names card hangs from its lower edge,
-   so it hides only the bottom strip of the picture, as it does on computers */
+@media(max-width:1023px){.o1 .art .mz{right:auto;left:50%;transform:translateX(-50%);width:548px}.o1:is(.n1,.n2,.n3) .dots{left:3%;top:12%}}
+/* phones: the same picture, plain and as wide as the text, between the text and the date, so the names in it stay readable */
 @media(max-width:767px){.ov.o1 .txt{display:contents}.ov.o1 .hero .g{padding:16px 0 26px}.o1 .tag{justify-self:start}.o1 h1{margin-top:14px}.ov.o1 .sub{margin-top:10px}
-.o1:is(.n1,.n2,.n3) .art{--ph:256px;--pw:calc(var(--ph)*1.09375);display:block;order:1;position:relative;height:auto;margin:16px -16px 0}.ov.o1 #hero-facts{order:2;margin-top:16px}.ov.o1 .cd{order:3;margin-top:16px}
+.o1:is(.n1,.n2,.n3) .art{--pw:min(100vw - 32px,460px);--ph:calc(var(--pw)*.9143);display:block;order:1;position:relative;height:auto;margin:16px -16px 0}.ov.o1 #hero-facts{order:2;margin-top:16px}.ov.o1 .cd{order:3;margin-top:16px}
 .o1 .art .mz{position:relative;left:auto;right:auto;bottom:auto;transform:none;width:var(--pw);aspect-ratio:auto;margin:0 auto}.o1 .art .mz :is(.pframe,.gp){position:relative;inset:auto;width:100%;height:var(--ph)}
 .o1 .art .b1{left:auto;right:0;top:0;bottom:auto;width:48%;height:calc(var(--ph)*.62)}.o1 .art .b2{left:0;right:auto;top:calc(var(--ph)*.54);bottom:auto;width:32%;height:calc(var(--ph)*.46)}.o1 .art .b3{left:auto;right:0;top:calc(var(--ph)*.62);bottom:auto;width:24%;height:calc(var(--ph)*.38)}
 .o1:is(.n1,.n2,.n3) .art .dots{display:block;left:12px;right:auto;top:14px;width:28px;height:98px;background-size:14px 14px}
-.mz .pframe{border:0;background:#F3EDE6}.mz .pframe p{padding-bottom:44px}.pframe svg{width:34px;height:34px;margin-bottom:8px}.pframe small,.pframe p>span{font-size:13.5px}.pframe b{font-size:27px}.pframe p>span{margin-top:4px}
-.mz .sps{position:relative;left:auto;right:auto;bottom:auto;width:calc(100vw - 32px);margin:-46px 0 0 calc((var(--pw) - 100vw + 32px)/2);padding:10px 0 11px;gap:7px 0;border-left-width:3px}
-.mz .sps small{font-size:10px}.mz .sps small,.mz .sps li{padding:0 4px 0 11px}.mz .sps b{font-size:13.5px;letter-spacing:-.02em}.mz .sps li>span{margin-top:2px;font-size:12px;letter-spacing:-.01em}}
-@media(max-width:767px) and (max-height:700px){.ov.o1 .hero .g{padding-top:12px}.o1 h1{margin-top:10px;font-size:clamp(29px,8.3vw,33px)}.ov.o1 .sub{margin-top:8px}.o1:is(.n1,.n2,.n3) .art{--ph:236px;margin-top:12px}}
-@media(max-width:767px){.n1 .mz .sps b{font-size:16px}.n1 .mz .sps li>span{font-size:13px}}
-@media(max-width:374px){.mz .sps b{font-size:13px}.mz .sps li>span{font-size:11.5px}}
+.mz .pframe{border:0;background:#F3EDE6}.pframe svg{width:34px;height:34px;margin-bottom:8px}.pframe small,.pframe p>span{font-size:13.5px}.pframe b{font-size:27px}.pframe p>span{margin-top:4px}}
+@media(max-width:767px) and (max-height:700px){.ov.o1 .hero .g{padding-top:12px}.o1 h1{margin-top:10px;font-size:clamp(29px,8.3vw,33px)}.ov.o1 .sub{margin-top:8px}.o1:is(.n1,.n2,.n3) .art{margin-top:12px}}
 </style>
 '''
 def page(n):
     t=SRC; w={1:'one',2:'two',3:'three'}[n]; s='' if n==1 else 's'
-    li=''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in SPK[n])
     def r(pat,new):
         nonlocal t
         t,c=re.subn(pat,lambda m:new,t,flags=re.S); assert c==1,(c,pat)
     r(r'<div class="ov o1">',f'<div class="ov o1 n{n}">')
     r(r'<div class="spm" aria-hidden="true">.*?</div></div>\n','')  # the source page's small phone card
-    r(r'<img src="assets/img/speaker-cutout.webp" alt="Portrait of the speaker"><div class="nm">.*?</div></aside>',f'<div class="mz">{FRAME()}<ul class="sps" aria-label="Speaker{s}"><li style="display:contents"><small aria-hidden="true">Know your speaker{s}</small></li>{li}</ul></div></aside>')
+    r(r'<img src="assets/img/speaker-cutout.webp" alt="Portrait of the speaker"><div class="nm">.*?</div></aside>',f'<div class="mz">{FRAME()}</div></aside>')
+    r(r'aria-label="Know your speaker"',f'aria-label="Speaker{s}"')
     if n==1: r(r'Ask our experts directly','Ask our expert directly')
     else:  # words in the source page that say "one expert"
-        r(r'aria-label="Know your speaker"','aria-label="Know your speakers"')
         r(r'ask an expert your questions',f'ask our experts your questions')
         r(r'One evening, one expert,',f'One evening, {w} experts,')
         r(r'the expert will show you',f'the experts will show you'); r(r'Live Q&amp;A with an expert',f'Live Q&amp;A with {w} experts')
@@ -108,14 +104,14 @@ def page(n):
 
 # ---------- template drawings: the same figures with the guides on top ----------
 def guides(n,label=True):
-    C=COVER; q=f'font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="40" font-weight="500"'
+    C=NAMES; q=f'font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="40" font-weight="500"'
     s=f'<rect x="3" y="3" width="{W-6}" height="{H-6}" fill="none" stroke="#EE2C3C" stroke-width="6"/>'
     s+=f'<path d="M{SIDE} 0V{H}M{W-SIDE} 0V{H}" stroke="#EE2C3C" stroke-width="3" stroke-dasharray="6 14" opacity=".7"/>'
     s+=f'<rect x="40" y="{H-C}" width="{W-80}" height="{C-8}" fill="url(#h{n})" stroke="#17181C" stroke-width="4" stroke-dasharray="18 12"/>'; tx,ty=74,H-C+C//2-10
     for cx,top,hh,sw in GEO[n]:
         s+=f'<ellipse cx="{cx}" cy="{top+hh/2:.0f}" rx="{hh*.42:.0f}" ry="{hh*.55:.0f}" fill="none" stroke="#EE2C3C" stroke-width="6" stroke-dasharray="20 13"/>'
     if label:
-        t='Names go here. No faces or hands.'
+        t='Names, roles and organisations go here.'
         s+=f'<rect x="{tx}" y="{ty-50}" width="{len(t)*19.6+44:.0f}" height="76" rx="10" fill="#17181C"/><text x="{tx+22}" y="{ty}" {q} fill="#fff">{t}</text>'
     return f'<defs><pattern id="h{n}" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22" fill="#fff" fill-opacity=".62"/><path d="M0 0V22" stroke="#17181C" stroke-width="3" opacity=".28"/></pattern></defs>'+s
 def template(n):

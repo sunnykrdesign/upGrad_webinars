@@ -1,9 +1,9 @@
 """Picture guide for the marketing team: speaker-image-guide.html. All sizes come from build-speakers.py.
 Run from the repo root after build-speakers.py: python3 preview/speakers/build-guide.py
-The hero pictures in assets/img/speakers/ are screenshots; retake them if the hero changes."""
+The pictures in assets/img/speakers/ are screenshots of the two pages with example(3) in them; retake them if a hero changes."""
 import re
 D={'__name__':'x'};exec(open('preview/speakers/build-speakers.py').read(),D)
-W,H,GEO,COVER,people,guides,person=(D[k] for k in ('W','H','GEO','COVER','people','guides','person'))
+W,H,GEO,NAMES,people,guides,person=(D[k] for k in ('W','H','GEO','NAMES','people','guides','person'))
 fonts=re.search(r'<link rel="preconnect".*?<link href="https://fonts[^>]*>',D['SRC'],re.S).group(0); face=''.join(re.findall(r'@font-face\{[^}]*\}',D['SRC']))
 PX=f'{W} × {H} px'
 svg=lambda b,alt:f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{alt}">{b}</svg>'
@@ -20,13 +20,18 @@ place=''.join(f'<li><div class="cv">{svg(people(n)+guides(n),f"Template for {TXT
 # what goes wrong: same figures, one mistake each
 def fig(items): return ''.join(person(*i[:4],i[4]) for i in items)
 bg='<rect x="430" width="970" height="780" fill="#EE2C3C"/><rect y="700" width="620" height="580" fill="#FFC9CE"/><rect x="820" y="780" width="580" height="500" fill="#141414"/>'
-strip=f'<rect x="63" y="1000" width="1274" height="190" fill="#fff"/><rect x="63" y="1000" width="9" height="190" fill="#EE2C3C"/>'+''.join(f'<rect x="{x}" y="{y}" width="{w}" height="22" rx="11" fill="{c}"/>' for x in (110,740) for y,w,c in ((1060,260,'#17181C'),(1110,190,'#c9c2ba')))
-BAD=[('Different head sizes',fig([(1000,330,220,470,0),(400,60,390,800,1)])+strip),
- ('Heads cut off at the top',fig([(1000,-90,300,640,0),(400,-90,300,640,1)])+strip),
- ('Faces too low, behind the names',fig([(1000,700,300,640,0),(400,700,300,640,1)])+strip),
- ('Background, logo or text in the picture','<rect x="120" y="60" width="1160" height="1220" fill="#8FA6B5"/><rect x="180" y="110" width="330" height="80" rx="12" fill="#fff"/><rect x="900" y="110" width="330" height="60" rx="12" fill="#FFD84D"/>'+fig([(1000,240,300,540,0),(420,240,300,540,1)])+strip)]
+def strip(n=2):  # the names, as grey bars
+    s=f'<rect y="{H-NAMES}" width="{W}" height="{NAMES}" fill="#fff"/><rect y="{H-NAMES}" width="{W}" height="10" fill="#EE2C3C"/>'
+    for i in range(n):
+        for y,w,h,c in ((1030,380,44,'#17181C'),(1106,300,34,'#b9b2a9'),(1168,300,34,'#b9b2a9')): s+=f'<rect x="{W/n*(i+.5)-w/2:.0f}" y="{y}" width="{w}" height="{h}" rx="{h//2}" fill="{c}"/>'
+    return s
+tiny=''.join(f'<rect x="{cx-w//2}" y="{y}" width="{w}" height="14" rx="7" fill="{c}"/>' for cx in (400,1000) for y,w,c in ((1130,190,'#17181C'),(1164,140,'#6b6762')))
+BAD=[('Different head sizes',fig([(1000,330,220,470,0),(400,60,390,800,1)])+strip()),
+ ('Heads cut off at the top',fig([(1000,-90,300,640,0),(400,-90,300,640,1)])+strip()),
+ ('Small names with no strip behind them',fig([(1000,120,300,640,0),(400,120,300,640,1)])+tiny),
+ ('A photo background or a logo','<rect x="0" y="0" width="1400" height="1280" fill="#8FA6B5"/><rect x="60" y="60" width="330" height="80" rx="12" fill="#fff"/>'+fig([(1000,220,280,560,0),(420,220,280,560,1)])+strip())]
 bad=''.join(f'<li><div class="cv">{svg(bg+b,"Avoid: "+a.lower())}</div><p>{a}</p></li>' for a,b in BAD)
-shot=lambda n:f'<figure><img class="d" src="assets/img/speakers/hero-{n}-desktop.webp" width="1440" height="810" alt="Webinar page on a computer with {TXT[n][0].lower()}"><img class="m" src="assets/img/speakers/hero-{n}-phone.webp" width="780" height="1688" alt="The same page on a phone"><figcaption>{TXT[n][0]}, on a computer and on a phone</figcaption></figure>'
+shot=lambda k,t:f'<figure><img class="d" src="assets/img/speakers/example-{k}-desktop.webp" width="1440" height="810" alt="{t} on a computer, with the example picture"><img class="m" src="assets/img/speakers/example-{k}-phone.webp" width="780" height="1688" alt="{t} on a phone, with the same picture"><figcaption>{t}, on a computer and on a phone</figcaption></figure>'
 HTML=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Speaker picture guide · upGrad webinars</title>
@@ -55,15 +60,16 @@ dl{{margin-top:16px;font-size:15px;line-height:1.4}}dl div{{padding:10px 0;borde
 </style></head><body>
 <header><div class="w"><img src="assets/img/upgrad-logo.png" width="784" height="201" alt="upGrad"><h1>Speaker <em>picture guide</em></h1><p>For the marketing team. How to prepare the speaker picture for a webinar with one, two or three speakers.</p></div></header>
 <section><div class="w"><h2>What to send for each webinar</h2><ul class="send">
-<li><h3>1. One picture</h3><p>All speakers together in a single file. The same file is used on computers, on phones and on the badge people see after registering.</p><dl>{kb(('Size',f'{PX}, for any number of speakers up to three'),('Background','Transparent'),('File','WebP or PNG, under 250 KB'))}</dl></li>
-<li><h3>2. Names and roles</h3><p>As text, not inside the picture. List them left to right, in the same order as the picture.</p><dl>{kb(('Name','Up to 24 letters'),('Role and company','Up to 34 letters'))}</dl></li></ul></div></section>
-<section class="pg alt"><div class="w"><h2>Where to place each person</h2><p>Match each face to its dashed circle, and let the bodies run off the bottom edge of the picture.</p>
-<div class="key"><span><i class="a"></i>Face goes here</span><span><i class="b"></i>Can be covered by the names</span><span><i class="c"></i>Edge of the picture</span></div><ul class="pl">{place}</ul></div></section>
-<section class="pg"><div class="w"><h2>How it looks on the page</h2><p>The blank space marks where your picture goes. Your picture replaces it; the page adds the red, pink and black shapes and the names. The size stays the same for one, two or three speakers.</p><p class="lk">Open the page: <a href="option-1g-1-speaker.html">One speaker</a> <a href="option-1g-2-speakers.html">Two speakers</a> <a href="option-1g-3-speakers.html">Three speakers</a></p><div class="figs">{shot(1)}{shot(2)}{shot(3)}</div></div></section>
-<section class="pg alt"><div class="w"><h2>Make the speakers look like one team</h2><ul class="two"><li>Photograph everyone from the waist up, facing the camera</li><li>Use the same soft light, from the same side</li><li>Keep eyes on one line, except the middle person of three</li><li>Let shoulders overlap a little, but never cover a face</li><li>Cut out hair cleanly, with no white or coloured edge</li><li>Choose clothes that stand out from red, pink and black</li></ul>
+<li><h3>1. One picture</h3><p>All speakers together in a single file, with their names, roles and organisations in it. The same file is used on the webinar page and on the badge people see after registering.</p><dl>{kb(('Size',f'{PX}, for any number of speakers up to three'),('Background','Transparent, with a solid strip behind the names'),('File','WebP or PNG, under 250 KB'))}</dl></li>
+<li><h3>2. The same names as plain text</h3><p>Send them with the picture, from left to right. Visitors do not see this text. It tells Google, and people who use screen readers, who is speaking.</p><dl>{kb(('For each speaker','Name, role, organisation'))}</dl></li></ul></div></section>
+<section class="pg alt"><div class="w"><h2>Where to place the people and the names</h2><p>Match each face to its dashed circle, and keep the names in the striped area. The look of the names is up to you.</p>
+<div class="key"><span><i class="a"></i>Face goes here</span><span><i class="b"></i>Names, roles and organisations</span><span><i class="c"></i>Edge of the picture</span></div><ul class="pl">{place}</ul></div></section>
+<section class="pg"><div class="w"><h2>Text in the picture</h2><p>On a phone the picture is about a quarter of its full size, so small text cannot be read there.</p><dl class="nm">{kb(('Name','At least 56 px, on one or two lines'),('Role and organisation','At least 48 px, one line each'),('Length, with three speakers','Up to 17 letters on a line. Shorten long job titles'),('Behind the text',f'A solid strip in the bottom {NAMES} px. The page has red, pink and black shapes behind the picture'),('Font','Circular, the brand font'))}</dl></div></section>
+<section class="pg alt"><div class="w"><h2>How it looks on the pages</h2><p>An example with stand-in people. The page adds the red, pink and black shapes behind the picture. The size stays the same for one, two or three speakers.</p><p class="lk">See the blank space: <a href="option-1g-1-speaker.html">One speaker</a> <a href="option-1g-2-speakers.html">Two speakers</a> <a href="option-1g-3-speakers.html">Three speakers</a> <a href="thank-you-e.html">After registering</a></p><div class="figs">{shot('webinar','Webinar page')}{shot('thank-you','Page after registering')}</div></div></section>
+<section class="pg"><div class="w"><h2>Make the speakers look like one team</h2><ul class="two"><li>Photograph everyone from the waist up, facing the camera</li><li>Use the same soft light, from the same side</li><li>Keep eyes on one line, except the middle person of three</li><li>Let shoulders overlap a little, but never cover a face</li><li>Cut out hair cleanly, with no white or coloured edge</li><li>Choose clothes that stand out from red, pink and black</li></ul>
 <h2 class="sub2">Avoid these</h2><ul class="bad">{bad}</ul></div></section>
-<section class="pg"><div class="w"><h2>File name</h2><p>Use the webinar name and its date. Example:</p><dl class="nm">{kb(('Speaker picture','scholarships-7-dec_speakers.webp'),)}</dl>
-<h2 class="sub2">Before you send</h2><ul class="two"><li>The picture is exactly {PX}</li><li>The background is transparent</li><li>No logo, text, shadow or shape in the picture</li><li>Every face is inside its dashed circle</li><li>The template guides are hidden or deleted</li><li>Names are in the same order as the picture</li></ul>
+<section class="pg alt"><div class="w"><h2>File name</h2><p>Use the webinar name and its date. Example:</p><dl class="nm">{kb(('Speaker picture','scholarships-7-dec_speakers.webp'),)}</dl>
+<h2 class="sub2">Before you send</h2><ul class="two"><li>The picture is exactly {PX}</li><li>The background is transparent, with no logo or shadow</li><li>Every name, role and organisation is spelled correctly</li><li>You can still read the names when you shrink the picture to 340 px wide</li><li>The top right corner is empty: the badge has a small button there</li><li>The template guides are hidden or deleted</li></ul>
 <p style="margin-top:28px;color:#5f5c58">More than three speakers? Show the three main ones in the picture and mention the others in the page text.</p></div></section>
 </body></html>'''
 open('speaker-image-guide.html','w').write(HTML);print('guide built')

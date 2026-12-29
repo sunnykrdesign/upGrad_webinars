@@ -1,8 +1,8 @@
-"""Build the page people see after registering: thank-you-e-2-speakers.html and thank-you-e-3-speakers.html (the speakers on
-a wide conference badge; the final design), and thank-you-c.html (centred headline on a red band, one wide ticket; an
-exploration). Names, roles and the blank picture space come from preview/speakers/build-speakers.py, so they match the
-webinar pages. Everything below the
-hero is shared. Fonts, the countdown numbers and the footer are taken from option-1e.html so the pages stay the same.
+"""Build the page people see after registering: thank-you-e.html (the speaker picture on a conference badge, for one, two or
+three speakers; the final design), and thank-you-c.html (centred headline on a red band, one wide ticket; an exploration).
+The blank picture space comes from preview/speakers/build-speakers.py, so it matches the webinar pages. The names are part of
+that picture. Everything below the hero is shared. Fonts, the countdown numbers and the footer are taken from option-1e.html
+so the pages stay the same.
 Run from the repo root: python3 preview/thank-you/build-thank-you.py"""
 import re
 SRC=open('option-1e.html').read()
@@ -152,7 +152,7 @@ var w=document.getElementById('wa');if(/YOUR-INVITE-CODE/.test(w.href))w.addEven
 })();'''
 
 # ---- the two heroes ----
-SP={};x=open('preview/speakers/build-speakers.py').read();exec(x[:x.index('# ---------- the page versions')],SP)  # FRAME (blank picture space), SPK (names), PIC (icon)
+SP={};x=open('preview/speakers/build-speakers.py').read();exec(x[:x.index('# ---------- the page versions')],SP)  # FRAME (blank picture space), PIC (icon)
 NAME,ROLE='Dr. Meera Krishnan','Head of Scholarships &amp; Admissions, upGrad Abroad'
 IMG=f'<img class="sp" src="assets/img/speaker-cutout.webp" width="640" height="897" alt="{NAME}">'
 WHO=f'<div class="who"><small>Your speaker</small><b>{NAME}</b><span>{ROLE}</span></div>'
@@ -209,18 +209,15 @@ E_CSS='''
 .glare{z-index:2;opacity:var(--h);background:linear-gradient(118deg,transparent 41%,rgba(255,236,232,.2) 47%,rgba(255,255,255,.3) 50%,rgba(255,226,212,.2) 53%,transparent 59%) var(--fx) 50%/260% 100%}
 .pic::before{content:"";position:absolute;inset:0;opacity:var(--h);background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.95),rgba(255,240,232,.5) 26%,transparent 56%),linear-gradient(118deg,#FFA9B2 20%,#FFD9CC 34%,#FFF3EA 43%,#FFFFFF 50%,#F3E6F8 57%,#FFC2CA 68%,#FFA9B2 82%) var(--fx) 50%/260% 100%}
 .bk .glare{z-index:0;opacity:calc(var(--h)*.8);background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.8),rgba(255,240,232,.4) 26%,transparent 56%)}
-.ft .who{position:relative;z-index:3;margin-top:-1px;overflow:hidden}.ft .who::before{content:"";position:absolute;inset:0;opacity:var(--h);background:radial-gradient(130% 150% at var(--mx) 125%,rgba(238,44,60,.62),rgba(238,44,60,.2) 42%,transparent 72%)}.ft .who>*{position:relative}
 .turn{position:absolute;inset:0;z-index:4;border:0;border-radius:var(--cr);background:none;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}.turn:focus-visible{outline:2px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px #fff}
 .ti{position:absolute;z-index:3;right:26px;top:56px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);transition:background-color .2s,color .2s}.ti svg{width:17px;height:17px}.turn:hover~.flip .ti,.turn:focus-visible~.flip .ti{background:var(--r);color:#fff}
 .bk{position:absolute;inset:0;display:flex;flex-direction:column;padding:50px 26px 22px;transform:rotateY(180deg);color:var(--ink);text-align:left}.bk .foil{opacity:1}.bk>:not(i){position:relative;z-index:1}
-.by b{display:block;font:600 17px/1.25 "CircularXX TT",Figtree,"Noto Sans",sans-serif;letter-spacing:-.02em}.by span{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#4d4446}
 .bk h3{margin-top:26px!important;font:600 18px/1.3 "CircularXX TT",Figtree,"Noto Sans",sans-serif;letter-spacing:-.02em}.bk ul{margin-top:10px!important}.bk li{padding:15px 0;font-size:15.5px;line-height:1.35;border-top:1px solid rgba(110,40,48,.16)}.bk li:first-child{border-top:0}
 .bt{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.bt img{height:19px;width:auto}.bt .ti{position:static;background:var(--ink);color:#fff}
 .pic{position:relative;height:350px;overflow:hidden;border-radius:18px 18px 0 0;background:linear-gradient(#FFD6DA,#FFBCC3)}.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1.500px 3px rgba(110,30,34,.22);background:linear-gradient(118deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 26%,transparent 26.500%)}.pic .sp{top:-50px;height:610px}
-.who{padding:16px 16px 18px;border-radius:0 0 18px 18px;background:var(--ink);color:#fff;text-align:center}.who small{color:#FF8A95}.who span{color:#c4c4c4}
 .tkw{grid-area:tic;z-index:2;align-self:center;justify-self:end;width:100%;max-width:372px}.tk{--s:calc(100% - 136px)}.up{padding:26px 26px 24px}.tk h2{font-size:21px}.fx{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:18px!important}
 .lo{display:flex;flex-direction:column;justify-content:center;height:136px;padding:0 26px;border-top:2px dashed #dcd5cd}.lo .cd p{font-size:13px}.lo .cd-b{margin-top:12px}
-/* the ticket sits level with the message, then drops by --d so its foot meets the foot of the name panel on the badge */
+/* the ticket sits level with the message, then drops by --d so its foot meets the foot of the badge */
 @media(min-width:1050px){.tkw{align-self:stretch;top:var(--d,32px)}.tk{--s:calc(100% - 150px);display:flex;flex-direction:column;height:100%;min-height:420px}.up{flex:1;display:flex;flex-direction:column;padding-top:30px;padding-bottom:26px}.fx{margin-top:auto!important}.lo{height:150px}
 .lan{align-self:center;transform-origin:50% -164px}.badge{margin-top:0}.hw{top:-174px}}
 @media(min-width:1050px) and (max-height:800px){.dots{top:36px;height:96px}}
@@ -239,33 +236,32 @@ E_CSS='''
 .zl{display:block;margin-top:12px!important;font-size:17px;text-align:center}.zl svg{display:inline-block;width:22px;height:22px;margin:0 7px 0 0;vertical-align:-5px}.zt{display:inline;width:auto}.zt span:last-child{display:block}
 .stage{display:block;margin:14px -16px 0;padding:0 16px 40px}
 .dots{left:16px;right:auto;top:16px;width:98px;height:84px;background-image:radial-gradient(var(--r) 1.7px,transparent 2.2px);background-size:14px 14px}.b1{left:auto;right:0;width:59%;top:0;height:216px}.b2{left:0;width:31%;top:206px;bottom:auto;height:226px}.b3{left:auto;right:0;width:36%;bottom:0;height:210px}
-.lan{width:256px;margin:0 auto}.hw{top:-91px;width:57.600px;height:164.800px;margin-left:-28.800px}.badge{margin-top:48px;--t:5px;--cr:28px}.ft{padding:36px 12px 12px}.pic{border-radius:16px 16px 0 0;height:clamp(122px,calc(100svh - 504px),232px)}.pic .sp{top:-34px;height:390px}.who{padding:12px 14px 14px;border-radius:0 0 16px 16px}.who b{font-size:18px}
+.lan{width:256px;margin:0 auto}.hw{top:-91px;width:57.600px;height:164.800px;margin-left:-28.800px}.badge{margin-top:48px;--t:5px;--cr:28px}.ft{padding:36px 12px 12px}.pic{border-radius:16px 16px 0 0;height:clamp(122px,calc(100svh - 504px),232px)}.pic .sp{top:-34px;height:390px}
 .face::before{top:13px;width:46px;height:10px;margin-left:-23px}.ti{right:20px;top:44px;width:32px;height:32px}
-.bk{padding:36px 18px 14px}.by b{font-size:15.5px}.by span{font-size:11.5px}.bk h3{margin-top:14px!important;font-size:15.5px}.bk ul{margin-top:4px!important}.bk li{padding:clamp(5px,calc(5svh - 27px),10px) 0;font-size:13.5px;line-height:1.3}.bt img{height:16px}
+.bk{padding:36px 18px 14px}.bk h3{margin-top:14px!important;font-size:15.5px}.bk ul{margin-top:4px!important}.bk li{padding:clamp(5px,calc(5svh - 27px),10px) 0;font-size:13.5px;line-height:1.3}.bt img{height:16px}
 .tkw{max-width:none;margin-top:24px;top:0}.tk{border-radius:20px}.up{padding:22px 20px 20px}.lo{padding:0 20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.fx{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}.fx div:nth-child(4){display:none}.lo{height:122px}.tk{--s:calc(100% - 122px)}}
 @media(max-width:767px) and (max-height:624px){.hero .g{padding-top:14px}.ok{display:none}.zl{margin-top:9px!important}.stage{margin-top:10px}.pic{height:clamp(122px,calc(100svh - 430px),232px)}}
 '''
-# the wide badge, for two or three speakers. One group picture (the same file as on the webinar page), a name under each person
+# the badge takes the shape of the speaker picture, so the whole picture shows: the same file as on the webinar page, names included.
+# --ph is the height of the picture; the badge and the colour blocks follow it
 M_CSS=SP['FRAME_CSS']+'''.pic .pframe{background:#FFF1F2;border-color:#C98E94;border-radius:inherit}.pframe small,.pframe p>span{font-size:14px}.pframe b{font-size:28px}
-/* two or three speakers: a wide badge, and the ticket as a strip under it */
-.lan:has(.wd){transform:rotate(-1deg)}.whs{padding:13px 0 16px!important;text-align:center}.whs small{color:#FF8A95}.whs ul{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:7px!important}.whs li{padding:0 14px}.whs li+li{border-left:1px solid rgba(255,255,255,.16)}
-.whs b{margin-top:0;font-size:18px;overflow-wrap:anywhere}.whs li span{margin-top:3px}
-.wd .pic .gp{position:absolute;left:0;top:0;display:block;width:100%;height:auto}/* top of the picture shows, the rest is cut by the name panel */
+.stage{--ph:376px;--pad:14px}.lan{width:calc(var(--ph)*1.09375 + 2*var(--pad));max-width:none;transform:rotate(-1deg)}.wd .pic{height:var(--ph);border-radius:18px}
+.wd .pic .gp{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .wp-k>.nof{display:grid;place-items:center;color:#B0636B}.wp-k>.nof svg{width:26px;height:26px}
-.wd .bk{padding:46px 30px 20px}.wd .two{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:34px}.wd .bys{display:grid;gap:14px;align-content:start}.wd .bk h3{margin-top:0!important}.wd .bk ul{margin-top:4px!important}.wd .bk li{padding:11px 0;font-size:15px}
+.wd .bk h3{margin-top:0!important}.wd .bk ul{margin-top:6px!important}
+/* the ticket is a strip under the badge */
 @media(min-width:768px){.tk.ny{--s:calc(100% - 254px);display:grid;grid-template-columns:minmax(0,1fr) 254px;height:auto;min-height:0;-webkit-mask:radial-gradient(circle 11px at var(--s) 0,#0000 97%,#000),radial-gradient(circle 11px at var(--s) 100%,#0000 97%,#000);mask:radial-gradient(circle 11px at var(--s) 0,#0000 97%,#000),radial-gradient(circle 11px at var(--s) 100%,#0000 97%,#000)}
 .up{display:block;padding:20px 24px 20px 26px}.lo{height:auto;padding:0 22px;border-top:0;border-left:2px dashed #dcd5cd}.tk h2{margin-top:7px;font-size:18px;text-wrap:pretty}.fx{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px;margin-top:14px!important}.fx dd{font-size:15px}.lo .cd-b{margin-top:10px}.cd-u+.cd-u{margin-left:11px;padding-left:11px}.cd-u b{font-size:25px}
-.lan,.tkw{width:100%;max-width:680px}.m2 .lan{max-width:600px}}
-@media(min-width:768px){.wd .bk{padding:54px 34px 22px}.wd .bys{gap:18px}.wd .bk h3{font-size:19px}.wd .bk li{padding:clamp(9px,calc(2.4svh - 7px),14px) 0;font-size:16px}}
-@media(min-width:1050px) and (max-width:1239px){.tk.ny{--s:calc(100% - 204px);grid-template-columns:minmax(0,1fr) 204px}.up{padding-left:20px;padding-right:18px}.tk .eb{letter-spacing:.06em;white-space:nowrap}.tk h2{font-size:17px}.fx div:nth-child(4){display:none}.lo{padding:0 16px}.cd-u+.cd-u{margin-left:8px;padding-left:8px}.cd-u b{font-size:21px}.wd .bk{padding-left:24px;padding-right:24px}.wd .two{gap:22px}.wd .bk li{font-size:15px}}
+.tkw{width:100%;max-width:680px}.wd .bk{padding:54px 32px 22px}.wd .bk h3{font-size:19px}.wd .bk li{padding:clamp(9px,calc(2.6svh - 8px),15px) 0;font-size:16px}}
+@media(min-width:1050px) and (max-width:1239px){.tk.ny{--s:calc(100% - 204px);grid-template-columns:minmax(0,1fr) 204px}.up{padding-left:20px;padding-right:18px}.tk .eb{letter-spacing:.06em;white-space:nowrap}.tk h2{font-size:17px}.fx div:nth-child(4){display:none}.lo{padding:0 16px}.cd-u+.cd-u{margin-left:8px;padding-left:8px}.cd-u b{font-size:21px}}
 @media(min-width:1050px){.hero .g{grid-template-columns:minmax(0,392px) minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"txt stg";column-gap:clamp(34px,4.6vw,68px);min-height:clamp(650px,calc(100svh - 69px),740px)}
-.stage{grid-area:stg;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 0 34px}.lan{margin:0;align-self:auto;flex:none}.tkw{align-self:auto;justify-self:auto;top:0;margin-top:24px;flex:none}
-.wd .pic{height:clamp(180px,calc(100svh - 518px),244px)}.wd .pic .gp{top:clamp(-30px,calc((100svh - 762px)*.45),0px)}
+.stage{--ph:clamp(300px,calc(100svh - 470px),376px);grid-area:stg;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 0 34px}.lan{margin:0;align-self:auto;flex:none}.tkw{align-self:auto;justify-self:auto;top:0;margin-top:24px;flex:none}
 .b1{left:40%;right:-100vw;width:auto;height:57%}.b2{left:9%;width:58%;height:38%}.b3{left:67%;right:-100vw;height:43%}.dots{left:-34px;right:auto;top:52px}}
-@media(max-width:1049px) and (min-width:768px){.stage{flex-direction:column;gap:0;padding-top:84px}.lan{margin:0;flex:none}.badge{margin-top:0}.hw{top:-174px}.wd .pic{height:236px}.tkw{flex:none;top:0;margin-top:26px}.b1{left:38%;right:0;width:auto;height:58%}.b2{left:0;width:66%;height:38%}.b3{left:66%;right:0;height:42%}.dots{display:block;left:40px;right:auto;top:24px}}
-@media(max-width:767px){.lan{width:100%;max-width:440px}.badge{margin-top:56px;--cr:24px}.hw{top:-83px}.ft{padding:32px 9px 9px}.wd .pic{height:clamp(112px,calc(100svh - 502px),152px);border-radius:15px 15px 0 0}.ti{right:16px;top:39px;width:28px;height:28px}.ti svg{width:14px;height:14px}.wd .pic .gp{top:-8px}.pic .pframe p{padding-top:2px}.pic .pframe :is(small,p>span){font-size:12px}.pic .pframe b{margin-top:0;font-size:21px}.pic .pframe p>span{margin-top:3px;line-height:1.25}
-.whs{padding:10px 0 12px!important;border-radius:0 0 15px 15px}.whs small{font-size:11px}.whs ul{margin-top:5px!important}.whs li{padding:0 7px}.whs b{font-size:14px;line-height:1.25}.whs li span{font-size:11.5px;line-height:1.3}
-.wd .bk{padding:34px 20px 12px}.wd .bys{display:none}.wd .two{display:block}.wd .bk li{padding:6px 0;font-size:13.5px}.b1{height:200px}.b2{top:176px;height:190px}}
+@media(max-width:1049px) and (min-width:768px){.stage{flex-direction:column;gap:0;padding-top:84px}.lan{margin:0;flex:none;align-self:center}.badge{margin-top:0}.hw{top:-174px}.tkw{flex:none;top:0;margin-top:26px}.b1{left:38%;right:0;width:auto;height:58%}.b2{left:0;width:66%;height:38%}.b3{left:66%;right:0;height:42%}.dots{display:block;left:40px;right:auto;top:24px}}
+/* phones: as large as the screen allows, because the names in the picture shrink with it */
+@media(max-width:767px){.stage{--ph:min(max(264px,100svh - 386px),(100vw - 50px)*.9143,376px);--pad:9px}.lan{left:-4px}/* evens out the tilt */.badge{margin-top:56px;--cr:24px}.hw{top:-83px}.ft{padding:32px 9px 9px}.wd .pic{border-radius:15px}.ti{right:16px;top:39px;width:28px;height:28px}.ti svg{width:14px;height:14px}.pic .pframe :is(small,p>span){font-size:12.5px}.pic .pframe b{font-size:24px}
+.wd .bk{padding:42px 22px 14px}.wd .bk h3{font-size:17px}.wd .bk li{padding:clamp(8px,calc(var(--ph)*.13 - 27px),14px) 0;font-size:14.5px}.b1{height:calc(var(--ph)*.84)}.b2{top:calc(var(--ph)*.8);height:190px}}
+@media(max-width:767px) and (max-height:660px){.ok{display:none}.hero .g{padding-top:14px}.zl{margin-top:9px!important}.stage{--ph:min(max(248px,100svh - 326px),(100vw - 50px)*.9143,376px);margin-top:10px}}
 '''
 RING='M36 141.500a8.500 8.500 0 0 1 8.500 8.500v40.500a8.500 8.500 0 0 1-17 0V150a8.500 8.500 0 0 1 8.500-8.500Z'
 HW=f'''<svg class="hw" viewBox="0 0 72 206" aria-hidden="true"><defs>
@@ -283,7 +279,7 @@ TURN='<path d="M20 11a8 8 0 0 0-14.300-4L4 9"/><path d="M4 4.500V9h4.500"/><path
 # the badge behaves like a real one on a lanyard: a small spring simulation for swing, tilt and flip. It only runs while something moves
 E_JS='''
 (function(){var lan=document.getElementById('lan'),bd=document.getElementById('badge'),fl=bd.querySelector('.flip'),bt=document.getElementById('turn'),ft=bd.querySelector('.ft'),bk=bd.querySelector('.bk');
-var calm=matchMedia('(prefers-reduced-motion:reduce)'),wd=bd.classList.contains('wd'),K=wd?{r:-1,kick:20,max:5,push:.3,ty:8,tx:6,lean:.7}:{r:-2,kick:52,max:17,push:.95,ty:15,tx:9,lean:1.6},REST=K.r,a=REST,av=0,y=0,yv=0,p=0,pv=0,h=0,mx=.5,my=.3,on=false,back=false,tx=0,ty=0,px=null,last=0,raf=0,show=0,acc=0;
+var calm=matchMedia('(prefers-reduced-motion:reduce)'),K={r:-1,kick:20,max:5,push:.3,ty:8,tx:6,lean:.7},REST=K.r,a=REST,av=0,y=0,yv=0,p=0,pv=0,h=0,mx=.5,my=.3,on=false,back=false,tx=0,ty=0,px=null,last=0,raf=0,show=0,acc=0;
 function draw(){var s=(mx-.5)+Math.sin(y*Math.PI/180)*.5;lan.style.transform='rotate('+a.toFixed(3)+'deg)';fl.style.transform='rotateX('+p.toFixed(3)+'deg) rotateY('+y.toFixed(3)+'deg)';
 var c=Math.cos(y*Math.PI/180),v=c<0?bk:ft,m=c<0?1-mx:mx;fl.classList.toggle('bks',c<0);
 /* only the side you can see is redrawn */
@@ -303,28 +299,24 @@ function leave(){if(!on)return;on=false;px=null;tx=ty=0;if(calm.matches){h=0;dra
 bt.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')enter(e)});bt.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')enter(e)});
 bt.addEventListener('pointermove',function(e){if(!on||calm.matches)return;at(e);if(px!==null)av-=Math.max(-26,Math.min(26,(e.clientX-px)*K.push));px=e.clientX;go()});
 bt.addEventListener('pointerleave',leave);bt.addEventListener('pointercancel',leave);bt.addEventListener('pointerup',function(e){if(e.pointerType==='touch')leave()});
-function turn(){back=!back;show=0;bt.setAttribute('aria-expanded',back);bt.setAttribute('aria-label',back?'Turn the badge back to the speaker'+(wd?'s':''):"Turn the badge over to see what you'll walk away with");ft.setAttribute('aria-hidden',back);bk.setAttribute('aria-hidden',!back);if(calm.matches){y=back?180:0;draw();return}av+=(back?-34:34)*(wd?.3:1);go()}
+function turn(){back=!back;show=0;bt.setAttribute('aria-expanded',back);bt.setAttribute('aria-label',back?'Turn the badge back to the speaker picture':"Turn the badge over to see what you'll walk away with");ft.setAttribute('aria-hidden',back);bk.setAttribute('aria-hidden',!back);if(calm.matches){y=back?180:0;draw();return}av+=(back?-34:34)*.3;go()}
 bt.addEventListener('click',turn);bt.addEventListener('keydown',function(e){if(e.key==='Escape'&&back)turn()});
 bt.hidden=false;if(!calm.matches){av=K.kick;go();if('IntersectionObserver' in window){var io=new IntersectionObserver(function(s){if(s[0].isIntersecting){io.disconnect();setTimeout(function(){if(!on&&!back&&!calm.matches){show=performance.now();go()}},1500)}},{threshold:.5});io.observe(bd)}}
 })();'''
-def wide(n):
-    who=SP['SPK'][n];txt=lambda a,b:f'<b>{a}</b><span>{b}</span>'
-    front=f'<div class="pic">{SP["FRAME"]("badge")}</div><div class="who whs"><small>Your speakers</small><ul>'+''.join(f'<li>{txt(*w)}</li>' for w in who)+'</ul></div>'
-    names='<div class="bys">'+''.join(f'<div class="by">{txt(*w)}</div>' for w in who)+'</div>'
-    return front,names
-def badge(n):
-    front,names=wide(n)
+def badge():
+    front=f'<div class="pic">{SP["FRAME"]("badge")}</div>'
     return f'''{TXT(STROKE("#EE2C3C",".38"))}
 <div class="stage"><i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i><i class="dots"></i>
 <div class="lan" id="lan">{HW}<div class="badge wd" id="badge"><button type="button" class="turn" id="turn" hidden aria-expanded="false" aria-controls="badge-back" aria-label="Turn the badge over to see what you'll walk away with"></button><div class="flip">
 <div class="face ft"><i class="foil"></i>{front}<i class="glare"></i><span class="ti" aria-hidden="true">{sv(TURN,2)}</span></div>
-<div class="face bk" id="badge-back" aria-hidden="true"><i class="foil"></i><i class="glare"></i><div class="two">{names}
-<div><h3>What you'll walk away with</h3><ul><li>Spot the scholarships you qualify for</li><li>Write an application that wins funding</li><li>Never miss a deadline</li><li>Stack your funding smartly</li></ul></div></div>
+<div class="face bk" id="badge-back" aria-hidden="true"><i class="foil"></i><i class="glare"></i>
+<h3>What you'll walk away with</h3><ul><li>Spot the scholarships you qualify for</li><li>Write an application that wins funding</li><li>Never miss a deadline</li><li>Stack your funding smartly</li></ul>
 <div class="bt"><img src="assets/img/upgrad-logo.png" width="784" height="201" alt=""><span class="ti" aria-hidden="true">{sv(TURN,2)}</span></div></div></div></div></div>
 <div class="tkw"><div class="tk ny"><div class="up">{HEAD}{FX}</div><div class="lo">{CD}</div></div></div></div>'''
 
 IMGW='<img src="assets/img/speaker-cutout.webp" alt="">'
-page=lambda hero,css,js='',n=1:f'''<!DOCTYPE html>
+# team=True: the final page, for any number of speakers. Its words never say how many
+page=lambda hero,css,js='',team=False:f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -340,20 +332,20 @@ page=lambda hero,css,js='',n=1:f'''<!DOCTYPE html>
 <header class="border-b border-system-stroke-default bg-white"><div class="mx-auto max-w-1440 px-4 md:px-spacing40 lg:px-spacing100 flex items-center justify-between py-spacing12">
 <img class="h-[1.5rem] w-auto md:h-[1.75rem]" src="assets/img/upgrad-logo.png" alt="upGrad" width="784" height="201"><span class="hd-ok">{sv('<circle cx="12" cy="12" r="9"/><path d="m8.200 12.300 2.600 2.600 5-5.400"/>')}Seat confirmed</span></div></header>
 <main>
-<section class="hero"><div class="wrap"><div class="g{f" m{n}" if n>1 else ""}"{f" style={chr(34)}--n:{n}{chr(34)}" if n>1 else ""}>
+<section class="hero"><div class="wrap"><div class="g">
 {hero}
 </div></div></section>
 <section class="wa"><div class="wrap g"><div class="tx"><p class="eb">Next step · Don't skip this</p><h2>Join our WhatsApp community</h2><p class="lead">Get session reminders, the joining link and <span style="white-space:nowrap">post-webinar</span> resources, straight on WhatsApp.</p>
 <ul><li>{sv(TICK,2.2)}Reminder before the session goes live</li><li>{sv(TICK,2.2)}Session slides and resources after the talk</li><li>{sv(TICK,2.2)}First to hear about upcoming expert talks</li></ul>
 <a class="btn" id="wa" href="{WA}" target="_blank" rel="noopener">{im('whatsapp',20)}Join WhatsApp community</a></div>
 <div class="wp" aria-hidden="true"><div class="wp-s"><div class="wp-b">9:41<i></i><u></u></div><div class="wp-h"><span><img src="assets/img/upgrad-logo.png" width="30" height="8" alt=""></span><div><b>upGrad Study Abroad</b><small><span>Community</span><em>typing…</em></small></div></div>
-<div class="wp-l"><span class="wp-d">Session day</span><div class="wp-m m1"><div class="wp-k"><i{" class=nof" if n>1 else ""}>{SP["PIC"] if n>1 else IMGW}</i><span>Exclusive Scholarship Opportunities<small>Live on Zoom</small></span></div>We go live in one hour. Here’s your joining link.<time>6:30 PM</time></div>
+<div class="wp-l"><span class="wp-d">Session day</span><div class="wp-m m1"><div class="wp-k"><i{" class=nof" if team else ""}>{SP["PIC"] if team else IMGW}</i><span>Exclusive Scholarship Opportunities<small>Live on Zoom</small></span></div>We go live in one hour. Here’s your joining link.<time>6:30 PM</time></div>
 <div class="wp-m m2"><div class="wp-f">{DOC}Session slides</div>Thanks for joining! Slides and resources are here.<time>8:45 PM</time></div>
 <span class="wp-d m0">Later that week</span><div class="wp-m m3">Our next expert talk is open. You’re the first to know.<time>9:00 AM</time></div></div></div></div>
 <div class="qr"><img src="assets/img/whatsapp-qr.svg" width="228" height="228" alt="QR code to join the WhatsApp community"><span>On desktop?<br>Scan with your phone</span></div></div></section>
 <section class="pre"><div class="wrap"><p class="eb">Before the session</p><h2>Make the most of your hour</h2><ul>
 <li><div class="sn sn-i" aria-hidden="true"><div class="sn-r a"><i></i><span><u style="width:46%"></u><u style="width:80%"></u></span></div><div class="sn-m"><span class="c">{sv(MAIL)}</span><div><small>upGrad<b>Now</b></small><strong>Your Zoom link is here</strong><em>See you at the expert talk</em></div></div><div class="sn-r z"><i></i><span><u style="width:38%"></u><u style="width:70%"></u></span></div></div><div><h3>Check your inbox</h3><p>Look for the Zoom link from us. Not there? Check spam or promotions.</p></div></li>
-<li><div class="sn sn-q" aria-hidden="true"><span class="sn-b a">Which country suits me?</span><span class="sn-b b">Is this the right course?</span><span class="sn-t"><i></i><i></i><i></i></span><span class="sn-b z">What budget should I plan?</span></div><div><h3>Bring your questions</h3><p>Note your target country, course and budget. {"The experts answer" if n>1 else "The expert answers"} live in the Q&amp;A.</p></div></li>
+<li><div class="sn sn-q" aria-hidden="true"><span class="sn-b a">Which country suits me?</span><span class="sn-b b">Is this the right course?</span><span class="sn-t"><i></i><i></i><i></i></span><span class="sn-b z">What budget should I plan?</span></div><div><h3>Bring your questions</h3><p>Note your target country, course and budget{", then ask live in the Q&amp;A" if team else ". The expert answers live in the Q&amp;A"}.</p></div></li>
 <li><div class="sn sn-g" aria-hidden="true"><div class="sn-p"><s></s><div>{SEAL}<b>You</b></div></div><div class="sn-p z"><s></s><div><em>+1</em><b>Your friend</b></div></div></div><div><h3>Bring your +1</h3><p>Know someone planning to study abroad? Share the webinar link and bring them along.</p><button type="button" class="btn" id="share">{sv(SHR)}<span>Share webinar link</span></button><span class="sr" id="share-s" role="status"></span></div></li>
 </ul></div></section>
 </main>
@@ -362,8 +354,8 @@ page=lambda hero,css,js='',n=1:f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-for f,hero,css,js,n in [('thank-you-c.html',C,C_CSS,'',1)]+[(f'thank-you-e-{n}-speakers.html',badge(n),E_CSS+M_CSS,E_JS,n) for n in (2,3)]:
+for f,hero,css,js,team in [('thank-you-c.html',C,C_CSS,'',False),('thank-you-e.html',badge(),E_CSS+M_CSS,E_JS,True)]:
     old=''
     try: old=re.search(r'<!-- design-switcher.*?<!-- /design-switcher -->\n',open(f).read(),re.S).group(0)
     except Exception: pass
-    h=page(hero,css,js,n).replace('</body>',old+'</body>'); open(f,'w').write(h); print('built',f,len(h))
+    h=page(hero,css,js,team).replace('</body>',old+'</body>'); open(f,'w').write(h); print('built',f,len(h))
