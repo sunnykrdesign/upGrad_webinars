@@ -3,18 +3,18 @@ switcher that shows each design in a frame, plus a locked copy of every design.
 Run from the repo root: python3 preview/draft-site/build-draft-site.py"""
 import re, os
 OUT='preview/draft-site'
-GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1g.html','option-1g','Option 1G','Picture card takeaways')]),
- ('Webinar page: more speakers',[('option-1g-2-speakers.html','option-1g-2-speakers','Two speakers','Option 1G, blank frame with sizes'),('option-1g-3-speakers.html','option-1g-3-speakers','Three speakers','Option 1G, blank frame with sizes')]),
+GROUPS=[('Webinar page',[('index.html','current','Current design','Live version'),('option-1d.html','option-1d','Option 1D','Photo + checklist'),('option-1e.html','option-1e','Option 1E','Serif headline hero'),('option-1g-2-speakers.html','option-1g-2-speakers','Option 1G, two speakers','Blank space with the picture size'),('option-1g-3-speakers.html','option-1g-3-speakers','Option 1G, three speakers','Blank space with the picture size')]),
  ('Guidelines',[('speaker-image-guide.html','speaker-image-guide','Speaker picture guide','For the marketing team')]),
- ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e.html','thank-you-e','Thank-you E','Speaker badge'),('thank-you-e-2-speakers.html','thank-you-e-2-speakers','Thank-you E, two speakers','Wide badge, blank frame with sizes'),('thank-you-e-3-speakers.html','thank-you-e-3-speakers','Thank-you E, three speakers','Wide badge, blank frame with sizes')]),
+ ('After registering',[('thank-you-c.html','thank-you-c','Thank-you C','Red band, wide ticket'),('thank-you-e-2-speakers.html','thank-you-e-2-speakers','Thank-you E, two speakers','Speaker badge'),('thank-you-e-3-speakers.html','thank-you-e-3-speakers','Thank-you E, three speakers','Speaker badge')]),
  ('Webinars listing',[('webinars-b.html','webinars-b','Webinars B','Calendar'),('webinars-c.html','webinars-c','Webinars C','With side panel')]),
  ('Study Abroad page',[('study-abroad.html','study-abroad','Study Abroad A','Single webinar ticket'),('study-abroad-b.html','study-abroad-b','Study Abroad B','Webinar carousel')]),
  ('Earlier iterations',[('iteration-1.html','iteration-1','Iteration 1','First build from the PDF'),('iteration-2.html','iteration-2','Iteration 2','Serif-accent redesign'),('iteration-3.html','iteration-3','Iteration 3','Photo-led with glass hero'),('iteration-4.html','iteration-4','Iteration 4','Editorial full-bleed hero'),('iteration-5.html','iteration-5','Iteration 5','v2 on upGrad styles')])]
 COLLAPSED={'Earlier iterations'}
 # The designs handed to the developers, one per group. To change a pick, change the name here.
-FINAL={'Webinar page':'option-1g','After registering':'thank-you-e','Webinars listing':'webinars-c','Study Abroad page':'study-abroad-b'}
-# also shown under Final designs, with these names
-FINAL_MORE={'option-1g-2-speakers':('Webinar page, two speakers','Option 1G, blank frame with sizes'),'option-1g-3-speakers':('Webinar page, three speakers','Option 1G, blank frame with sizes'),'thank-you-e-2-speakers':('After registering, two speakers','Thank-you E, blank frame with sizes'),'thank-you-e-3-speakers':('After registering, three speakers','Thank-you E, blank frame with sizes'),'speaker-image-guide':('Speaker picture guide','Guidelines for the marketing team')}
+FINAL={'Webinar page':'option-1g-2-speakers','After registering':'thank-you-e-2-speakers','Webinars listing':'webinars-c','Study Abroad page':'study-abroad-b'}
+# also shown under Final designs. The names here replace the usual ones there
+FINAL_MORE={'option-1g-3-speakers':('Webinar page, three speakers','Option 1G'),'thank-you-e-3-speakers':('After registering, three speakers','Thank-you E · Speaker badge'),'speaker-image-guide':('Speaker picture guide','Guidelines for the marketing team')}
+FINAL_NAME={'option-1g-2-speakers':('Webinar page, two speakers','Option 1G'),'thank-you-e-2-speakers':('After registering, two speakers','Thank-you E · Speaker badge'),**FINAL_MORE}
 isfin=lambda gl,n:FINAL.get(gl)==n or n in FINAL_MORE
 # links between the final pages stay inside the final set
 RELINK={'href="current.html"':f'href="{FINAL["Webinar page"]}.html"','href="webinars-b.html"':f'href="{FINAL["Webinars listing"]}.html"'}
@@ -25,7 +25,7 @@ f.querySelectorAll('input,select,textarea,button[type=submit],button:not([type])
 f.querySelectorAll('button[type=submit],button:not([type])').forEach(function(b){b.textContent='Registration off in draft'});
 });}
 document.addEventListener('submit',function(e){e.preventDefault();if('demo' in e.target.dataset)return;e.stopImmediatePropagation();},true);
-function mb(){var g=document.getElementById('register');if(g)new MutationObserver(function(){parent.postMessage({popup:!g.hidden},'*')}).observe(g,{attributes:true,attributeFilter:['hidden']});var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});f();}
+function mb(){var g=document.getElementById('register');if(g)new MutationObserver(function(){parent.postMessage({popup:!g.hidden},'*')}).observe(g,{attributes:true,attributeFilter:['hidden']});var m=document.getElementById('mbar');if(!m)return;var f=function(){parent.postMessage({mbar:!m.hidden&&!!m.offsetHeight},'*')};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',f);f();}
 function boot(){lock();mb();var r=document.querySelector('.rp-done');if(r)r.insertAdjacentHTML('beforeend','<p style="margin:0;font-size:12px;color:#6b7480">Preview only: no seat was booked and nothing was sent.</p>');}
 if(document.readyState!=='loading')boot();else document.addEventListener('DOMContentLoaded',boot);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),m=a&&parent!==window&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&/^([a-z0-9-]+)[.]html$/.exec(a.getAttribute('href'));if(m){e.preventDefault();parent.postMessage({go:m[1]},'*')}});
@@ -47,13 +47,13 @@ nav=''
 for gl,g in GROUPS:
   items=''.join(f'<button type="button" class="it" data-p="{n}"><b>{ti}</b><span>{no}</span></button>' for _,n,ti,no in g)
   nav+=f'<details class="grp"{"" if gl in COLLAPSED else " open"}><summary>{gl}<i>{len(g)}</i></summary>{items}</details>'
-fin=''.join(f'<button type="button" class="it" data-p="{n}"><b>{FINAL_MORE.get(n,(gl,))[0]}</b><span>{FINAL_MORE[n][1] if n in FINAL_MORE else f"{ti} · {no}"}</span></button>' for gl,g in GROUPS for _,n,ti,no in g if isfin(gl,n))
+fin=''.join(f'<button type="button" class="it" data-p="{n}"><b>{FINAL_NAME.get(n,(gl,))[0]}</b><span>{FINAL_NAME[n][1] if n in FINAL_NAME else f"{ti} · {no}"}</span></button>' for gl,g in GROUPS for _,n,ti,no in g if isfin(gl,n))
 assert fin.count('<button')==len(FINAL)+len(FINAL_MORE)
 pages=json.dumps([{'p':n,'t':ti,'g':gl,'f':isfin(gl,n)} for gl,g in GROUPS for _,n,ti,_ in g])
 shell=f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scholarship webinars – design review</title>
-<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, versions of the webinar page for two and three speakers with a picture guide for the marketing team, two versions of the thank-you page shown after registering, with a wide speaker badge for two and three speakers, two versions of the upcoming-webinars listing page, a rough Study Abroad page with a webinar card placed in it, and earlier iterations. A toggle switches between all design explorations and the final designs for developers. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
+<meta name="claude:search" content="A design review site for upGrad study-abroad webinar pages. A sidebar on the left lists every design, grouped into the scholarship webinar page and its options, with the chosen one built for two and three speakers, a picture guide for the marketing team, two versions of the thank-you page shown after registering, one with a speaker badge for two and three speakers, two versions of the upcoming-webinars listing page, a rough Study Abroad page with a webinar card placed in it, and earlier iterations. A toggle switches between all design explorations and the final designs for developers. Controls in the sidebar switch between desktop and phone widths. Registration is turned off in every version.">
 <style>
 *{{box-sizing:border-box}}html,body{{margin:0;height:100%}}
 body{{display:grid;grid-template-columns:272px minmax(0,1fr);height:100dvh;font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#141414;background:#E9E9EC}}
@@ -105,19 +105,19 @@ body.nav-open #nav{{transform:none}}body.nav-open #scrim{{display:block;position
 </section>
 <script>{{
 const P={pages},v=document.getElementById('view'),B=document.body,narrow=matchMedia('(max-width:899px)');
-let cur=null;const DEMO={{'thank-you-c':'?view=countdown','thank-you-e':'?view=countdown','thank-you-e-2-speakers':'?view=countdown','thank-you-e-3-speakers':'?view=countdown'}},src=n=>n+'.html'+(DEMO[n]||'');
+let cur=null;const DEMO={{'thank-you-c':'?view=countdown','thank-you-e-2-speakers':'?view=countdown','thank-you-e-3-speakers':'?view=countdown'}},src=n=>n+'.html'+(DEMO[n]||'');
 function store(k,x){{try{{localStorage.setItem(k,x)}}catch(e){{}}}}function load(k){{try{{return localStorage.getItem(k)}}catch(e){{return null}}}}
 let fin=false;const S=()=>fin?P.filter(x=>x.f):P,tag=()=>(fin?'final-':'')+cur;
 function setUI(){{B.classList.toggle('final',fin);document.querySelectorAll('#set button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.s==='final')===fin)));store('review-set',fin?'final':'all')}}
 function route(){{const h=location.hash.slice(1);if(cur&&h===tag())return;const m=/^final(?:-(.+))?$/.exec(h);fin=h?!!m:load('review-set')==='final';show(m?m[1]:h,false)}}
 function pick(f){{if(f===fin)return;const open=B.classList.contains('nav-open'),c=P.find(x=>x.p===cur),g=c.g;fin=f;show(f?(c.f?c:P.find(x=>x.f&&x.g===g)||S()[0]).p:cur,true);B.classList.toggle('nav-open',open)}}
-function show(n,push){{if(n==='thank-you')n='thank-you-c';if(fin&&P.some(x=>x.p===n&&!x.f))fin=false;const pg=S().find(x=>x.p===n)||S()[0];cur=pg.p;setUI();
+function show(n,push){{n={{'thank-you':'thank-you-c','option-1g':'option-1g-2-speakers','thank-you-e':'thank-you-e-2-speakers'}}[n]||n;/* links shared before these pages were replaced */if(fin&&P.some(x=>x.p===n&&!x.f))fin=false;const pg=S().find(x=>x.p===n)||S()[0];cur=pg.p;setUI();
  if(!v.src.endsWith('/'+src(cur))){{B.classList.remove('mbar','pop');v.src=src(cur)}}
  document.querySelectorAll('.it').forEach(b=>{{const on=b.dataset.p===cur;b.toggleAttribute('aria-current',on);if(on){{b.setAttribute('aria-current','page');const d=b.closest('details');if(d)d.open=true;if(b.offsetParent)b.scrollIntoView({{block:'nearest'}})}}}});
  heroUI();document.title=pg.t+' – design review';
  if(push&&location.hash.slice(1)!==tag())location.hash=tag();if(narrow.matches)B.classList.remove('nav-open');}}
 function step(d){{const L=S(),i=L.findIndex(x=>x.p===cur);show(L[(i+d+L.length)%L.length].p,true);}}
-const HERO=new Set(['current','option-1d','option-1e','option-1g','option-1g-2-speakers','option-1g-3-speakers']);let hero='date';
+const HERO=new Set(['current','option-1d','option-1e','option-1g-2-speakers','option-1g-3-speakers']);let hero='date';
 function heroUI(){{const ok=HERO.has(cur);document.querySelectorAll('#hero button').forEach(b=>{{b.disabled=!ok;b.setAttribute('aria-pressed',String(b.dataset.h===hero))}});
  document.querySelector('#hero p').textContent=DEMO[cur]?'The timer is always on here. The event date has passed, so it counts to three days from now as a demo.':cur==='speaker-image-guide'?'':!ok?'This design has no single event to count down to.':hero==='countdown'?'Demo: counting to 7:30 PM tomorrow.':'';
  document.getElementById('open').href=src(cur)+(ok&&hero==='countdown'?'?view=countdown':STRIP[cur]&&strip!=='slim'?'?strip='+strip:'');stripUI();if(ok&&v.contentWindow)v.contentWindow.postMessage({{hero}},'*');}}

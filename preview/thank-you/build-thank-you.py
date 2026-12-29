@@ -1,7 +1,7 @@
-"""Build the page people see after registering, in two versions to compare: thank-you-c.html (centred headline on a
-red band, one wide ticket) and thank-you-e.html (the speaker as a conference badge in the middle). Version E also comes
-with a wide badge for two or three speakers: thank-you-e-2-speakers.html and thank-you-e-3-speakers.html. Names, roles
-and the blank picture frames for those come from preview/speakers/build-speakers.py, so they match the webinar pages. Everything below the
+"""Build the page people see after registering: thank-you-e-2-speakers.html and thank-you-e-3-speakers.html (the speakers on
+a wide conference badge; the final design), and thank-you-c.html (centred headline on a red band, one wide ticket; an
+exploration). Names, roles and the blank picture space come from preview/speakers/build-speakers.py, so they match the
+webinar pages. Everything below the
 hero is shared. Fonts, the countdown numbers and the footer are taken from option-1e.html so the pages stay the same.
 Run from the repo root: python3 preview/thank-you/build-thank-you.py"""
 import re
@@ -152,7 +152,7 @@ var w=document.getElementById('wa');if(/YOUR-INVITE-CODE/.test(w.href))w.addEven
 })();'''
 
 # ---- the two heroes ----
-SP={};x=open('preview/speakers/build-speakers.py').read();exec(x[:x.index('# ---------- the page versions')],SP)  # FRAME (blank picture frame), FACE (one blank headshot), SPK (names)
+SP={};x=open('preview/speakers/build-speakers.py').read();exec(x[:x.index('# ---------- the page versions')],SP)  # FRAME (blank picture space), SPK (names), PIC (icon)
 NAME,ROLE='Dr. Meera Krishnan','Head of Scholarships &amp; Admissions, upGrad Abroad'
 IMG=f'<img class="sp" src="assets/img/speaker-cutout.webp" width="640" height="897" alt="{NAME}">'
 WHO=f'<div class="who"><small>Your speaker</small><b>{NAME}</b><span>{ROLE}</span></div>'
@@ -213,7 +213,6 @@ E_CSS='''
 .turn{position:absolute;inset:0;z-index:4;border:0;border-radius:var(--cr);background:none;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}.turn:focus-visible{outline:2px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px #fff}
 .ti{position:absolute;z-index:3;right:26px;top:56px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);transition:background-color .2s,color .2s}.ti svg{width:17px;height:17px}.turn:hover~.flip .ti,.turn:focus-visible~.flip .ti{background:var(--r);color:#fff}
 .bk{position:absolute;inset:0;display:flex;flex-direction:column;padding:50px 26px 22px;transform:rotateY(180deg);color:var(--ink);text-align:left}.bk .foil{opacity:1}.bk>:not(i){position:relative;z-index:1}
-.by{display:flex;align-items:center;gap:12px}.av{flex:none;position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#FFBCC3;box-shadow:0 0 0 2px #fff}.av img{position:absolute;left:50%;top:-10px;height:138px;width:auto;max-width:none;transform:translateX(-50%)}
 .by b{display:block;font:600 17px/1.25 "CircularXX TT",Figtree,"Noto Sans",sans-serif;letter-spacing:-.02em}.by span{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#4d4446}
 .bk h3{margin-top:26px!important;font:600 18px/1.3 "CircularXX TT",Figtree,"Noto Sans",sans-serif;letter-spacing:-.02em}.bk ul{margin-top:10px!important}.bk li{padding:15px 0;font-size:15.5px;line-height:1.35;border-top:1px solid rgba(110,40,48,.16)}.bk li:first-child{border-top:0}
 .bt{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.bt img{height:19px;width:auto}.bt .ti{position:static;background:var(--ink);color:#fff}
@@ -242,9 +241,9 @@ E_CSS='''
 .dots{left:16px;right:auto;top:16px;width:98px;height:84px;background-image:radial-gradient(var(--r) 1.7px,transparent 2.2px);background-size:14px 14px}.b1{left:auto;right:0;width:59%;top:0;height:216px}.b2{left:0;width:31%;top:206px;bottom:auto;height:226px}.b3{left:auto;right:0;width:36%;bottom:0;height:210px}
 .lan{width:256px;margin:0 auto}.hw{top:-91px;width:57.600px;height:164.800px;margin-left:-28.800px}.badge{margin-top:48px;--t:5px;--cr:28px}.ft{padding:36px 12px 12px}.pic{border-radius:16px 16px 0 0;height:clamp(122px,calc(100svh - 504px),232px)}.pic .sp{top:-34px;height:390px}.who{padding:12px 14px 14px;border-radius:0 0 16px 16px}.who b{font-size:18px}
 .face::before{top:13px;width:46px;height:10px;margin-left:-23px}.ti{right:20px;top:44px;width:32px;height:32px}
-.bk{padding:36px 18px 14px}.av{width:42px;height:42px}.av img{height:112px;top:-8px}.by{gap:10px}.by b{font-size:15.5px}.by span{font-size:11.5px}.bk h3{margin-top:14px!important;font-size:15.5px}.bk ul{margin-top:4px!important}.bk li{padding:clamp(5px,calc(5svh - 27px),10px) 0;font-size:13.5px;line-height:1.3}.bt img{height:16px}
+.bk{padding:36px 18px 14px}.by b{font-size:15.5px}.by span{font-size:11.5px}.bk h3{margin-top:14px!important;font-size:15.5px}.bk ul{margin-top:4px!important}.bk li{padding:clamp(5px,calc(5svh - 27px),10px) 0;font-size:13.5px;line-height:1.3}.bt img{height:16px}
 .tkw{max-width:none;margin-top:24px;top:0}.tk{border-radius:20px}.up{padding:22px 20px 20px}.lo{padding:0 20px}.tk h2{font-size:clamp(18px,5.4vw,21px)}.fx{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}.fx div:nth-child(4){display:none}.lo{height:122px}.tk{--s:calc(100% - 122px)}}
-@media(max-width:767px) and (max-height:624px){.hero .g{padding-top:14px}.ok{display:none}.zl{margin-top:9px!important}.stage{margin-top:10px}.badge:not(.wd){margin-top:42px}.lan:not(:has(.wd)) .hw{top:-97px}.pic{height:clamp(122px,calc(100svh - 430px),232px)}}@media(max-width:767px) and (max-height:661px){.badge:not(.wd) .by{display:none}.badge:not(.wd) .bk h3{margin-top:4px!important}}
+@media(max-width:767px) and (max-height:624px){.hero .g{padding-top:14px}.ok{display:none}.zl{margin-top:9px!important}.stage{margin-top:10px}.pic{height:clamp(122px,calc(100svh - 430px),232px)}}
 '''
 # the wide badge, for two or three speakers. One group picture (the same file as on the webinar page), a name under each person
 M_CSS=SP['FRAME_CSS']+'''.pic .pframe{background:#FFF1F2;border-color:#C98E94;border-radius:inherit}.pframe small,.pframe p>span{font-size:14px}.pframe b{font-size:28px}
@@ -253,7 +252,7 @@ M_CSS=SP['FRAME_CSS']+'''.pic .pframe{background:#FFF1F2;border-color:#C98E94;bo
 .whs b{margin-top:0;font-size:18px;overflow-wrap:anywhere}.whs li span{margin-top:3px}
 .wd .pic .gp{position:absolute;left:0;top:0;display:block;width:100%;height:auto}/* top of the picture shows, the rest is cut by the name panel */
 .wp-k>.nof{display:grid;place-items:center;color:#B0636B}.wp-k>.nof svg{width:26px;height:26px}
-.wd .bk{padding:46px 30px 20px}.wd .two{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:34px}.wd .bys{display:grid;gap:14px;align-content:start}.wd .bk h3{margin-top:0!important}.wd .bk ul{margin-top:4px!important}.wd .bk li{padding:11px 0;font-size:15px}.wd .av>*{position:static;display:block;width:100%;height:100%;transform:none;object-fit:cover}.wd .av{width:46px;height:46px}
+.wd .bk{padding:46px 30px 20px}.wd .two{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:34px}.wd .bys{display:grid;gap:14px;align-content:start}.wd .bk h3{margin-top:0!important}.wd .bk ul{margin-top:4px!important}.wd .bk li{padding:11px 0;font-size:15px}
 @media(min-width:768px){.tk.ny{--s:calc(100% - 254px);display:grid;grid-template-columns:minmax(0,1fr) 254px;height:auto;min-height:0;-webkit-mask:radial-gradient(circle 11px at var(--s) 0,#0000 97%,#000),radial-gradient(circle 11px at var(--s) 100%,#0000 97%,#000);mask:radial-gradient(circle 11px at var(--s) 0,#0000 97%,#000),radial-gradient(circle 11px at var(--s) 100%,#0000 97%,#000)}
 .up{display:block;padding:20px 24px 20px 26px}.lo{height:auto;padding:0 22px;border-top:0;border-left:2px dashed #dcd5cd}.tk h2{margin-top:7px;font-size:18px;text-wrap:pretty}.fx{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px;margin-top:14px!important}.fx dd{font-size:15px}.lo .cd-b{margin-top:10px}.cd-u+.cd-u{margin-left:11px;padding-left:11px}.cd-u b{font-size:25px}
 .lan,.tkw{width:100%;max-width:680px}.m2 .lan{max-width:600px}}
@@ -310,18 +309,17 @@ bt.hidden=false;if(!calm.matches){av=K.kick;go();if('IntersectionObserver' in wi
 })();'''
 def wide(n):
     who=SP['SPK'][n];txt=lambda a,b:f'<b>{a}</b><span>{b}</span>'
-    front=f'<div class="pic">{SP["FRAME"](n,"badge")}</div><div class="who whs"><small>Your speakers</small><ul>'+''.join(f'<li>{txt(*w)}</li>' for w in who)+'</ul></div>'
-    names=SP['HOWF']+'\n<div class="bys">'+''.join(f'<div class="by"><span class="av">{SP["FACE"](i)}</span><div>{txt(*w)}</div></div>' for i,w in enumerate(who))+'</div>'
+    front=f'<div class="pic">{SP["FRAME"]("badge")}</div><div class="who whs"><small>Your speakers</small><ul>'+''.join(f'<li>{txt(*w)}</li>' for w in who)+'</ul></div>'
+    names='<div class="bys">'+''.join(f'<div class="by">{txt(*w)}</div>' for w in who)+'</div>'
     return front,names
-def badge(n=1):
-    front,names=wide(n) if n>1 else (f'<div class="pic">{IMG}</div>{WHO}',f'<div class="by"><span class="av"><img src="assets/img/speaker-cutout.webp" width="640" height="897" alt=""></span><div><b>{NAME}</b><span>{ROLE}</span></div></div>')
-    a,z=('<div class="two">','</div>') if n>1 else ('','')
+def badge(n):
+    front,names=wide(n)
     return f'''{TXT(STROKE("#EE2C3C",".38"))}
 <div class="stage"><i class="blk b1"></i><i class="blk b2"></i><i class="blk b3"></i><i class="dots"></i>
-<div class="lan" id="lan">{HW}<div class="badge{" wd" if n>1 else ""}" id="badge"><button type="button" class="turn" id="turn" hidden aria-expanded="false" aria-controls="badge-back" aria-label="Turn the badge over to see what you'll walk away with"></button><div class="flip">
+<div class="lan" id="lan">{HW}<div class="badge wd" id="badge"><button type="button" class="turn" id="turn" hidden aria-expanded="false" aria-controls="badge-back" aria-label="Turn the badge over to see what you'll walk away with"></button><div class="flip">
 <div class="face ft"><i class="foil"></i>{front}<i class="glare"></i><span class="ti" aria-hidden="true">{sv(TURN,2)}</span></div>
-<div class="face bk" id="badge-back" aria-hidden="true"><i class="foil"></i><i class="glare"></i>{a}{names}
-{"<div>" if n>1 else ""}<h3>What you'll walk away with</h3><ul><li>Spot the scholarships you qualify for</li><li>Write an application that wins funding</li><li>Never miss a deadline</li><li>Stack your funding smartly</li></ul>{"</div>" if n>1 else ""}{z}
+<div class="face bk" id="badge-back" aria-hidden="true"><i class="foil"></i><i class="glare"></i><div class="two">{names}
+<div><h3>What you'll walk away with</h3><ul><li>Spot the scholarships you qualify for</li><li>Write an application that wins funding</li><li>Never miss a deadline</li><li>Stack your funding smartly</li></ul></div></div>
 <div class="bt"><img src="assets/img/upgrad-logo.png" width="784" height="201" alt=""><span class="ti" aria-hidden="true">{sv(TURN,2)}</span></div></div></div></div></div>
 <div class="tkw"><div class="tk ny"><div class="up">{HEAD}{FX}</div><div class="lo">{CD}</div></div></div></div>'''
 
@@ -364,7 +362,7 @@ page=lambda hero,css,js='',n=1:f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-for f,hero,css,js,n in [('thank-you-c.html',C,C_CSS,'',1),('thank-you-e.html',badge(),E_CSS,E_JS,1)]+[(f'thank-you-e-{n}-speakers.html',badge(n),E_CSS+M_CSS,E_JS,n) for n in (2,3)]:
+for f,hero,css,js,n in [('thank-you-c.html',C,C_CSS,'',1)]+[(f'thank-you-e-{n}-speakers.html',badge(n),E_CSS+M_CSS,E_JS,n) for n in (2,3)]:
     old=''
     try: old=re.search(r'<!-- design-switcher.*?<!-- /design-switcher -->\n',open(f).read(),re.S).group(0)
     except Exception: pass

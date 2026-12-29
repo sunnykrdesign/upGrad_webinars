@@ -1,6 +1,6 @@
-"""Key Takeaways as four picture cards, written into option-1g.html in place.
+"""Key Takeaways as four picture cards, written into preview/speakers/webinar-page-base.html in place (build-speakers.py makes the pages from it).
 Run from the repo root: python3 preview/takeaways-cards/build-takeaways-cards.py"""
-PAGE='option-1g.html'
+PAGE='preview/speakers/webinar-page-base.html'
 F='"CircularXX TT",Figtree,sans-serif'
 SH='filter="url(#tkSh)"'
 
@@ -42,10 +42,9 @@ CARDS=[('c1',scholarships,'Spot the scholarships you qualify for','Merit, <span>
 CSS='''
 /* Key Takeaways: four picture cards, title first and picture below */
 .tkc{position:relative;background:#fff;color:#17181C;padding:72px 0}
-.tkc .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .tkc .lb{display:block;font:600 16px/1.3 @F@;letter-spacing:.09em;text-transform:uppercase;color:#D3202E}
 .tkc h2{margin:12px 0 0;font:500 42px/1.12 @F@!important;letter-spacing:-.03em;color:#17181C;text-wrap:balance}
-.tkc .lead{margin:14px 0 0;font-size:18px;line-height:1.5;color:#605C58;text-wrap:balance}.tkc .btn{flex:none}
+.tkc .lead{margin:14px 0 0;font-size:18px;line-height:1.5;color:#605C58;text-wrap:balance}
 .tkc ul{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .tkc li{container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;border-radius:24px}
 .tkc .tx{padding:28px 22px 16px}
@@ -61,7 +60,7 @@ CSS='''
 @media(max-width:1439px){.tkc .tx{padding:26px 19px 14px}}
 @media(max-width:1279px){.tkc ul{gap:14px}.tkc .tx{padding:24px 18px 14px}.tkc li p{font-size:16px;margin-top:8px}}
 @media(max-width:1139px){.tkc ul{grid-template-columns:1fr 1fr;gap:16px}.tkc .tx{padding:28px 26px 16px}.tkc h3{font-size:25px}.tkc li p{font-size:17px}.tkc .pic{width:280px;margin-bottom:-16px}}
-@media(max-width:767px){.tkc{padding:44px 0}.tkc .hd{display:block}.tkc .lb{font-size:14.5px}.tkc h2{font-size:29px!important;margin-top:8px}.tkc .lead{font-size:16px;margin-top:9px}.tkc .btn{margin-top:20px}
+@media(max-width:767px){.tkc{padding:44px 0}.tkc .lb{font-size:14.5px}.tkc h2{font-size:29px!important;margin-top:8px}.tkc .lead{font-size:16px;margin-top:9px}
 .tkc ul{grid-template-columns:repeat(4,min(284px,78vw));gap:14px;margin:26px -16px 0;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}.tkc ul::-webkit-scrollbar{display:none}.tkc ul:focus-visible{outline:2px solid #EE2C3C;outline-offset:4px}
 .tkc li{scroll-snap-align:start}.tkc .tx{padding:24px 22px 14px}.tkc h3{font-size:20px;font-size:clamp(18px,8cqw,22px)}.tkc li p{font-size:16px;margin-top:8px}.tkc .pic{width:252px;width:89cqw;margin-bottom:-5.5cqw}}
 /* each picture plays once when its card scrolls into view, then stays still; pointing at a card replays only its main detail */
@@ -86,10 +85,9 @@ var c=[].slice.call(s.querySelectorAll('li'));s.classList.add('arm');
 var o=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);e.target.style.setProperty('--d',(n++*.14)+'s');e.target.classList.add('seen','go');setTimeout(function(){e.target.classList.remove('go')},2600)})},{threshold:.45});
 c.forEach(function(x){o.observe(x);x.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse'||!x.classList.contains('seen')||x.classList.contains('go')||x.classList.contains('re'))return;x.classList.add('re');setTimeout(function(){x.classList.remove('re')},950)})});})();</script>'''
 
-AR='<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="tkSh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#4A1A1E" flood-opacity=".14"/></filter><linearGradient id="tkRd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2404F"/><stop offset="1" stop-color="#D3202E"/></linearGradient></defs></svg>'
 LIST=''.join(f'<li class="{c}"><div class="tx"><h3>{a}</h3><p>{b}</p></div><svg class="pic" viewBox="-160 -115 320 230" aria-hidden="true">{p()}</svg></li>' for c,p,a,b in CARDS)
-BLOCK=f'<style id="takeaways-cards">{CSS}</style><section id="takeaways" class="tkn tkc">{DEFS}<div class="wrap"><div class="hd"><div><span class="lb">Key Takeaways</span><h2>What you\'ll walk away with</h2><p class="lead">One evening, one expert, and a clear plan to fund your degree abroad.</p></div><a href="#register" data-register class="btn">Save my seat {AR}</a></div><ul role="list" aria-label="Key takeaways">{LIST}</ul></div></section>{JS}'
+BLOCK=f'<style id="takeaways-cards">{CSS}</style><section id="takeaways" class="tkn tkc">{DEFS}<div class="wrap"><div class="hd"><div><span class="lb">Key Takeaways</span><h2>What you\'ll walk away with</h2><p class="lead">One evening, one expert, and a clear plan to fund your degree abroad.</p></div></div><ul role="list" aria-label="Key takeaways">{LIST}</ul></div></section>{JS}'
 
 if __name__=='__main__':
     h=open(PAGE).read()

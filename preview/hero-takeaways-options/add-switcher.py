@@ -1,13 +1,13 @@
 import re,sys
 GROUPS=[('Live',[('index.html','Current design')]),
-('Option 1 hero + takeaways',[('option-1d.html','Option 1D · Photo + checklist'),('option-1e.html','Option 1E · Serif headline hero'),('option-1g.html','Option 1G · Picture card takeaways')]),
-('After registering',[('thank-you-c.html','Thank-you C · Red band, wide ticket'),('thank-you-e.html','Thank-you E · Speaker badge'),('thank-you-e-2-speakers.html','Thank-you E · Two speakers'),('thank-you-e-3-speakers.html','Thank-you E · Three speakers')]),
+('Option 1 hero + takeaways',[('option-1d.html','Option 1D · Photo + checklist'),('option-1e.html','Option 1E · Serif headline hero'),('option-1g-2-speakers.html','Option 1G · Two speakers'),('option-1g-3-speakers.html','Option 1G · Three speakers')]),
+('After registering',[('thank-you-c.html','Thank-you C · Red band, wide ticket'),('thank-you-e-2-speakers.html','Thank-you E · Two speakers'),('thank-you-e-3-speakers.html','Thank-you E · Three speakers')]),
 ('Webinars listing',[('webinars-b.html','Webinars B · Calendar'),('webinars-c.html','Webinars C · With side panel')]),
 ('Study Abroad page',[('study-abroad.html','Study Abroad A · Single ticket'),('study-abroad-b.html','Study Abroad B · Webinar carousel')]),
 ('Earlier iterations',[('iteration-1.html','Iteration 1 · First build from the PDF'),('iteration-2.html','Iteration 2 · Serif-accent redesign'),('iteration-3.html','Iteration 3 · Photo-led with glass hero'),('iteration-4.html','Iteration 4 · Editorial full-bleed hero'),('iteration-5.html','Iteration 5 · v2 on upGrad styles')])]
 PAGES=[x for _,g in GROUPS for x in g]
 # the event date has passed, so the review link runs the thank-you pages' timer as a demo
-VAL={f:f+'?view=countdown' for f in ('thank-you-c.html','thank-you-e.html','thank-you-e-2-speakers.html','thank-you-e-3-speakers.html')}
+VAL={f:f+'?view=countdown' for f in ('thank-you-c.html','thank-you-e-2-speakers.html','thank-you-e-3-speakers.html')}
 def snippet(cur):
     opts=''.join(f'<optgroup label="{gl}">'+''.join(f'<option value="{VAL.get(f,f)}"{" selected" if f==cur else ""}>{n}</option>' for f,n in g)+'</optgroup>' for gl,g in GROUPS)
     return f'''<!-- design-switcher (review only) -->
