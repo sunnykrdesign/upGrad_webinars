@@ -8,13 +8,13 @@ The names, roles and organisations are part of the picture: marketing designs th
 To use real speakers: put the picture in place of FRAME() and write the same names in its alt text."""
 import re, os
 SRC=open('preview/speakers/webinar-page-base.html').read()
-W,H=1400,1280                      # the picture, for any number of speakers: one file for computers, phones and the thank-you badge
-NAMES=340                          # bottom part of the picture, kept for the names, roles and organisations
+W,H=1400,1100                      # the picture, for any number of speakers: one file for computers, phones and the thank-you badge
+NAMES=310                          # bottom part of the picture, kept for the names, roles and organisations
 SIDE=40                            # keep people this far from the left and right edges
 # per person: face centre x, top of head y, head height (top of head to chin), shoulder width
-GEO={1:[(700,100,340,860)],
-     2:[(400,120,300,640),(1000,120,300,640)],
-     3:[(265,170,260,450),(700,100,280,560),(1135,170,260,450)]}
+GEO={1:[(700,70,310,820)],
+     2:[(400,90,275,630),(1000,90,275,630)],
+     3:[(265,135,240,450),(700,70,260,550),(1135,135,240,450)]}
 FRONT={1:0,2:0,3:1}                # who stands in front
 FILE={1:'option-1g-1-speaker.html',2:'option-1g-2-speakers.html',3:'option-1g-3-speakers.html'}
 
@@ -55,30 +55,31 @@ def example(n):
     lines=[(t,a,600,'#17181C',a*1.12) for t in name]+[(t,b,400,'#4c4a48',b*1.26) for t in ('Job title','Organisation')]; pad=(NAMES-10-sum(l[4] for l in lines))/2
     for i in range(n):
         y=y0+10+pad; cx=w*(i+.5)
-        if i: s+=f'<path d="M{w*i:.0f} {y0+56}V{H-46}" stroke="#e3dcd4" stroke-width="3"/>'
+        if i: s+=f'<path d="M{w*i:.0f} {y0+50}V{H-40}" stroke="#e3dcd4" stroke-width="3"/>'
         for t,z,fw,c,lh in lines: s+=f'<text x="{cx:.0f}" y="{y+lh*.5+z*.35:.0f}" text-anchor="middle" font-family="CircularXX TT,Figtree,Arial,sans-serif" font-size="{z}" font-weight="{fw}" letter-spacing="-.8" fill="{c}">{t}</text>'; y+=lh
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{s}</svg>'
 
 # ---------- the page versions ----------
 CSS='''<style id="speakers">'''+FRAME_CSS+'''.o1:has(.pframe) .dots{display:none!important}
 /* .mz is the picture slot: one fixed shape, standing on the bottom edge of the hero */
-.o1 .art .mz{position:absolute;z-index:2;bottom:0;right:-60px;width:min(700px,50vw);aspect-ratio:1400/1280}.o1 .art .mz .gp{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;transform:none;filter:none}
+.o1 .art .mz{position:absolute;z-index:2;bottom:0;right:-60px;width:min(700px,50vw);aspect-ratio:WIDTH/HEIGHT}.o1 .art .mz .gp{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;transform:none;filter:none}
+@media(min-width:768px){.o1 .art .b2{height:36%}}
 .o1.n3 .dots{left:2%;top:9%}.o1:is(.n1,.n2) .dots{left:-10%;top:20%}
 @media(min-width:1024px) and (max-width:1279px){.o1:is(.n1,.n2) .dots{display:none}}
 @media(max-width:1279px){.o1 .art .mz{right:-76px;width:49vw}}
 /* tablets: the picture sits under the text, in the middle */
-@media(min-width:768px) and (max-width:1023px){.o1:is(.n1,.n2,.n3) .art{height:520px}}
+@media(min-width:768px) and (max-width:1023px){.o1:is(.n1,.n2,.n3) .art{height:450px}}
 @media(max-width:1023px){.o1 .art .mz{right:auto;left:50%;transform:translateX(-50%);width:548px}.o1:is(.n1,.n2,.n3) .dots{left:3%;top:12%}}
 /* phones: the same picture, plain and as wide as the text, between the text and the date, so the names in it stay readable */
 @media(max-width:767px){.ov.o1 .txt{display:contents}.ov.o1 .hero .g{padding:16px 0 26px}.o1 .tag{justify-self:start}.o1 h1{margin-top:14px}.ov.o1 .sub{margin-top:10px}
-.o1:is(.n1,.n2,.n3) .art{--pw:min(100vw - 32px,460px);--ph:calc(var(--pw)*.9143);display:block;order:1;position:relative;height:auto;margin:16px -16px 0}.ov.o1 #hero-facts{order:2;margin-top:16px}.ov.o1 .cd{order:3;margin-top:16px}
+.o1:is(.n1,.n2,.n3) .art{--pw:min(100vw - 32px,460px);--ph:calc(var(--pw)*HEIGHT/WIDTH);display:block;order:1;position:relative;height:auto;margin:16px -16px 0}.ov.o1 #hero-facts{order:2;margin-top:16px}.ov.o1 .cd{order:3;margin-top:16px}
 .o1 .art .mz{position:relative;left:auto;right:auto;bottom:auto;transform:none;width:var(--pw);aspect-ratio:auto;margin:0 auto}.o1 .art .mz :is(.pframe,.gp){position:relative;inset:auto;width:100%;height:var(--ph)}
 .o1 .art .b1{left:auto;right:0;top:0;bottom:auto;width:48%;height:calc(var(--ph)*.62)}.o1 .art .b2{left:0;right:auto;top:calc(var(--ph)*.54);bottom:auto;width:32%;height:calc(var(--ph)*.46)}.o1 .art .b3{left:auto;right:0;top:calc(var(--ph)*.62);bottom:auto;width:24%;height:calc(var(--ph)*.38)}
 .o1:is(.n1,.n2,.n3) .art .dots{display:block;left:12px;right:auto;top:14px;width:28px;height:98px;background-size:14px 14px}
 .mz .pframe{border:0;background:#F3EDE6}.pframe svg{width:34px;height:34px;margin-bottom:8px}.pframe small,.pframe p>span{font-size:13.5px}.pframe b{font-size:27px}.pframe p>span{margin-top:4px}}
-@media(max-width:767px) and (max-height:700px){.ov.o1 .hero .g{padding-top:12px}.o1 h1{margin-top:10px;font-size:clamp(29px,8.3vw,33px)}.ov.o1 .sub{margin-top:8px}.o1:is(.n1,.n2,.n3) .art{margin-top:12px}}
+@media(max-width:767px) and (max-height:700px){.ov.o1 .hero .g{padding-top:12px}.o1 h1{margin-top:10px;font-size:clamp(29px,8.3vw,33px)}.ov.o1 .sub{margin-top:8px}.o1:is(.n1,.n2,.n3) .art{--pw:min(100vw - 32px,max(300px,(100svh - 401px)*WIDTH/HEIGHT),460px);margin-top:12px}}/* the names stay above the Register Now bar */
 </style>
-'''
+'''.replace('WIDTH',str(W)).replace('HEIGHT',str(H))
 def page(n):
     t=SRC; w={1:'one',2:'two',3:'three'}[n]; s='' if n==1 else 's'
     def r(pat,new):

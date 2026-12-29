@@ -245,7 +245,7 @@ E_CSS='''
 # the badge takes the shape of the speaker picture, so the whole picture shows: the same file as on the webinar page, names included.
 # --ph is the height of the picture; the badge and the colour blocks follow it
 M_CSS=SP['FRAME_CSS']+'''.pic .pframe{background:#FFF1F2;border-color:#C98E94;border-radius:inherit}.pframe small,.pframe p>span{font-size:14px}.pframe b{font-size:28px}
-.stage{--ph:376px;--pad:14px}.lan{width:calc(var(--ph)*1.09375 + 2*var(--pad));max-width:none;transform:rotate(-1deg)}.wd .pic{height:var(--ph);border-radius:18px}
+.stage{--ph:323px;--pad:14px}.lan{width:calc(var(--ph)*WIDTH/HEIGHT + 2*var(--pad));max-width:none;transform:rotate(-1deg)}.wd .pic{height:var(--ph);border-radius:18px}
 .wd .pic .gp{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .wp-k>.nof{display:grid;place-items:center;color:#B0636B}.wp-k>.nof svg{width:26px;height:26px}
 .wd .bk h3{margin-top:0!important}.wd .bk ul{margin-top:6px!important}
@@ -255,14 +255,14 @@ M_CSS=SP['FRAME_CSS']+'''.pic .pframe{background:#FFF1F2;border-color:#C98E94;bo
 .tkw{width:100%;max-width:680px}.wd .bk{padding:54px 32px 22px}.wd .bk h3{font-size:19px}.wd .bk li{padding:clamp(9px,calc(2.6svh - 8px),15px) 0;font-size:16px}}
 @media(min-width:1050px) and (max-width:1239px){.tk.ny{--s:calc(100% - 204px);grid-template-columns:minmax(0,1fr) 204px}.up{padding-left:20px;padding-right:18px}.tk .eb{letter-spacing:.06em;white-space:nowrap}.tk h2{font-size:17px}.fx div:nth-child(4){display:none}.lo{padding:0 16px}.cd-u+.cd-u{margin-left:8px;padding-left:8px}.cd-u b{font-size:21px}}
 @media(min-width:1050px){.hero .g{grid-template-columns:minmax(0,392px) minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"txt stg";column-gap:clamp(34px,4.6vw,68px);min-height:clamp(650px,calc(100svh - 69px),740px)}
-.stage{--ph:clamp(300px,calc(100svh - 470px),376px);grid-area:stg;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 0 34px}.lan{margin:0;align-self:auto;flex:none}.tkw{align-self:auto;justify-self:auto;top:0;margin-top:24px;flex:none}
+.stage{--ph:clamp(262px,calc(100svh - 518px),323px);grid-area:stg;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 0 34px}.lan{margin:0;align-self:auto;flex:none}.tkw{align-self:auto;justify-self:auto;top:0;margin-top:24px;flex:none}
 .b1{left:40%;right:-100vw;width:auto;height:57%}.b2{left:9%;width:58%;height:38%}.b3{left:67%;right:-100vw;height:43%}.dots{left:-34px;right:auto;top:52px}}
 @media(max-width:1049px) and (min-width:768px){.stage{flex-direction:column;gap:0;padding-top:84px}.lan{margin:0;flex:none;align-self:center}.badge{margin-top:0}.hw{top:-174px}.tkw{flex:none;top:0;margin-top:26px}.b1{left:38%;right:0;width:auto;height:58%}.b2{left:0;width:66%;height:38%}.b3{left:66%;right:0;height:42%}.dots{display:block;left:40px;right:auto;top:24px}}
 /* phones: as large as the screen allows, because the names in the picture shrink with it */
-@media(max-width:767px){.stage{--ph:min(max(264px,100svh - 386px),(100vw - 50px)*.9143,376px);--pad:9px}.lan{left:-4px}/* evens out the tilt */.badge{margin-top:56px;--cr:24px}.hw{top:-83px}.ft{padding:32px 9px 9px}.wd .pic{border-radius:15px}.ti{right:16px;top:39px;width:28px;height:28px}.ti svg{width:14px;height:14px}.pic .pframe :is(small,p>span){font-size:12.5px}.pic .pframe b{font-size:24px}
+@media(max-width:767px){.stage{--ph:min(max(236px,100svh - 386px),(100vw - 50px)*HEIGHT/WIDTH,323px);--pad:9px}.lan{left:-4px}/* evens out the tilt */.badge{margin-top:56px;--cr:24px}.hw{top:-83px}.ft{padding:32px 9px 9px}.wd .pic{border-radius:15px}.ti{right:16px;top:39px;width:28px;height:28px}.ti svg{width:14px;height:14px}.pic .pframe :is(small,p>span){font-size:12.5px}.pic .pframe b{font-size:24px}
 .wd .bk{padding:42px 22px 14px}.wd .bk h3{font-size:17px}.wd .bk li{padding:clamp(8px,calc(var(--ph)*.13 - 27px),14px) 0;font-size:14.5px}.b1{height:calc(var(--ph)*.84)}.b2{top:calc(var(--ph)*.8);height:190px}}
-@media(max-width:767px) and (max-height:660px){.ok{display:none}.hero .g{padding-top:14px}.zl{margin-top:9px!important}.stage{--ph:min(max(248px,100svh - 326px),(100vw - 50px)*.9143,376px);margin-top:10px}}
-'''
+@media(max-width:767px) and (max-height:624px){.ok{display:none}.hero .g{padding-top:14px}.zl{margin-top:9px!important}.stage{--ph:min(max(212px,100svh - 326px),(100vw - 50px)*HEIGHT/WIDTH,323px);margin-top:10px}}
+'''.replace('WIDTH',str(SP['W'])).replace('HEIGHT',str(SP['H']))
 RING='M36 141.500a8.500 8.500 0 0 1 8.500 8.500v40.500a8.500 8.500 0 0 1-17 0V150a8.500 8.500 0 0 1 8.500-8.500Z'
 HW=f'''<svg class="hw" viewBox="0 0 72 206" aria-hidden="true"><defs>
 <linearGradient id="lw-r"><stop stop-color="#08080a"/><stop offset=".07" stop-color="#1d1d20"/><stop offset=".3" stop-color="#3f3f45"/><stop offset=".46" stop-color="#29292d"/><stop offset=".72" stop-color="#17171a"/><stop offset=".92" stop-color="#242428"/><stop offset="1" stop-color="#060607"/></linearGradient>

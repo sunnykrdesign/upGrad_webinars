@@ -19,17 +19,17 @@ TXT={1:('One speaker','In the middle, facing the camera, with some space on both
 place=''.join(f'<li><div class="cv">{svg(people(n)+guides(n),f"Template for {TXT[n][0].lower()}")}</div><h3>{TXT[n][0]}</h3><p>{TXT[n][1]}</p><dl>{spec(n)}</dl><p class="dl">Template: <a href="assets/speaker-templates/speaker-template-{n}.png" download>PNG</a> <a href="assets/speaker-templates/speaker-template-{n}.svg" download>SVG</a></p></li>' for n in (1,2,3))
 # what goes wrong: same figures, one mistake each
 def fig(items): return ''.join(person(*i[:4],i[4]) for i in items)
-bg='<rect x="430" width="970" height="780" fill="#EE2C3C"/><rect y="700" width="620" height="580" fill="#FFC9CE"/><rect x="820" y="780" width="580" height="500" fill="#141414"/>'
+bg='<rect x="430" width="970" height="670" fill="#EE2C3C"/><rect y="600" width="620" height="500" fill="#FFC9CE"/><rect x="820" y="670" width="580" height="430" fill="#141414"/>'
 def strip(n=2):  # the names, as grey bars
     s=f'<rect y="{H-NAMES}" width="{W}" height="{NAMES}" fill="#fff"/><rect y="{H-NAMES}" width="{W}" height="10" fill="#EE2C3C"/>'
     for i in range(n):
-        for y,w,h,c in ((1030,380,44,'#17181C'),(1106,300,34,'#b9b2a9'),(1168,300,34,'#b9b2a9')): s+=f'<rect x="{W/n*(i+.5)-w/2:.0f}" y="{y}" width="{w}" height="{h}" rx="{h//2}" fill="{c}"/>'
+        for y,w,h,c in ((H-235,380,42,'#17181C'),(H-165,300,32,'#b9b2a9'),(H-108,300,32,'#b9b2a9')): s+=f'<rect x="{W/n*(i+.5)-w/2:.0f}" y="{y}" width="{w}" height="{h}" rx="{h//2}" fill="{c}"/>'
     return s
-tiny=''.join(f'<rect x="{cx-w//2}" y="{y}" width="{w}" height="14" rx="7" fill="{c}"/>' for cx in (400,1000) for y,w,c in ((1130,190,'#17181C'),(1164,140,'#6b6762')))
-BAD=[('Different head sizes',fig([(1000,330,220,470,0),(400,60,390,800,1)])+strip()),
- ('Heads cut off at the top',fig([(1000,-90,300,640,0),(400,-90,300,640,1)])+strip()),
- ('Small names with no strip behind them',fig([(1000,120,300,640,0),(400,120,300,640,1)])+tiny),
- ('A photo background or a logo','<rect x="0" y="0" width="1400" height="1280" fill="#8FA6B5"/><rect x="60" y="60" width="330" height="80" rx="12" fill="#fff"/>'+fig([(1000,220,280,560,0),(420,220,280,560,1)])+strip())]
+tiny=''.join(f'<rect x="{cx-w//2}" y="{y}" width="{w}" height="14" rx="7" fill="{c}"/>' for cx in (400,1000) for y,w,c in ((H-140,190,'#17181C'),(H-106,140,'#6b6762')))
+BAD=[('Different head sizes',fig([(1000,290,190,430,0),(400,40,350,760,1)])+strip()),
+ ('Heads cut off at the top',fig([(1000,-95,275,630,0),(400,-95,275,630,1)])+strip()),
+ ('Small names with no strip behind them',fig([(1000,90,275,630,0),(400,90,275,630,1)])+tiny),
+ ('A photo background or a logo','<rect x="0" y="0" width="1400" height="1100" fill="#8FA6B5"/><rect x="60" y="60" width="330" height="80" rx="12" fill="#fff"/>'+fig([(1000,185,250,540,0),(420,185,250,540,1)])+strip())]
 bad=''.join(f'<li><div class="cv">{svg(bg+b,"Avoid: "+a.lower())}</div><p>{a}</p></li>' for a,b in BAD)
 shot=lambda k,t:f'<figure><img class="d" src="assets/img/speakers/example-{k}-desktop.webp" width="1440" height="810" alt="{t} on a computer, with the example picture"><img class="m" src="assets/img/speakers/example-{k}-phone.webp" width="780" height="1688" alt="{t} on a phone, with the same picture"><figcaption>{t}, on a computer and on a phone</figcaption></figure>'
 HTML=f'''<!DOCTYPE html>
@@ -47,7 +47,7 @@ h3{{font-size:20px;line-height:1.3;font-weight:500;letter-spacing:-.015em}}
 .send{{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:36px;border-top:1px solid #e3dcd4}}.send li{{padding:26px 32px 0 0}}.send li+li{{padding-left:32px;border-left:1px solid #e3dcd4}}.send h3+p{{margin-top:6px;color:#5f5c58}}
 dl{{margin-top:16px;font-size:15px;line-height:1.4}}dl div{{padding:10px 0;border-top:1px solid #ece6df}}dt{{color:#6b6762;font-size:14px}}dd{{font-weight:500}}
 .pl{{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px}}.pl h3{{margin-top:20px}}.pl h3+p{{margin-top:4px;font-size:16px;color:#5f5c58;min-height:4.5em}}
-.cv{{overflow:hidden;background:#F1ECE6}}.cv svg{{width:100%;height:auto}}.pl .cv{{aspect-ratio:1400/1280}}.tf{{margin-top:14px;font-size:15px;color:#5f5c58}}:is(.dl,.lk){{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding-top:10px;border-top:1px solid #ece6df;font-size:15px;color:#6b6762}}h2+p+.lk{{margin-top:6px;padding:0;border:0;font-size:16px;gap:0 22px}}:is(.dl,.lk) a{{padding:10px 0;color:#BE2330;font-weight:500;text-underline-offset:3px}}:is(.dl,.lk) a:focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
+.cv{{overflow:hidden;background:#F1ECE6}}.cv svg{{width:100%;height:auto}}.pl .cv{{aspect-ratio:{W}/{H}}}.tf{{margin-top:14px;font-size:15px;color:#5f5c58}}:is(.dl,.lk){{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding-top:10px;border-top:1px solid #ece6df;font-size:15px;color:#6b6762}}h2+p+.lk{{margin-top:6px;padding:0;border:0;font-size:16px;gap:0 22px}}:is(.dl,.lk) a{{padding:10px 0;color:#BE2330;font-weight:500;text-underline-offset:3px}}:is(.dl,.lk) a:focus-visible{{outline:2px solid #EE2C3C;outline-offset:2px}}
 .key{{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:15px;color:#4c4a48}}.key span{{display:inline-flex;align-items:center;gap:9px}}.key i{{flex:none;width:22px;height:16px}}.key .a{{border:2px dashed #EE2C3C;border-radius:50%}}.key .b{{border:2px dashed #17181C;background:repeating-linear-gradient(135deg,#fff 0 3px,#bbb 3px 4px)}}.key .c{{border:2px solid #EE2C3C}}
 .alt{{background:#F7F3EF}}figure{{display:grid;grid-template-columns:minmax(0,1fr) 23.200%;gap:20px;align-items:start;margin-top:36px}}figure img{{width:100%;height:auto;border:1px solid #e3dcd4}}figcaption{{grid-column:1/-1;margin-top:-6px;font-size:15px;color:#5f5c58}}
 .two{{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:28px}}.two li{{position:relative;padding:13px 0 13px 30px;border-top:1px solid #ece6df}}.two li::before{{content:"";position:absolute;left:3px;top:19px;width:14px;height:7px;border:solid #2F7A4E;border-width:0 0 2.500px 2.500px;transform:rotate(-45deg)}}
