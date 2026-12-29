@@ -1,6 +1,6 @@
 import re,sys
 GROUPS=[('Live',[('index.html','Current design')]),
-('Option 1 hero + takeaways',[('option-1d.html','Option 1D · Photo + checklist'),('option-1e.html','Option 1E · Serif headline hero'),('option-1g-2-speakers.html','Option 1G · Two speakers'),('option-1g-3-speakers.html','Option 1G · Three speakers')]),
+('Option 1 hero + takeaways',[('option-1d.html','Option 1D · Photo + checklist'),('option-1e.html','Option 1E · Serif headline hero'),('option-1g-1-speaker.html','Option 1G · One speaker'),('option-1g-2-speakers.html','Option 1G · Two speakers'),('option-1g-3-speakers.html','Option 1G · Three speakers')]),
 ('After registering',[('thank-you-c.html','Thank-you C · Red band, wide ticket'),('thank-you-e-2-speakers.html','Thank-you E · Two speakers'),('thank-you-e-3-speakers.html','Thank-you E · Three speakers')]),
 ('Webinars listing',[('webinars-b.html','Webinars B · Calendar'),('webinars-c.html','Webinars C · With side panel')]),
 ('Study Abroad page',[('study-abroad.html','Study Abroad A · Single ticket'),('study-abroad-b.html','Study Abroad B · Webinar carousel')]),
